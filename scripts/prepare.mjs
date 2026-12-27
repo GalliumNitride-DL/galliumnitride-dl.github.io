@@ -39,6 +39,12 @@ for (const [lang, dir] of [['en', 'docs'], ['zh-Hans',zh]]) {
       const src = 'i18n/'+lang+'/'+file;
       write(stage+'/'+src, read(src));
     }
+    const sidebarPath = 'i18n/'+lang+'/docusaurus-plugin-content-docs/current.json';
+    const sidebarMessages = JSON.parse(read(sidebarPath));
+    const nodeNames = JSON.parse(read('data/locales/'+lang+'.json'));
+    const catalog = JSON.parse(read('data/graph-catalog.json'));
+    for (const node of catalog.nodes) if (nodeNames['graph.node.'+node.kind]) sidebarMessages['sidebar.shaderGraph.link.'+node.name] = {message:nodeNames['graph.node.'+node.kind]};
+    write(stage+'/'+sidebarPath, JSON.stringify(sidebarMessages, null, 2)+'\n');
   }
   for (const f of files) {
     const raw = read(dir+'/'+f);

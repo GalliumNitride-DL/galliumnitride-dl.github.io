@@ -1,23 +1,47 @@
 {
-  "sidebar.creator.category.Getting started": {
+  "sidebar.creator.category.Start here": {
     "message": "入门"
   },
-  "sidebar.creator.category.Building a scene": {
-    "message": "搭建场景"
+  "sidebar.creator.category.Reference": {
+    "message": "参考"
   },
-  "sidebar.creator.category.Animation and gameplay": {
-    "message": "动画与玩法"
+  "sidebar.shaderGraph.category.Input": {
+    "message": "输入"
   },
-  "sidebar.creator.category.Shader Graph": {
-    "message": "着色器图"
+  "sidebar.shaderGraph.category.Geometry": {
+    "message": "几何"
   },
-  "sidebar.creator.category.Node library": {
-    "message": "节点库"
+  "sidebar.shaderGraph.category.Math": {
+    "message": "数学"
   },
-  "sidebar.creator.category.Scripting": {
-    "message": "脚本"
+  "sidebar.shaderGraph.category.Range": {
+    "message": "范围"
   },
-  "sidebar.creator.category.Automation": {
-    "message": "自动化"
+  "sidebar.shaderGraph.category.Trigonometry": {
+    "message": "三角函数"
+  },
+  "sidebar.shaderGraph.category.Logic": {
+    "message": "逻辑"
+  },
+  "sidebar.shaderGraph.category.Vector": {
+    "message": "向量"
+  },
+  "sidebar.shaderGraph.category.Color": {
+    "message": "颜色"
+  },
+  "sidebar.shaderGraph.category.Texture": {
+    "message": "纹理"
+  },
+  "sidebar.shaderGraph.category.UV": {
+    "message": "UV"
+  },
+  "sidebar.shaderGraph.category.Procedural": {
+    "message": "程序化"
+  },
+  "sidebar.shaderGraph.category.Derivative": {
+    "message": "导数"
+  },
+  "sidebar.shaderGraph.category.Output": {
+    "message": "输出"
   }
 }

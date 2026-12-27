@@ -2,6 +2,12 @@
 
 Build a level around a moving Line. Set the path and camera, time the turns to music, and see how the level behaves when you return to a Crown. This edition covers **DLFC 0.5**.
 
+## Find your way
+
+- [Start here](Guide/start.md): make your first level.
+- [Editor interface](Guide/interface.md): find the workspace and controls.
+- [Reference](#look-something-up): find module guides and details.
+
 ## Build your first level
 
 1. [Set up a Line, camera and ground](Guide/start.md). Try a short playtest and record its path.

@@ -2,6 +2,8 @@
 
 Use [touch controls](touch.md) for phones and tablets. The desktop workspace also supports touch mode through Preferences.
 
+For an overview of the workspace and its windows, see [Editor interface](interface.md).
+
 ## Navigate and edit faster
 
 - **Frame and navigate.** Press **F** to frame the selection. Middle-click a surface to focus it. Scroll over geometry to zoom toward the pointer. Hold the right mouse button and scroll to adjust fly speed for this session. Under **Preferences → General**, set **Camera Smoothing (s)** to zero for an instant response. On touchscreens, pan and pinch with two fingers.

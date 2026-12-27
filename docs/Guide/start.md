@@ -8,7 +8,6 @@ Start with a short stretch of flat ground. Once the Line can move and turn, add 
 2. Use **Create** to add a Line, a Follow Camera and Mesh objects. The viewport places a new object on the surface under the center of the view, or ahead of the camera. Check its position in the Inspector.
 3. Give a floor **Ground** collision and a lethal wall **Obstacle**. Use **None** for decoration. A material's appearance never changes the collision shape.
 4. In **Level Settings → Music**, import the track. Preview lets you scrub the Timeline without moving the authored starting pose. Press **Space** to play or pause at the current time. During playtest, Space controls the Line.
-5. Run **Level Settings → Level Checks** before sharing. Check missing references and unpaired broadcasts. Use **File → Export Bundle** to share one file, or copy the entire folder including `geometry` and the media directories.
 
 ## Check the starting pose
 
@@ -28,4 +27,10 @@ Select a waypoint marker, then drag its Move handle. Moving an ordinary point al
 
 Waypoints use world coordinates. Moving or reparenting the Line leaves the recorded path in place. To edit the starting transform, release the marker with Esc and turn off Preview.
 
-Next, try [camera keyframes](keyframes.md) or [save a bundle](files.md).
+## Add a checkpoint, finish and share
+
+Place a Crown across the recorded route after the first turn. Keep **Time - On Pickup** and **Line Data - Automatic** for the first trial. Create a Crown Icon and assign it on the Crown if you want a visible destination. Play from the start and cross the Crown. Then hit the obstacle and choose **Respawn**. Check that the Line returns to the Crown and waits for a click, tap or Space before continuing. Adjust the Crown's activation box so it covers only the intended part of the path.
+
+At the end of the route, create a Trigger and place its box across the Line's path. Set **Activation** to **Enter**, size the volume, and choose **Add Trigger Action → Level Complete**. Leave the action's Line at None to use the triggering Line. Playtest from the start: cross the Crown, avoid the wall, and enter the Trigger to check that the level completes.
+
+Save the level, run **Level Settings - Level Checks**, and fix missing references or unpaired broadcasts. Use **File - Export Bundle** to make a shareable copy. See [Crowns and Diamonds](checkpoints.md) and [files and bundles](files.md) for the controls.
