@@ -1,56 +1,48 @@
 # Adding More Objects
 
-Make a wall the Line can hit, then put two pickups in front of it. This time the run should end at the wall.
-
-Continue with your level or [download the starting point](/tutorial/01-floor.dlfclevel).
+We will add obstacle objects and collectible diamonds and crowns to the level, and assign them materials to give them color.
 
 ## Make a wall
 
-With **Preview** off, choose **Create → Mesh**. Name the new cube **Wall**. Enter the settings below and leave Rotation at zero.
+> Normally (*but not always, you'll see*), you should turn off **Preview** before editing objects.
 
-| Setting | Value |
-|---|---|
-| Position | `(0, 1, 32)` |
-| Scale | `(3, 2, 1)` |
-| Collision | **Obstacle** |
+Choose **Create → Mesh** which creates a default cube. We will use it as a wall to block the Line. Same as creating the floor, select the new Mesh in the **Hierarchy** and change its **Transform** properties to your liking.
 
-**Obstacle** makes the wall dangerous. Its color is a separate setting.
+Unlike the floor, we want the line to collide with the wall. In the **Mesh** section, set **Collision** to **Obstacle**.
+
+Here is an example, the wall is placed at `(0, 0, 15)` and scaled to `(15, 15, 1)`.
+
+![The wall](/media/first-light/wall-transform.png)
+
+Now when you Playtest, the Line will stop and the game will fail when it hits the wall. The Camera Preview window will prompt you to replay or exit Playtest.
 
 ## Give the wall a color
 
-A **material** is an asset that describes how a surface looks. You can use the same material on several objects.
+Up to now, everything we have created has been plain white. We can give the objects color by assigning them a **material**.
+
+> A [material](../materials.md) is an asset that describes how an object's surface looks. You can use the same material on several objects.
 
 1. Open **Assets** beside the Hierarchy. Choose **+ → Create → Material**.
-2. Select the new material and name it **Coral**. In the Inspector, click the **Albedo** color swatch. Choose a bright orange-red or enter `#FF5742` in the hex field. Close the picker.
-3. Return to **Hierarchy** and select **Wall**. In its Mesh section, click the circle at the right of **Material**. Choose **Coral**.
-4. Press **F** over the Viewport to inspect your wall.
-5. Select **Line**. Use the circle next to its **Material** field to assign **Coral** here too. This makes the trail easy to see against the white floor.
+2. Select the new material and give it a name. In the Inspector, click the **Albedo** (which is just a fancy term for *base color*) color swatch. This will bring up a color picker. Choose a color you like (such as a bright-red `#FF5742`) and close the picker. Alternatively you can edit the HEX value directly in the Inspector.
+3. Return to **Hierarchy** and select the wall you've just created. In its Mesh section, click the circle at the right of **Material**. This will open a list of available materials inside the project. Choose the material you just created. The wall will now appear in the color you picked.
+   > You can also drag the material from the Assets window and drop it onto the Material field in the Inspector.
 
-![The orange-red Wall with Coral in its Material field and Obstacle for Collision.](/media/first-light/wall.png)
+4. Similarly, you can create a material for the floor and the Line. Or you can use the same material for these objects.
 
-*The same cube shape works for both the floor and the wall. Collision determines how the Line interacts with each.*
+> If you don't assign a material to the object, it will use the default white material.
 
-## Place the pickups
+![The wall material Inspector](/media/first-light/wall-material.png)
 
-Create each object from the **Create** menu. Change only its **Position**.
+## Place the Collectibles
 
-| Object | Position | What happens during play |
-|---|---|---|
-| Diamond | `(0, 1, 10)` | The player collects it. |
-| Crown | `(0, 1, 20)` | The player gains a place to restart. |
+Diamonds and Crowns are important collectibles in Dancing Line. You can create them in the DLFC Level Editor via **Create → Diamond** and **Create → Crown**.
+
+Just like the original Dancing Line, the Diamond is an ordinary collectible, while the Crown also serves as a [checkpoint](../checkpoints.md) to resume the level from.
 
 ![The Diamond and Crown sitting above the same straight floor in the Viewport.](/media/first-light/pickups.png)
 
-*Both pickups sit on the centerline at X = 0.*
+Start **Playtest** and give them a try. If you fail after picking up a Crown, you can choose to **Respawn** to resume from the Crown's position and pick up time.
 
-## Test the checkpoint
-
-Start **Playtest** and press **Space** once. Let the Line travel straight. Watch the pickup counts as it collects the Diamond and the Crown. It should hit the wall just before eight seconds.
-
-![The Level failed panel with Respawn available and both counters at 1/1.](/media/first-light/obstacle.png)
-
-*At this stage the wall blocks the route. The two counters above the picture confirm that both pickups worked.*
-
-Choose **Respawn**. The Line waits there until you click or press Space again. Stop Playtest and save the level. In the next lesson, you’ll clear the path by moving the wall.
-
-[Download this stage](/tutorial/02-obstacle.dlfclevel) or continue to [Animating Objects](Animation.md).
+> Whatever you create within the level, respawn handling is always automatically managed by the DLFC Level Editor. You don't need to worry about state rewind or all that stuff at all.
+>
+> The only exception is if you write custom scripts, in which case you will need to handle the [respawn logic](../../Scripting/Checkpoints.md) manually in the scripts you write.

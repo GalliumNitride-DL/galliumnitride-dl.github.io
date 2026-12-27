@@ -4,7 +4,7 @@ Build a level, play it and share it as a single `.dlfclevel` file. This manual c
 
 | Section | What you’ll find |
 |---|---|
-| [Get Started](Guide/Beginner/README.md) | Make a 15-second level from scratch. Each lesson builds on the last. |
+| [Get Started](Guide/Beginner/README.md) | Make your first level from scratch. Each lesson builds on the last. |
 | [Advanced Topics](Guide/advanced.md) | Look up an editor control, learn an object’s settings or build a more involved effect. |
 | [Sample Levels](Guide/Samples/README.md) | Open a working level and change one thing at a time to see how it works. |
 

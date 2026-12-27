@@ -15,7 +15,7 @@ export default function Home() {
   const cn=useChinese();
   const title=cn?'创作指南':'Creator Guide';
   const intro=cn?'从第一段道路到完整的节奏关卡，学习如何搭建场景、制作动画和编写脚本。':
-    'Make your first 15-second level. Collect a Diamond, move a wall and open a pyramid as the Line reaches the finish.';
+    'Make your first level. Collect a Diamond, move a wall and open a pyramid as the Line reaches the finish.';
   return <Layout title={title} description={intro}>
     <main className="landing">
       <section className="hero-band">

@@ -1,36 +1,64 @@
 # Asset System
 
-Assets belong to the open level. A single asset can supply data to many objects. Select the asset in **Assets** to change it everywhere or select one object in **Hierarchy** to change that placement.
+If we want several walls to have the same color, we can create a single material and assign it to all of them. Later, changing **Albedo** on that material changes the color of every wall using it. This is what makes an asset useful. You can edit something once and reuse it throughout the level.
+
+The **Hierarchy** lists the objects in the scene. **Window → Assets** lists the resources available to the current level, including the ones you haven't assigned to anything yet. Select either an object or an asset to see its properties in the **Inspector**.
 
 ![Texture shared by a material and sprite. Two walls use the same material.](/media/advanced/assets.svg)
 
-*One texture feeds both the brick material and a Sprite. Changing the material affects both walls. Changing Wall A’s transform moves only that wall.*
+*The two walls share a material. The Sprite uses the same image as the material. Changing the material's color affects both walls, while the Sprite keeps its own color.*
 
 ## Add an asset
 
-1. Save your project with **File → Save as Bundle**. Import needs a saved destination.
-2. Open **Window → Assets**. Use **+ → Create** for an asset you author in the editor or **+ → Import** for a source file.
-3. Select the asset and set a descriptive name. Choose it from a compatible [reference field](selection.md#assign-or-locate-a-reference) or drag its tile onto the field on desktop.
-4. Save again. Keep the original source files for later edits.
+Open the **+** menu in Assets. **Create** adds an asset you can define in the editor. **Import** takes a file from your device. If Import is unavailable, [save the level](files.md) first. Save again after importing to include the new assets in your bundle.
 
-| Asset | Where to get it | What to do with it |
-|---|---|---|
-| Model | Import → Model (FBX) | [Place and edit a group](models.md) with independently movable parts |
-| Mesh | Built-in shapes, imported model contents or Import → Mesh (OBJ) | Choose geometry on a [Mesh object](mesh.md) |
-| Texture | Import → Texture | Set [filtering and wrapping](images.md), then assign it to a material, Sprite or skybox |
-| Font | Caviar Dreams or Import → Font | Change the appearance of [Text](sprite-text.md#text) |
-| Material | Create → Material | Choose [shading and surface inputs](materials.md) |
-| Sprite | Create → Sprite | Select a [rectangle of a texture](images.md#sprite) for a Sprite object |
-| Skybox | Create → Skybox | Assign a [sky](lighting.md) in Level Settings |
-| Shader Graph | Create → Shader Graph | Build a [Lit surface or a Screen Filter](../ShaderGraph/Examples.md) |
-| Script | Create → Script | [Attach logic](../Scripting.md) to an object or the scene |
+| Menu entry | What it adds |
+|---|---|
+| Create → Material | A [material](materials.md) with the Standard shader. You can assign a Lit graph later. |
+| Create → Shader Graph → Lit | A graph that defines the surface of a material and can move its vertices. |
+| Create → Shader Graph → Screen Filter | A graph that processes the picture at one point in the [post-processing list](post-processing.md). |
+| Create → Script | A [Lua script](../Scripting.md). Choose **Object Script** or **Scene Script** for a blank script. **Turn Meter (Scene)**, **Visibility (Object)** and **Open Bridge (Trigger)** include example code. |
+| Create → Skybox | A [skybox](lighting.md#skybox-inspector) you can assign under **Level Settings → Lighting**. |
+| Create → Sprite | A [Sprite asset](images.md#sprite) with its own choice of texture, crop and pivot. Assign it to a Sprite object to display it. |
+| Import → Model (FBX) | A [model](models.md) that can contain several meshes, materials and textures. You can review its parts before importing. |
+| Import → Mesh | A single [mesh](models.md#give-a-mesh-several-materials) from an OBJ file. One mesh can have several material slots. |
+| Import → Texture | A [texture](images.md#texture) from a PNG or JPEG image. |
+| Import → Font | A [font](images.md#font) from a TTF, OTF or TTC file. |
 
-To add a song, use [Level Settings → Music](settings.md#music).
+You can also right-click the empty area in Assets to open the menu. For music, use [Level Settings → Music](settings.md#music).
+
+Built-in mesh shapes (including **Half Pyramid**) and the **Caviar Dreams** font are available in every level. Their definitions are read-only. You can still change the properties of the objects using them.
 
 ## Find and manage assets
 
-Search by name or narrow the list to a type with the filter. Switch between the grid of thumbnails and the list to see file paths. Built-in meshes such as Cube and Half Pyramid and the built-in font are available in every level.
+| Control | Function |
+|---|---|
+| Filter | Restricts the list to one asset type. **All Types** removes this restriction. |
+| List / Grid | Switches between rows with details and larger thumbnails. Both views show the same assets. |
+| Search assets | Matches text in the asset's name, type or displayed path, regardless of capitalization. A model can appear because one of its contents matches. |
+| Open Contents | Opens a model's meshes and the materials and textures created with it. The chevron on the model does the same thing. **Back to Assets** returns to the main list. |
+| Refresh | Looks for new OBJ, image and font files in the saved level's working folder. Existing paths keep their asset entries. Use **Import** to bring in a file from elsewhere on your device. |
 
-An imported Model groups its generated assets. Open its chevron or choose **Open Contents** to browse the meshes, materials and textures it owns. Use **Back to Assets** to leave the group.
+The **Name** at the top of the Inspector is the name you see in the editor. **Rename** in the context menu changes the same field. Renaming an asset preserves references to it and leaves its file name alone.
 
-On desktop, right-click an editable asset for **Rename** or **Delete**. Use **Find References** first to see which fields need replacements. The object using a material and the material itself have separate names. To change one object's appearance independently, choose **Make Unique** on its material field before editing the copy.
+To assign an asset, use the circle beside a compatible field. On desktop, you can also drag an asset onto that field. See [Assign or locate a reference](selection.md#assign-or-locate-a-reference).
+
+### Which objects use this asset?
+
+On desktop, right-click the asset and choose **Find References**. This shows direct references. If you look up a texture, you might see the material using it. Look up that material in turn to find the walls.
+
+**Delete** asks you to confirm. The editor refuses to delete an asset that other items still need. Replace or clear those references first. A Script is a special case. The confirmation tells you how many attachments will be removed with it. Deleting a Model leaves the objects already placed in the scene and returns its contents to the main list.
+
+## Shader Graph and Script inspectors
+
+| Asset | Inspector entry | Function |
+|---|---|---|
+| Shader Graph | Lit / Screen Filter | Shows the type chosen at creation. The type is fixed. |
+| Shader Graph | Edit Graph | Opens the [Shader Graph editor](../ShaderGraph/Examples.md) for this asset. |
+| Shader Graph | Duplicate | Creates an independent graph. Existing materials and filters still use the original. |
+| Shader Graph | Status | Shows compilation progress and then the node and property counts, or a compilation error. |
+| Script | Target | **Scene** allows attachment in Level Settings. **Object** allows attachment to objects. **Trigger** restricts it to Triggers. Remove any incompatible attachments before changing the target. |
+| Script | Edit Script | Opens the code and the script's property definitions. Changes to the script apply to all its attachments. |
+| Script | Properties / Attachments | The number of properties defined by the script and the number of times it is attached in this level. Each [attachment](../Scripting/Attachments.md) can have its own values. |
+
+For the other asset inspectors, see [FBX and OBJ models](models.md), [Materials](materials.md), [Textures, sprites and fonts](images.md) and [Lighting and skyboxes](lighting.md).

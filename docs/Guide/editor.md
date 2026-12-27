@@ -1,61 +1,79 @@
 # Desktop controls
 
-Start with the [editor interface](interface.md) for a map of the default layout. For gestures and the landscape workspace, see [Touch controls](touch.md).
+The shortcuts below apply while you’re working in the Viewport. A focused text field, picker or specialized editor can use the same keys for its own commands. For the touch workspace, see [Touch controls](touch.md).
 
 ## Navigate and edit faster
 
-The Viewport orbits around a point called the pivot. Frame an object to move that pivot to the selection, then orbit to inspect the other side.
+The Viewport camera looks toward a point called the **pivot**. Framing an object moves the pivot to that object. Orbiting then lets you see it from the other side. This pivot belongs to the editor camera and is independent of the transform tool’s **Pivot** setting.
 
-| Input over the Viewport | Result |
+| Input | Result |
 |---|---|
-| **F** or double-click a Hierarchy row | Frame the selection or the clicked object |
-| **Shift+F** | Toggle follow view so the editor camera tracks a moving selection |
-| **Alt + left-drag** | Orbit around the current pivot |
-| Middle-click a surface | Center the view on the point under the cursor |
-| Middle-drag | Pan the camera and pivot together |
-| Scroll wheel | Zoom toward the surface under the cursor or straight ahead over empty space |
-| Hold the right mouse button and move the mouse | Look around in flythrough |
-| **W**, **A**, **S**, **D** while flying | Fly forward, left, back and right |
-| **Q** or **E** while flying | Fly down or up |
-| Hold **Shift** or scroll while flying | Temporarily triple speed or adjust the session’s fly speed |
-| Release the right button or press **Esc** | Leave flythrough and restore tool shortcuts |
+| **F** or **Edit → Frame Selected** | Fits the selection in the Viewport and centers the orbit pivot on it. Double-clicking a Hierarchy row frames that object. |
+| **Shift+F** | Toggles a view lock. The camera follows the moving selection while keeping its offset. |
+| **Alt + left-drag** | Orbits the view around the current pivot. |
+| Middle-click on a surface | Centers the view on the point under the pointer. |
+| Middle-drag | Pans the camera and its pivot together. |
+| Scroll wheel | Zooms toward the surface under the pointer. Over empty space the camera moves along the view direction. |
+| Hold the right mouse button and move the mouse | Looks around in flythrough mode. Release the button or press **Esc** to return to ordinary editing. |
 
-Under **Preferences → General**, set **Camera Smoothing (s)** to zero for immediate focus and framing.
+### Flythrough
+
+While you hold the right mouse button, **W**, **A**, **S** and **D** move forward, left, back and right. **Q** moves down and **E** moves up. Hold **Shift** to fly faster. The wheel changes the flying speed for the session. The on-screen speed is in world units per second.
+
+The tool shortcuts resume when you leave flythrough. **Preferences → General → Camera Smoothing (s)** controls how quickly the view settles after a framing operation.
 
 ## Transform objects
 
-Select an object, choose a tool and drag a colored handle. Release to commit one edit or press **Esc** during the drag to cancel it.
+A **gizmo** is the set of colored handles on the selection. Red is X, green is Y and blue is Z. Drag a handle to change the corresponding [Transform](transforms.md). Release to commit one edit or press **Esc** during the drag to cancel.
 
-| Tool | Shortcut | What to drag |
+| Tool | Shortcut | Handles |
 |---|---|---|
-| Move | **W** | An arrow for one axis, a plane for two axes or the center to move parallel to the screen |
-| Rotate | **E** | A ring around the desired axis |
-| Scale | **R** | An axis or the center for uniform scale. Select one object to scale it. |
+| Move | **W** | An arrow moves along one axis. A plane moves along two axes. The center moves parallel to the screen. |
+| Rotate | **E** | A ring rotates around its axis. The center of rotation depends on the Center / Pivot setting. |
+| Scale | **R** | An axis changes one scale component. The center scales uniformly. Select a single object to scale it. |
 
-Use **Global** for the scene axes or **Local** for the active object's axes. Scaling always uses local axes. **Center** places the tool at the center of the selection’s bounds. **Pivot** places it at the active object's origin. Try rotating a group of doors with **Pivot** at a hinge.
+| Toolbar setting | Meaning |
+|---|---|
+| Global | Aligns the Move and Rotate handles with the scene axes. |
+| Local | Aligns them with the active object. Scale always uses local axes. |
+| Center | Places the gizmo at the center of the selection’s bounds. |
+| Pivot | Places it at the active object’s origin. A door with its origin at the hinge swings from that hinge. |
 
-Set move, rotation and scale increments under **Preferences → General**. Hold **Ctrl** during a drag to snap. Increase **Gizmo Size** if a handle is difficult to grab.
+Changing these settings leaves the stored Inspector coordinates relative to the parent. Hold **Ctrl** during a drag to snap. You can press or release it partway through. [General preferences](interface.md) set the three increments and the handle size.
+
+If the handles are missing, check the active tool, the number of objects selected and whether Preview is driving that transform. A selected waypoint has its own Move handle. Press **Esc** to leave waypoint editing.
 
 ## Preview timing
 
-Click or drag across the Timeline to seek. Scroll over a detail to zoom in, then drag the scrollbar to pan. **Shift + wheel** scrolls between visible Game Start tracks if they overflow. Broadcast tracks have no fixed start on the song.
+The **Timeline** measures seconds from the start of the level. With a song loaded, the waveform helps you line up changes with the music. The playhead shows the current time. The toolbar percentage compares this time with the length of the song.
 
-- **Space** plays or pauses the clock outside Playtest. During Playtest it controls the Line.
-- **Step** advances one level frame (1/60 second). Use **Stop** to return to the beginning.
-- **0.5×**, **1×** and **2×** change the speed and pitch of playback and playtest. A key at level second 4 stays at second 4, even if you hear it after eight seconds at half speed.
+| Control or marking | Meaning |
+|---|---|
+| Ruler or waveform | Click or drag to seek. Scroll to zoom around the time under the pointer. |
+| Bottom scrollbar | Drag to move the visible interval without moving the playhead. The thumb represents the visible fraction. |
+| Track lanes | Show the selected target’s Game Start tracks over the waveform. **Shift + wheel** scrolls through lanes if they don’t all fit. Broadcast tracks depend on a signal and have no fixed start here. |
+| Waypoint and teleport marks | Show the selected Line’s [recorded path](line.md) in time. |
+| Shaded clip interval | Shows where the current [Keyframe clip](keyframes.md) falls on the level clock. Keys themselves use local clip time. |
+| Play / Pause, Stop, Step | Advance or pause time, return to zero, or move ahead by one level frame. **Space** toggles playback outside Playtest. |
+| Speed | Changes how fast you hear the music and see the motion. At **0.5×**, a key at 4 seconds is still at 4 seconds on the ruler. You reach it after 8 seconds of playback from zero. |
 
-Enable **Preview** to see the [animation](animation.md) pose at the playhead. Use **Camera Preview** to see the level cameras. The toolbar **Fog** switch affects the editing view only.
+Enable **Preview** to see the [animated pose](animation.md) at the playhead. Use **Camera Preview** to check what the player will see. Use **Playtest** to check interactions such as collisions and broadcasts.
 
 ## See farther in the viewport
 
-If distant scenery disappears while editing, increase **Preferences → General → Editor Camera Far Clip**. The distance defaults to 1,000 world units and accepts values from 1 to 100,000. It applies across projects. Camera Preview and Playtest use each [level camera’s own clipping settings](cameras.md).
+If distant scenery disappears while editing, increase **Preferences → General → Editor Camera Far Clip**. If it disappears only in Camera Preview, check the [level camera’s clipping settings](cameras.md). Moving the editor’s far plane won’t change that camera.
 
 ## Adjust a number
 
-Drag the slider beside a bounded value such as **Field Of View** or **Smoothness**. One drag takes one Undo. In narrow panes, drag the numeric caption or enter the number directly. Hold **Shift** while dragging the caption for finer changes or **Alt** for larger ones. Right-click **Reset Property** where available. Reset the whole vector from its caption or one axis from its label.
+| Input | Effect |
+|---|---|
+| Click the number | Enters a precise value. Press **Enter** to commit or **Tab** to advance to the next field. |
+| Drag a numeric label | Changes the value without opening the text input. Hold **Shift** for finer changes or **Alt** for larger ones. |
+| Drag a slider | Adjusts a value with a limited range. One drag takes one Undo. On a narrow panel the number can remain available when the slider is hidden. |
+| Right-click → Reset Property | Restores a field’s default where available. Use the vector label for all components or an axis label for one component. |
 
 ## Compare and copy items
 
-You can keep several waypoints, trigger actions, script attachments or animation nodes open at once. Clicking a title selects it even when you close the row. Clicking a field moves the highlight to that field alone. Your Hierarchy selection stays intact. A container’s chevron shows or hides its children separately. Right-click a collection header or open a track menu for **Expand All** and **Collapse All**.
+You can expand several entries at once. Clicking a title selects that entry even when the same click closes its details. A container’s chevron controls its children separately. Use **Expand All** and **Collapse All** from a collection’s menu where available.
 
-For object copies, field values and reference assignment, see [Selection and History](selection.md).
+A field highlight tells you what a copy command will act on. The objects selected in the Hierarchy stay selected. See [Selection and History](selection.md) for field types, reference assignment and Undo.

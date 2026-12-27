@@ -1,16 +1,17 @@
 # Next Steps
 
-You’ve made a complete level. Try one change on a copy of [First Light](/tutorial/04-first-light.dlfclevel) before starting a larger project.
+Now you've made a complete level with a Line, camera, crown and diamond, obstacles and triggers, and an ending pyramid - essentially that's all you need to make a decent level!
 
-| I want to… | Where to start |
-|---|---|
-| Give the player a corner to turn | [Line and Road Maker](../line.md) shows how to record a run, edit its waypoints and turn that path into ground. |
-| Make the scene respond to the player | [Triggers and broadcasts](../triggers.md) explains how to run several actions from a single event. |
-| Fly the camera along a route | Use a Keyframe Camera and [keyframe animation](../keyframes.md) to pose the camera at specific times. |
-| Bring in my own artwork | [Asset System](../assets.md) covers importing files. Try a model with [Model Lab](../Samples/Model.md). |
-| Add sparks when the gate opens | Learn how to make a burst in [Particle Systems](../particles.md). |
-| Change the mood of the whole level | Try [lighting](../lighting.md) and [post-processing](../post-processing.md). |
-| Make a new surface or screen effect | [Create a shader graph](../../ShaderGraph/Examples.md) and preview it in the editor. |
-| Write custom behavior | [Scripting](../../Scripting.md) moves a cube each time the player turns. |
+But what we have covered so far is just a fraction of DLFC Level Editor's capabilities. There are many more features to explore, such as:
 
-Before you share your level, run [Level Checks](../checks.md). Open a copy of the exported bundle and try it from the beginning.
+- [**Keyframe-based animations**](../keyframes.md): Use the keyframe animation node to create keyframe-based animations for properties.
+- [**Assets**](../assets.md#add-an-asset): Import your own models, textures and fonts to use in your levels.
+- [**Sprites**](../sprite-text.md#sprite): Use sprites to insert images and create billboards in your levels.
+- [**Particle systems**](../particles.md): We support almost every feature of Unity's particle system.
+- [**Post-processing effects**](../post-processing.md): Use Unity's post-processing stack to add visual effects to your levels.
+- [**Shaders**](../../ShaderGraph/Examples.md): Create your own shaders for materials or screen effects, fully compatible with the Animation system.
+- [**Scripting**](../../Scripting.md): Write scripts to create custom behaviors for the level or scene objects.
+
+![The Piano in DLFC Level Editor](/media/first-light/piano.png)
+
+We look forward to seeing what you can create with DLFC Level Editor!

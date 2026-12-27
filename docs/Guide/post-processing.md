@@ -1,42 +1,106 @@
 # Post-processing
 
-Use a level camera to adjust color, highlights and lens effects. Keep the camera in the same position while comparing settings.
+Post-processing changes the picture after the [cameras](cameras.md) have finished drawing the level. You can see the result in **Camera Preview** and Playtest. The editing Viewport and the editor interface keep their original appearance.
 
 ## Grade the final picture
 
-Open **Level Settings → Post-processing** and **Camera Preview**. The level cameras combine in depth order. The effect list starts empty. Choose **+ Add Effect**, then drag entries by their grips to change the order. The top effect runs first. You can add an effect more than once. Each copy has its own values and animation bindings. The editing viewport and interface keep their original colors.
+Open **Level Settings → Post-processing**. The list starts empty. Use **+ Add Effect** to append an effect. You can add the same effect several times.
 
-- Try **Bloom** on a bright emissive object. Threshold controls which highlights contribute. Lower Threshold for a dimmer source. Move **Color Adjustments** above Bloom to change the brightness that enters the threshold.
-- **Color Adjustments** includes exposure, contrast, saturation, hue and a color filter. **Tonemapping** offers None, Neutral and Filmic. On hardware without a suitable HDR target, bloom and tonemapping are bypassed.
-- **Vignette** shapes the corners. **Lens** controls distortion, scale and chromatic shift. **Screen Fade** blends the final image toward a color. Key its opacity from 0 to 1 for a fade out.
-- Deselect objects and assets to edit scene tracks. Animate effect switches and values with property nodes or keyframes. The tonemapping mode stays fixed.
+The editor applies the effects from top to bottom. Each effect receives the picture produced by the one above it. For instance, raising Exposure **before** Bloom can make more of the picture glow. Raising it **after** Bloom brightens the picture with the glow already in it.
+
+| Control | Function |
+|---|---|
+| Entry title | Expands or collapses the settings. Collapsing an effect leaves it running. |
+| Enabled | Uncheck to skip this effect and keep its settings. |
+| Grip | Drag to change the order. You can also use **Move Up** or **Move Down** in the context menu. Animations stay with the effect you move. |
+| Insert Before / Insert After | Places a new effect next to this one. |
+| Copy Effect / Paste as New | Copies the settings into a separate entry. The copy has its own animation targets. |
+| Remove Effect | Deletes the entry. If animations refer to it, the editor asks before removing the associated bindings. The trash button does the same thing. |
+
+To animate an effect, choose **Edit → Deselect All** and open **Animation**. The scene's [animation properties](properties.md) include **Enabled** and individual effect values. If you have two instances of the same effect, check which entry you are animating.
+
+## Bloom
+
+Bloom spreads light from bright areas into their surroundings.
+
+| Field | Range | Function |
+|---|---|---|
+| Threshold | 0 to 16 | Brightness above which a pixel contributes to the glow. The editor compares the brightest of its red, green and blue channels with this value. |
+| Intensity | 0 to 8 | Strength of the glow added to the original image. At 0 you get the original image. |
+| Scatter | 0 to 1 | How far the glow spreads around the bright areas. |
+| Tint | Color | Colors the glow. White preserves its original color. |
+
+Bloom and Tone Mapping require a high dynamic range (HDR) image. On devices where the required HDR format is unavailable, the editor skips these effects.
+
+## Color Adjustments
+
+| Field | Range | Function |
+|---|---|---|
+| Exposure (EV) | −8 to 8 | Each increase of 1 doubles the brightness. Each decrease of 1 halves it. |
+| Contrast | −100 to 100 | Increases or decreases the difference between light and dark areas around middle gray. At −100 the picture becomes uniformly gray. |
+| Saturation | −100 to 100 | Controls how vivid colors are. At −100 the picture is grayscale. |
+| Hue Shift | −180° to 180° | Rotates the hues in the picture. |
+| Filter | Color | Multiplies the picture by the chosen color. White leaves it unchanged. |
+
+## Tone Mapping
+
+**Mode** determines what happens to highlights that would otherwise be too bright to display. **None** passes the picture through. **Neutral** leaves darker values alone and gradually compresses highlights above middle gray. **Filmic** also changes the contrast of the darker areas. You can animate **Enabled**, but the mode itself is fixed.
+
+## Vignette
+
+| Field | Range | Function |
+|---|---|---|
+| Color | Color | The color the picture fades toward at the corners. |
+| Intensity | 0 to 1 | How much of this color appears at the outer edge of the vignette. |
+| Softness | 0.01 to 1 | Width of the transition. Higher values bring the shading closer to the center. |
+| Center X / Center Y | 0 to 1 each | Horizontal and vertical position of the unaffected center. The middle of the picture is `(0.5, 0.5)`. |
+
+## Lens
+
+| Field | Range | Function |
+|---|---|---|
+| Chromatic Shift | 0 to 1 | Separates the red and blue channels near the edges. |
+| Distortion | −1 to 1 | Bends the picture around its center. The two signs bend it in opposite directions. At 0 there is no bend. |
+| Scale | 0.5 to 2 | Magnifies the picture about its center. Use a value above 1 to crop out stretched edges after distortion. |
+
+## Screen Fade
+
+**Color** is the solid color to fade to. **Opacity** controls the blend, from 0 for the original picture to 1 for the solid color. If you want the final picture to be exactly this color, put Screen Fade last.
 
 ## Make a screen filter
 
-1. Choose **Assets → + → Create → Shader Graph → Screen Filter**. Choose **Lit** for a surface material. The graph type is fixed at creation.
-2. The new filter already connects **Sample Input → RGB** to **Output → Base Color**, so it passes the previous image through unchanged. Insert **One Minus** between them to invert the test pattern. For distortion, change **Screen Position** and feed it into the sample’s UV. **Input Size** gives the image dimensions and the size of one texel.
-3. In **Level Settings → Post-processing**, choose **+ Add Effect → Screen Filter**. Pick the graph in **Shader**. Set its exposed properties directly on the effect. **Reset All Properties** restores that instance’s defaults.
-4. To animate a parameter, deselect objects and add a scene animation for that filter’s float, vector or color property. Texture references stay fixed. Two effects can use the same graph with independent settings and animation. Remove or retarget parameter tracks before switching the graph.
+A **Screen Filter** is an effect you define in a [Shader Graph](../ShaderGraph/README.md). Choose **Assets → + → Create → Shader Graph → Screen Filter**. The graph type is fixed when you create it.
 
-The filter outputs Base Color plus Emission. It can sample one additional texture. A missing or invalid filter passes the input through.
+A new filter connects **Sample Input → RGB** to **Output → Base Color**. This sends the incoming picture straight to the output, so you won't see any change yet. The filter adds **Emission** to **Base Color**. It can sample one additional texture besides the incoming picture.
+
+| Field | Function |
+|---|---|
+| Shader | Selects a Screen Filter graph directly. You don't need to create a material. **None (bypass)** passes the picture through unchanged. |
+| Exposed properties | Values for this particular copy of the filter. Two entries can use the same graph with different settings. You can animate float, vector and color values. Texture assignments stay fixed. |
+| Edit Graph | Opens the graph shared by all its users. |
+| Reset All Properties | Removes the overrides on this entry and restores the defaults defined in the graph. |
+
+Changing **Shader** clears the old overrides. If you have animated a graph property, remove or retarget that animation before switching graphs. A missing or invalid filter passes the picture through unchanged.
 
 ![Screen Filter graph and effect parameters](/media/reference/ScreenFilter.png)
 
-*Edit the graph to change the filter’s calculation. Edit the exposed properties in Level Settings to adjust just one copy of the filter.*
+*Edit the graph to change the calculation for all copies. Use Level Settings to change the values for just one copy.*
 
 ## Read depth and normals in a screen filter
 
-To try a depth mask, [create a screen filter](#make-a-screen-filter). Divide **Scene Depth** in **Eye** mode by 10, apply **Saturate**, and connect the result to **Base Color**. Surfaces 5 units ahead of the camera appear midgray. Surfaces at 10 units or farther appear white.
+The color and the depth at the same point on the screen can come from different objects. If you look through a transparent window, you see the glass, but the depth may belong to the wall behind it.
 
-| Screen Filter node | Result |
+| [Texture node](../ShaderGraph/Nodes/Texture.md) | What it reads |
 |---|---|
-| Scene Depth | **Eye** measures forward distance in world units. **Linear 01** divides that distance by the camera’s far clip distance. **Raw** returns device depth, which may use reversed Z. |
-| Scene Normal | World-space surface normal. To visualize it, multiply by 0.5, add 0.5, then use **Split** and **Combine** to route XYZ to RGB. |
-| Scene Position | World-space point reconstructed from depth and the camera projection. |
-| Screen Texel Size | One pixel in UV units, `(1 / width, 1 / height)`. Multiply by `(1, 0)` and add to **Screen Position** to sample one pixel to the right. |
+| Sample Input | The picture after the preceding effect, or the combined camera picture for the first effect. |
+| Input Size | The input image dimensions and the size of one texel. |
+| Scene Depth | **Eye** gives the distance along the camera's forward axis in level units. **Linear 01** divides that distance by the far clip distance. **Raw** gives device depth, which can be reversed. |
+| Scene Normal | The surface normal in world space. |
+| Scene Position | The position in world space reconstructed from depth and the camera's projection. |
+| Screen Texel Size | One screen pixel in UV units, `(1 / width, 1 / height)`. |
 
-Leave the UV on the first three nodes empty to sample the current pixel. UVs clamp at the image edges. These nodes read opaque geometry before transparent objects and post-processing. **Sample Input** reads the previous effect’s color, so a distortion earlier in the stack can move the color away from the original depth. For best alignment, perform the distortion in this filter and give the color and depth samples the same UVs.
+Leave the UV input empty to sample the current pixel. Samples outside the picture use the edge values. **Scene Depth**, **Scene Normal** and **Scene Position** read opaque geometry before transparent objects and post-processing. An earlier Lens effect can distort the picture without moving the corresponding depth samples.
 
-The graph preview uses a test sphere in front of a plane. Check the actual level in **Camera Preview**. For depth and normals, use a single camera or a final camera that clears the full image. If several cameras contribute to the image or a required buffer is unavailable, the affected filter passes the previous image through. Other effects continue to run.
+The graph preview uses a sphere in front of a plane. Check your own level in **Camera Preview**. A filter that needs scene data works with a single camera or a final camera that clears the whole picture. If several cameras contribute to the picture or a required buffer is unavailable, the editor skips that filter and continues with the next effect.
 
-Try the **Depth veil** and **Normal survey** filters in [Shader Lab](shader-lab.md).
+See **Depth veil** and **Normal survey** in [Shader Lab](shader-lab.md).

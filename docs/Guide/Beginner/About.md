@@ -1,8 +1,16 @@
 # About DLFC Level Editor
 
-DLFC Level Editor lets you build a rhythm game level and play it as you work. You decide where the path goes, what the player sees and how the scenery moves. The player controls a moving cube called the **Line**. A tap or click starts the run. While the Line is on the ground, another tap turns it.
+Welcome to DLFC Level Editor!
 
-In this tutorial you’ll build a straight path. You can watch the whole run after the first tap.
+With DLFC Level Editor, you can build a Dancing Line fan-made level and play it as you work.
+
+DLFC Level Editor features the following:
+- [Preview animations](../animation.md)
+- [Auto checkpoint rewind](../checkpoints.md#check-a-crown-rewind)
+- [Playtest levels](../controls.md)
+- [Import textures and models](../assets.md#add-an-asset)
+- [Basic shader and screen effect support](../../ShaderGraph/Examples.md)
+- [Scripting with Lua](../../Scripting.md)
 
 ## Find your way around
 

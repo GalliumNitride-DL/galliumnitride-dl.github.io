@@ -77,7 +77,6 @@ def main():
         raise SystemExit("Checks require Python assertions. Disable optimized mode.")
     check_pages()
     check_samples(args.game)
-    run("first_level.py", "--check")
     run("lua_pages.py")
     run("graph_docs.py", "--check")
     if args.game:

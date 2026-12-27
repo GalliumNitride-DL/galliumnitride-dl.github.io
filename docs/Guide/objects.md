@@ -1,65 +1,67 @@
 # Object Types
 
-An object has a place in the **Hierarchy** and a position in the level. An [asset](assets.md) supplies reusable data. For example, two Mesh objects can have different positions and share one stone material.
+Everything you place in a level appears in the **Hierarchy**. Choose an object from **Create** to add it, or select one you already have to see its properties in the **Inspector**.
 
-Choose **Create**, then select the new object in the Hierarchy to edit it. Start with [Transforms and shared properties](transforms.md) for **Name**, **Enabled**, **Transform** and **Scripts**.
+Each object has a [name, an Enabled switch and a Transform](transforms.md). The object's type determines which fields you see below the Transform. If you select several objects, the Inspector shows the settings they have in common.
+
+> What’s the difference between an object and an [asset](assets.md)? Suppose we have ten trees in a level. Each tree is an object with its own position and rotation. All ten can use the same mesh and material assets.
 
 ## Empty
 
-Creates a parent with just the shared controls. Group several pieces under an Empty to rotate them together around a pivot.
+An Empty has just the shared settings. It has a position and a pivot even though there's nothing to see in Playtest. Place other objects under it in the Hierarchy to [move or rotate them as a group](transforms.md#build-a-hinged-door).
 
 ## Mesh
 
-A new Mesh uses a plain cube. Assign geometry, material and collision separately. See [Mesh](mesh.md) for the difference between a floor, a hazard and decoration.
+A [Mesh](mesh.md) gives a 3D model a place in the level. You can choose its shape, assign materials and decide whether it acts as Ground, an Obstacle or scenery. A new Mesh is a plain cube.
 
 ## Sprite
 
-Displays a flat image. Create a [Sprite asset](images.md) first and assign it in the [Sprite Inspector](sprite-text.md). A new Sprite has no image.
+A [Sprite](sprite-text.md#sprite) displays a flat image in the scene. Assign a Sprite asset to see it. You can tint it, flip it or make it face the camera.
 
 ## Text
 
-Displays a label in the scene. Use [Text settings](sprite-text.md#text) for its font, size, alignment and wrapping.
+[Text](sprite-text.md#text) displays a string in the scene. You can choose the font, fit the lettering to a rectangle and set its alignment, wrapping and facing.
 
 ## Light
 
-Choose a [Directional, Point or Spot light](light.md) to illuminate scenery or cast shadows.
+A [Light](light.md) illuminates objects and can cast shadows. Choose Directional, Point or Spot. The Sun in a new level is a Directional light.
 
 ## Water
 
-Creates a surface with waves, reflection and refraction. [Water](water.md) has no gameplay collision.
+[Water](water.md) draws a surface with waves and optional reflection and refraction. The Line can pass through it.
 
 ## Particle System
 
-Emits individual particles over time or in bursts. Start with [a burst of sparks](particles.md#make-a-burst-of-sparks).
+A [Particle System](particles.md) emits small images or meshes. Its modules control how particles appear, move, interact with the scene and disappear.
 
 ## Particle Force Field
 
-Influences linked emitters. Adjust shape, range, direction, gravity, rotation, drag and falloff, then link the field in [External Forces](particles.md#connect-the-scene).
+A [Particle Force Field](particles.md#connect-the-scene) affects particles from the systems that reference it under **External Forces**. It has no effect on the Line.
 
 ## Line
 
-The player steers this object. [Line and Road Maker](line.md) covers speed, turns, waypoints, recording and building a playable road.
+The [Line](line.md) is the player’s moving cube. Its Inspector controls speed, turns, appearance and what happens when it dies. You can also record its path and build a road from it.
 
 ## Trigger
 
-Runs a list of actions when a Line enters, turns inside or leaves a volume. Use [Triggers, Trigger Actions and Broadcasts](triggers.md) to control gameplay and start animations.
+A [Trigger](triggers.md) runs actions when a Line enters a volume, turns inside it or leaves it. Actions can affect the Line, control a camera or particle system, send a broadcast or end the level.
 
 ## Crown
 
-A [checkpoint](checkpoints.md) records a place and time to resume after a collision. A Crown has its own activation volume.
+A [Crown](checkpoints.md#set-up-a-crown) is a checkpoint. It has its own pickup volume and determines when and where the player resumes the level.
 
 ## Crown Icon
 
-A visual destination for a collected Crown’s aura. Create the icon, position it and select it in the [Crown](checkpoints.md#set-up-a-crown) Inspector. Its own Inspector contains just the shared controls.
+A [Crown Icon](checkpoints.md#crown-icon) gives a collected Crown’s aura a destination. It has only the shared Inspector fields. Choose the icon on the Crown itself.
 
 ## Diamond
 
-A [collectible](checkpoints.md) with its own activation volume. Choose the Line, material and spin speed.
+A [Diamond](checkpoints.md#diamond) is a collectible. Its Inspector controls which Line can collect it, what it looks like and the shape of its pickup volume.
 
 ## Follow Camera
 
-A [Follow Camera](cameras.md#follow-camera) frames a moving Line. Adjust its distance and smoothing, then animate its orbit with a Rotation node.
+A [Follow Camera](cameras.md#follow-camera) follows a Line. Its rotation determines the angle from which you see the Line.
 
 ## Keyframe Camera
 
-A [Keyframe Camera](cameras.md#keyframe-camera) can stay in a fixed location or follow a path you author. Try [a four-second camera move](keyframes.md#make-a-four-second-camera-move).
+A [Keyframe Camera](cameras.md#keyframe-camera) uses its own Transform. It can stay still or move along a path you animate.

@@ -1,6 +1,6 @@
 # DLFC Creator Guide
 
-The English and Simplified Chinese creator site for DLFC UGC 0.5. This repository contains public documentation, the Docusaurus site, four sample labs, four First Light tutorial bundles and three agent skills. It can be built without Unity or the game repository.
+The English and Simplified Chinese creator site for DLFC UGC 0.5. This repository contains public documentation, the Docusaurus site, four sample labs and three agent skills. It can be built without Unity or the game repository.
 
 ## Preview both languages
 
@@ -20,6 +20,7 @@ For styling, `npm start` runs the development server for English. Use `npm start
 
 | Content | Source |
 |---|---|
+| Style and review | [Writing guide](WRITING_GUIDE.md) |
 | English | [docs](docs/README.md) |
 | 简体中文 | [i18n/zh-Hans](i18n/zh-Hans/docusaurus-plugin-content-docs/current/README.md) |
 | Shader formulas, compiled examples, API snapshots | [Reference workflow](scripts/README.md) |

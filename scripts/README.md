@@ -16,7 +16,7 @@ The checks compare both language trees, shader node pages, plots, Lua signatures
 | Guides, recipes, API copy | Edit both `docs/` and `i18n/zh-Hans/docusaurus-plugin-content-docs/current/`. Use the same file names and stable identifiers. |
 | Node examples, formulas or related nodes | Edit [node-notes.psv](../data/node-notes.psv) using one pipe-delimited row per kind. Run `python scripts/graph_docs.py`. The files under both `ShaderGraph/Nodes` folders and the SVGs in `static/media/shader-graph` are generated. |
 | Lua signatures and English API descriptions | After updating both guides, run the source review below to refresh [lua-api.json](../data/lua-api.json). |
-| First Light tutorial | Edit [first_level.py](first_level.py) and the matching steps in the Get Started lessons. Run `python scripts/first_level.py` and recheck each bundle in DLFC. |
+| Get Started | Edit `docs/Guide/start.md` and `docs/Guide/Beginner/` together. The lessons continue with the reader’s own saved level. |
 | Object, callback and helper detail pages | Edit templates and explanatory notes in [lua_pages.py](lua_pages.py). Run `python scripts/lua_pages.py --write` after updating the verified API data. |
 | Agent guidance | Edit the [skill sources](../skills/README.md). Run `python scripts/check.py --pack` after any change to skills, API data or the Lua chapters in the ZIPs. The packages are written to `static/downloads/`. |
 

@@ -1,34 +1,56 @@
 # Transforms and shared properties
 
-Each row in the Hierarchy represents an object. Select one to see its name, enabled state, position, rotation and scale. The section below Transform depends on the [object type](objects.md).
+Select an object in the **Hierarchy** or the **Viewport** to edit its properties. The first two rows and the **Transform** section are common to every [object type](objects.md). You’ll find the object’s own settings below them and **Scripts** at the end.
+
+## Name and Enabled
+
+| Field | What it controls |
+|---|---|
+| **Name** | The name you see in the Hierarchy, pickers and other editor windows. Two objects can have the same name. Renaming one keeps its references intact. |
+| **Enabled** | Whether the object appears and participates in the level. Turning it off hides the object and disables its scene interactions, including collisions. The Hierarchy dims disabled objects. |
+
+Disabling a parent also disables its children. Each child keeps its own **Enabled** setting, so turning the parent back on brings back only the children that were enabled.
+
+> A disabled object can still receive a broadcast and play an animation. This is useful if you want the object to appear later. Animate **Enabled** on the object and send it a [broadcast](triggers.md#open-a-gate-with-a-broadcast) when it should appear.
 
 ## Position, rotation and scale
 
-The Inspector shows a transform **relative to the parent**. At the root of the Hierarchy these values are in world space. X is right, Y is up and Z is forward for an unrotated object.
+The **Transform** describes where the object is, which way it faces and how large it is. Each field has three components in **X, Y, Z** order. In the level’s coordinate system, positive X points right, positive Y points up and positive Z points forward.
 
-| Field | Meaning | Example |
-|---|---|---|
-| Position | Offset from the parent origin along its axes | `(0, 2, 0)` puts a root object two units above the origin |
-| Rotation | Angles in degrees around the local axes | `(0, 90, 0)` turns forward toward +X under an unrotated parent |
-| Scale | Size multiplier along each axis | `(4, 1, 8)` turns a unit cube into a platform four units wide and eight long |
+| Field | Meaning |
+|---|---|
+| **Position** | Location of the object’s pivot, in units along the parent’s axes. At `(0, 0, 0)` the pivot coincides with the parent’s origin. |
+| **Rotation** | Angles in degrees around the X, Y and Z axes, relative to the parent. A Y rotation of `90` turns the forward direction from +Z to +X. |
+| **Scale** | Size multiplier on each local axis. `(1, 1, 1)` keeps the original size. The parent’s scale also affects the final size and the spacing between its children. |
 
-**Global** and **Local** change the gizmo orientation. The Inspector still shows local values. For recorded Line positions, see [world-space waypoints](line.md#edit-waypoints).
+These values are in **local space**. For an object at the top level of the Hierarchy, local space and world space coincide. A child inherits the movement, rotation and scale of its parent.
 
-## Build a hinged door
+**Global** and **Local** on the toolbar change the direction of the handles you drag in the Viewport. The Inspector still displays local values. See [Desktop controls](editor.md) for the difference between **Center** and **Pivot**.
 
-1. Create an **Empty** and name it `Hinge`. Place its origin at the left edge of the door.
-2. Create a **Mesh** and drag its Hierarchy name onto Hinge. Keep Hinge at unit scale.
-3. Give the child local **Position** `(1, 0, 0)`, **Rotation** `(0, 0, 0)` and **Scale** `(2, 3, 0.2)`. Its left edge now touches the hinge.
-4. Change Hinge’s Y rotation from `0` to `90`. The door swings around its edge. To open it during play, [animate](animation.md) Hinge’s Rotation.
+A few object types use their Transform differently.
 
-Reparenting tries to preserve the object's world pose and recalculates its local fields. A zero scale on the destination can prevent the move. A rotated, unevenly scaled parent can distort a child. Keep pivot groups at unit scale and resize their visible children.
+- A [Line](line.md#set-the-starting-pose) with no waypoints starts at its Position and Rotation. Recorded waypoints are in world space and take precedence at the start of Playtest.
+- A [Follow Camera](cameras.md#follow-camera) calculates its position from a Line and uses Rotation as the viewing angle.
+- A [billboard](sprite-text.md#facing-and-sorting) faces the camera while keeping its original Rotation for when you switch back to Fixed.
 
-## Name, Enabled and Scripts
+## Parents and pivots {#build-a-hinged-door}
 
-Give objects names you can find in the Hierarchy, such as `West Door`. Reference fields keep their target when you rename it. Two objects may share a name.
+Drag an object’s name onto another object in the Hierarchy to make it a child. The editor recalculates its local Transform to keep it in place. A zero scale on the new parent can prevent the move. A rotation combined with uneven parent scale can distort a child.
 
-Turn off **Enabled** to hide an object and disable its scene interaction. A disabled parent also hides its descendants, while each child keeps its own Enabled setting. Disabled rows appear dim in Hierarchy.
+An Empty is useful when several objects need to share a pivot. For a door, place the Empty at the hinge and make the door its child. Rotating the Empty now swings the door around its edge. Keeping the Empty at unit scale lets you resize the door independently.
 
-Animation tracks can still receive broadcasts and change Enabled. An active [script attachment](../Scripting.md) on a hidden owner can still run logic. Disable the attachment separately to silence its callbacks.
+## Scripts {#name-enabled-and-scripts}
 
-To change a shared field on several objects together, see [Selection and History](selection.md).
+An attachment connects a [script asset](../Scripting/Attachments.md) to this particular object. The same script can be attached to several objects, each with its own settings.
+
+| Control | What it does |
+|---|---|
+| **+ Add Script** | Opens the picker for compatible scripts. Create a script in Assets first if the list is empty. |
+| **Enabled** inside an attachment | Lets that attachment receive callbacks during an approved Playtest. Disable the attachment separately if its code should stop when its owner is hidden. |
+| Script properties | Use the defaults from the script until you override them here. **Reset** for an individual property or **Reset Overrides** for the attachment restores the script defaults. |
+| Drag handle or **Move Up** and **Move Down** | Changes the order of attachments on this object. |
+| Trash button | Removes the attachment from this object. The script asset stays in Assets. |
+
+Right-click the attachment header for **Edit Script**, **Change Script** and the copy and paste commands. Editing the script changes the shared asset. **Paste as Values** applies settings to another attachment of the same script.
+
+For editing several objects at once, see [Selection and History](selection.md).

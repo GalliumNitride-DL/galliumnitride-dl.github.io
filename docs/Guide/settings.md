@@ -1,36 +1,59 @@
 # Level Settings
 
-Open **Window → Level Settings** to change the whole level. On touchscreens, tap the sliders in the upper left. The settings stay with the level when you share it.
+When you select an object, you can change its properties in the Inspector. Where do you change the properties of the level itself?
 
-| Section | Use it for |
+Open **Window → Level Settings**. On a touchscreen, tap the sliders in the upper left. Unlike your Preferences, these settings are saved with the level.
+
+| Section | What you can change or inspect |
 |---|---|
-| [Music](#music) | Import the track and inspect its timing |
-| [Environment](#environment) | Adjust gravity and fog |
-| [Lighting](lighting.md) | Choose a Sun, skybox, ambient colors and reflection strength |
-| [Post-processing](post-processing.md) | Arrange effects on the combined camera image |
-| [Scripts](../Scripting.md) | Attach logic that receives events across the scene |
-| [Level Statistics and Level Checks](checks.md) | Inspect costs and locate broken connections |
+| [Music](#music) | The level's soundtrack. |
+| [Environment](#environment) | Gravity and fog. |
+| [Lighting](lighting.md) | The sun, skybox, ambient light and reflections. |
+| [Post-processing](post-processing.md) | Effects applied to the picture from the level's cameras. |
+| [Scripts](#scripts) | Scripts attached to the scene. |
+| [Level Statistics and Level Checks](checks.md) | The contents of the level and problems the editor can find. |
 
-![Level Settings beside the First Light course, with Sun and Sky assigned](/media/first-light/lighting.png)
+![Level Settings with Sun and Sky assigned](/media/first-light/lighting.png)
 
-*First Light uses the Sun object and the Sky asset for lighting. Import the soundtrack in Music at the top of the same panel.*
+*In this level, Sun is a Light object in the Hierarchy and Sky is a Skybox asset in Assets. Both are assigned in Level Settings.*
 
 ## Music
 
-Save the level, then choose **Music → Import**. Select one MP3, Ogg Vorbis or WAV file. The track must be 2 seconds to 5 minutes long and no larger than 12 MiB. On Android, use **Device Files** to choose an external file.
+A level can have one music track. Save the level before importing music. You can use an MP3, Ogg Vorbis (`.ogg`) or WAV file from 2 seconds to 5 minutes long, up to 12 MiB.
 
-The waveform appears in the Timeline. Start playback at zero and place a turn or animation against a recognizable sound. Use [half-speed playback](editor.md#preview-timing) to adjust a tight transition. The level can continue after the song ends. Use a [Level Complete action](triggers.md#action-reference) to finish the run.
+| Control | Function |
+|---|---|
+| Track | Displays the name of the current file. **Track file missing** means the level refers to a file the editor can't find. |
+| Import | Copies the music into the level and generates its waveform for the Timeline. On Android, use **Device Files** to select a file outside the app. |
+| Replace | Appears in place of **Import** when a track is assigned. Replaces the current file and waveform. |
+| Clear | Removes the music and its waveform from the level. |
 
-**Replace** changes the song. **Clear** removes the track from the level. Keep the original outside the project and save a copy before replacing it. Check the timings of existing animations and waypoints against the new waveform.
+Keep your original music file. **Replace** and **Clear** remove the old copy from the level. Neither retimes your waypoints or animations. If you replace a track with a version that has an extra second of silence at the beginning, your turns will now be a second early.
+
+The level can continue after the music ends. Use the [Level Complete](triggers.md#action-reference) action to finish a run.
 
 ## Environment
 
-**Gravity** pulls the Line downward. A starting value of `9.81` is useful for testing. Raising gravity shortens the time a jumping Line stays airborne. Recheck landing positions and the first turn after a jump in Playtest.
+**Gravity** is the downward acceleration in level units per second squared, from 0 to 100. The default is 9.81. With the same initial jump speed, a larger value makes the Line land sooner.
 
-Turn on **Fog** and choose a color close to the horizon. Use **Linear** to specify the distance where fog begins and the distance where it reaches full strength. Try `25` and `80` on a long road. **Exponential** and **Exponential Squared** use **Density** to control how quickly fog thickens.
+**Fog** enables fog for the level and displays the fields below. If you just want to see through the fog while editing, turn off **Fog** on the toolbar. The level will still have fog in Playtest.
 
-The **Fog** button in the toolbar hides fog in the editing view. Use the setting here to change the level itself.
+| Field | Function |
+|---|---|
+| Mode | **Linear** uses a start and end distance. **Exponential** and **Exponential Squared** use density. At the same density, Exponential Squared generally leaves the foreground clearer and obscures distant objects more quickly. |
+| Color | The color distant surfaces blend into. |
+| Start distance | In Linear mode, the distance from the camera where fog starts to appear. |
+| End distance | In Linear mode, the distance where fog reaches full strength. Keep it greater than **Start distance**. Both distances are in level units, up to 100,000. |
+| Density | In either exponential mode, how quickly the fog thickens with distance. The range is 0 to 1. At 0 there is no visible fog. |
+
+## Scripts
+
+**+ Add Script** lists [Scene scripts](../Scripting/Attachments.md). If there are none, create a **Scene Script** in Assets first. A script attached here belongs to the scene, so you don't have to create an object just to run it.
+
+Expand an attachment to see **Enabled** and the properties that script defines. The values you enter here apply to this attachment. **Reset Overrides** in its context menu restores the script's defaults. Drag the grip to reorder attachments. The trash button removes the attachment and leaves the script in Assets.
 
 ## Animate a level setting
 
-Choose **Edit → Deselect All**, then open **Animation**. Add a **Game Start** track and choose an available setting in **Add Node**. For linear fog, animate the end distance from its original value toward a nearer point. Scrub with **Preview** on and inspect the result through **Camera Preview**. See the [list of animatable properties](properties.md).
+Choose **Edit → Deselect All** and open **Animation**. The target should read **Scene**. Scene tracks can animate gravity, fog distances, colors, lighting strengths and individual effects. You still choose the fog mode and ambient light mode in Level Settings.
+
+See the [animation property reference](properties.md) for the available fields. Use [Preview](editor.md#preview-timing) to inspect a change at a particular time.

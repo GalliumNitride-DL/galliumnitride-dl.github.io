@@ -23,7 +23,7 @@ function route(file) {
   return file.replace(/\/README\.md$|\.md$/,'').replace(/([a-z])([A-Z])/g,'$1-$2').toLowerCase();
 }
 // The old opening lesson teaches a different project. Keep those translations on disk
-// for the translator and present one coherent First Light sequence in the meantime.
+// for the translator and present one coherent Get Started sequence in the meantime.
 const pendingRevision = new Set(['README.md', 'Guide/start.md', 'Scripting.md']);
 const englishFallback = f => pendingRevision.has(f) || read(zh+'/'+f).includes('<!-- use-English -->');
 // Temporary English pages can link to sections on pages that are already translated.
@@ -32,6 +32,7 @@ const translatedHeadings = new Map(Object.entries({
   'move-the-camera-independently':'让相机独立运动',
   'read-depth-and-normals-in-a-screen-filter':'在屏幕滤镜中读取深度和法线',
   'see-farther-in-the-viewport':'调整视图可见距离',
+  'adjust-a-number':'调整数值',
   'before-sending-a-level':'分享前的检查',
   'playback-and-limits':'播放和限制',
   'record-edits':'录制修改',

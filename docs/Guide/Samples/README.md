@@ -9,4 +9,4 @@ Open a working project to see how its parts fit together. Choose **File → Open
 | [Shader Lab](../shader-lab.md) | Flatten a copper relief and inspect a depth filter. | [Download](/samples/Shader%20Lab.dlfclevel) |
 | [Script Lab](../../Scripting/ScriptLab.md) | Trace a signal across a bridge, then rewind to a Crown. | [Download](/samples/Script%20Lab.dlfclevel) |
 
-For an introduction to building a whole level, follow [First Light](../Beginner/README.md).
+For an introduction to building a whole level, follow [Get Started](../Beginner/README.md).

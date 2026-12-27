@@ -1,60 +1,76 @@
 # Your First Level
 
-By the end of this lesson, the Line will travel along a platform with a camera following it. Select any screenshot to enlarge it.
+We will go through the basic controls and concepts of DLFC Level Editor by creating a simple level.
 
-## Save a new level
+## DLFC Level Editor UI
 
-1. Choose **File → New Level**. Leave the **Sun** in the Hierarchy.
-2. Choose **File → Save as Bundle**. Save the file as `First Light.dlfclevel` in a folder you can find again.
-3. If you have a song you can use, open **Level Settings** on the right. Under **Music**, click **Import** and choose a WAV, OGG or MP3 file at least 16 seconds long. Leave the timing at its default. You can also continue in silence.
-4. Click the **Inspector** tab again. Leave **Preview** off while you place objects.
+The default layout for the [editor interface](interface.md) is shown below.
 
-Use **File → Save Level** (Ctrl+S) after each lesson. Your imported music travels with the bundle.
+![The editor with the toolbar, Hierarchy, Viewport, Inspector and Timeline labeled A through E.](/media/reference/editor/EditorWorkspaceAnnotated.png)
 
-## Turn a cube into a floor
+- **(A) Toolbar** contains tools to manipulate the scene and buttons to change editor state (such as playtest and preview).
+- **(B) Hierarchy** lists all objects in the level in a tree view.
+- **(C) Viewport** lets you navigate the level scene and move objects.
+- **(D) Inspector** shows the properties of the selected object. You can edit them here.
+- **(E) Timeline** indicates the current global level time.
 
-1. Choose **Create → Mesh**. A Mesh gives an object its shape. This one starts as a cube.
-2. Select the new Mesh in the **Hierarchy**. In the **Inspector**, change **Name** to `Floor`.
-3. Under **Transform**, enter the following values. Click a number, replace it and press **Tab** to move to the next box. **Y** is height. **Z** points down our course.
+## Create a Floor
+
+1. Choose **Create → Mesh**. This will create a default cube object in the scene.
+2. Select the new Mesh in the **Hierarchy** (or by clicking it in the Viewport).
+3. After selection, you can modify the cube's properties in the Inspector. For example, you can change its **Name** to `Floor`. Since we want to make it a flat floor, we will adjust its [**Transform** properties](transforms.md#position-rotation-and-scale). For example, the following values will create a large flat floor just below the origin:
 
 | Field | X | Y | Z |
 |---|---:|---:|---:|
-| Position | 0 | -0.5 | 30 |
+| Position | 0 | -0.1 | 0 |
 | Rotation | 0 | 0 | 0 |
-| Scale | 16 | 1 | 76 |
+| Scale | 75 | 1 | 75 |
 
-In the **Mesh** section, set **Collision** to **Ground**. This lets the Line travel on the cube.
+4. In the **Mesh** section, make sure **Collision** is set to **Ground**. This will allow our line to move on top of it. Other fields can be left at their default values for now.
 
-Move the pointer over the Viewport and press **F** to see the selected floor. Use the scroll wheel to zoom. Hold the right mouse button and move the mouse to look around.
+>**Tip:** Move the pointer over the Viewport and press `F` to frame the selected floor into view. Use the scroll wheel to zoom. Hold the right mouse button and move the mouse to look around. See [Desktop controls](editor.md) for more ways to move around the scene.
 
-![Floor selected in the Hierarchy, showing the three Transform rows and Ground collision in the Inspector.](/media/first-light/floor.png)
-
-*The floor is one unit thick. Its center is half a unit below zero, so its top is at Y = 0. This screenshot also shows the next two objects.*
+![Floor selected in the Hierarchy.](/media/first-light/floor.png)
 
 ## Add the Line
 
-Choose **Create → Line**. Set **Position** to `(0, 0.5, 0)` and **Rotation** to `(0, 0, 0)`. Coordinates in this manual always appear in **X, Y, Z** order. Leave Scale at `(1, 1, 1)`.
+Now for our player, which is the Line.
 
-In the **Line** section set **Speed** to `4`. The Line will move four units each second. Press **F** over the Viewport to see the start.
+Choose **Create → Line**. This creates a new Line object in the scene. Select it (via the Hierarchy or Viewport) and set its position to be at the world origin, `(0, 0, 0)`. This is where the Line will start moving when the level begins.
 
-![Line selected at the start with Y at 0.5, speed 4 and Controllable checked.](/media/first-light/line.png)
+> You can move the Line anywhere to where you want it to start, but it should (ideally) be right above the floor to avoid falling off immediately. You can also adjust [the Line’s speed](line.md#set-the-starting-pose) in the Inspector.
 
-*The Line rests on the top face of the floor. You can leave Waypoints empty.*
+![The Line at the world origin with Speed set to 10 and Controllable checked.](/media/first-light/line.png)
 
 ## Add a Follow Camera
 
+If you are the curious one and hit the Playtest button now, you will see that the Line moves in the Viewport, but the camera does not follow it. We will need a dedicated [Follow Camera](cameras.md#follow-camera) to follow the Line.
+
 1. Choose **Create → Follow Camera**. Select it in the Hierarchy.
-2. Set **Rotation** to `(35, 20, 0)` and **Distance** to `12`.
-3. Click the small circle at the right of **Follow Line**, select **Line** and click **Choose**. The camera now follows that Line.
+2. The Follow Camera's **Rotation** defines the angle at which it looks at the Line.   We can set it to a proper angle, say, `(35, 20, 0)`.
+3. If you toggle on **Preview** at the top-right, you will see the camera moving to the defined position and rotation and the Line is always in its view.
 
-Each object should appear at the same indentation in the Hierarchy. If one is nested inside another, drag its name into the empty space below the list to move it back to the top level.
+> For the camera's rotation, typically we will want its X to be between 0 and 90 (otherwise the camera will either be below the ground or upside down, which is rarely useful) and Z between -90 and 90.
 
-## Try a run
+![The Follow Camera](/media/first-light/camera.png)
 
-Click **Playtest** in the top toolbar. Click inside the game view or press **Space** once to start. Watch the camera travel with the Line. Try a second click to turn. The Line will fall if it leaves the platform. That’s expected.
+## Play the Level
 
-Click the highlighted **Playtest** button again to leave the run. You’re back in the editor. Save the level.
+Click **Playtest** in the top toolbar. The Viewport will switch to the **Camera Preview** window, showing the view from the Follow Camera. Click inside the game view or press **Space** once to start.
 
-**If the Line falls immediately**, check Floor’s **Ground** collision and both Y positions. If the camera faces the wrong way, check that you entered the angles in **Rotation** on the Follow Camera.
+If everything went well, the Line should move forward and the follow camera follows it smoothly. If the line moves outside the floor, it falls.
 
-[Download this stage](/tutorial/01-floor.dlfclevel) or continue to [Adding More Objects](Beginner/Objects.md).
+Click the highlighted **Playtest** button again to leave Playtest mode.
+
+> Playtesting the level will bring up the **Camera Preview** window. After playtesting, remember to switch back to Viewport in the tabs to continue editing the level.
+
+## Save the Level
+
+Congratulations! Now you have a (*seriously*) simple level with a floor, a line and a camera. Let's save the level so we can continue editing it later.
+
+1. Choose **File → Save as Bundle**. Give the level a name and save it.
+2. You can find the saved level file with the `.dlfclevel` extension in your file system. You can also open it later by choosing **File → Open Bundle**. See [Saving and sharing](files.md) when you’re ready to send your level to someone else.
+
+> `Ctrl+S` is the shortcut for saving the level.
+
+After saving the level, you can [assign a music track](settings.md#music) to it in the **Level Settings** tab near the top-right, if you have one.

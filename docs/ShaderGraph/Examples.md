@@ -1,121 +1,131 @@
 # Creating Custom Shaders and Screen Filters
 
-A material can color the surface of a single Mesh. A screen filter processes everything the camera has drawn. You'll make a checker pattern on a Mesh and then invert the camera image. Both exercises use built-in nodes and work without importing a texture.
+A **Shader Graph** is an asset. Each node provides a value or performs an operation. A wire carries the result to another node. Follow the wires to **Output** to see which part of the picture the graph changes.
 
-## Create a Lit graph
+Choose **Assets → + → Create → Shader Graph**. The type you choose here determines where you can use the graph and which nodes and outputs are available. It stays fixed.
 
-1. Open a level containing a visible **Mesh**. Select it and check that you can see it in **Camera Preview**. A simple cube works.
-2. Choose **Assets → + → Create → Material**. Name it **Checkers**. Select the Mesh again, open the picker beside **Material** and choose **Checkers**.
-3. Select **Checkers** in Assets. Keep the material **Opaque**. Choose **New Graph** in its Inspector to create and assign a Lit graph. If you already have a Lit graph, select it in **Shader** and choose **Edit Graph**.
-4. Locate **Output** on the canvas. Choose **Add Node → Procedural → Checkerboard**. Drag from **Out** on the right of Checkerboard to **Base Color** on the left of Output.
+| Type | Where to assign it | What an unmodified graph does |
+|---|---|---|
+| Lit | **Shader** in a [material](../Guide/materials.md). **New Graph** on a Standard material creates and assigns one for you. | Draws the surface using its material inputs. Supports Opaque, Fade and Transparent. |
+| Screen Filter | **Shader** on a **Screen Filter** in [Level Settings → Post-processing](../Guide/post-processing.md). | Passes the previous image through. Every occurrence in the stack has its own settings. |
 
-You should see a black-and-white grid. Checkerboard produces one number per point, either 0 or 1. The color input repeats it across red, green and blue. An empty **UV** port uses the mesh's first set of texture coordinates.
+Use **Edit Graph** in the Inspector or on the effect to open the graph. An edit to the graph changes every material or effect using it. To change just one instance, look for its **Graph Properties** first.
 
-### Turn the pattern
+## Shader Graph window
 
-Choose **Add Node → UV → Rotate**. Connect **Rotate → Out** to **Checkerboard → UV**. Click **Radians** on Rotate, type `0.65` and press Enter. The surface stays in place while the pattern turns. Try replacing Rotate with **Polar Coordinates** to wrap the cells around the center.
+| Toolbar control | Function |
+|---|---|
+| Graph | Switches the asset open for editing. Switching here leaves the shader assigned to a material or effect alone. |
+| Add Node | Opens the searchable menu for this graph type. Right-click an empty part of the canvas or press **Space** for the same menu. |
+| Frame All | Fits the entire graph in the window. Use **F** to frame the selection. |
+| Instructions | Switches between the canvas and the [compiled listing](#instructions). |
+| Sidebar | Shows or hides the preview, graph properties and settings for the current selection. On a narrow screen, the sidebar can cover the canvas. |
+
+In Playtest, you can inspect the graph. Stop the run to edit it.
+
+### Canvas
+
+| Action | Control |
+|---|---|
+| Pan and zoom | Drag with the middle mouse button or hold **Space** and drag. Use the wheel to zoom. On touch, drag empty space to pan and pinch to zoom. |
+| Select | Click a node or drag a box around several. Ctrl-click or Shift-click to change the selection. **Ctrl+A** selects the graph's nodes. |
+| Move | Drag a selected node to move the selection. The position of a node on the canvas has no effect on its calculation. |
+| Connect | Drag between a port on the right of one node and an input on the left of another. Drop the wire in empty space to search for a compatible node. One output can feed several inputs. |
+| Disconnect | Select a wire and press **Delete**, or choose **Disconnect** in the sidebar. **Disconnect All** on a node removes all its incoming and outgoing wires. |
+| Edit a number or color | Click the value on the node. **Tab** and **Shift+Tab** move between components. Enter, Esc or clicking away applies a numeric edit. **Ctrl+Z** discards the open draft. |
+| Reuse nodes | **Ctrl+D** duplicates the selection. **Ctrl+C**, **Ctrl+X** and **Ctrl+V** copy, cut and paste. Pasting between graphs can bring referenced properties with it. |
+| Delete | **Delete** or **Backspace** removes the selection. Every graph keeps its Output node. |
+
+### Node settings
+
+Select a node to see its inputs and outputs in the sidebar. **Mode** appears on nodes that offer a choice of operations. The [Node Library](Nodes/README.md) lists the modes, ports, editable values and defaults for each node.
+
+A connected input shows its source. Disconnecting it restores the value that input uses without a wire. **Required** means the input needs a connection. Some nodes supply a value automatically, such as **Level Time** for a clock or **UV0** for the mesh's first set of texture coordinates.
+
+A single number can feed a vector or color input. The editor repeats it across the components. For example, **Checkerboard** gives either 0 or 1. Connected to **Base Color**, it gives black or white. To change the arrangement of the squares, change the coordinates going into **UV**.
 
 | Original UV | Rotate | Polar Coordinates |
 |---|---|---|
 | ![Square cells](/media/shader-graph/uv.png) | ![Cells tilted diagonally](/media/shader-graph/rotate.png) | ![Cells wrapped around the center](/media/shader-graph/polar.png) |
 
-*The same checker sampled three ways. These interpreter samples use dark blue for zero and cyan for one. The gold line marks the bottom edge.*
+*The same checker at three sets of coordinates. These illustrations use dark blue for zero and cyan for one. The gold line marks the bottom edge.*
 
-### Find your way around the graph
+Two ports can carry the same number of components and still be incompatible. A color and a direction have different meanings. A value calculated on the screen also arrives too late to move a vertex. See [Data types and execution stages](Types.md).
 
-| Task | Control |
+## Lit output
+
+The **Vertex** section changes the shape you see. **Fragment** controls the appearance of the surface. **Inherit** leaves that input to the material. Connecting a wire supplies the final value for that input. To use the material's value in your calculation, read it with **Material Inputs**.
+
+| Field | Function |
 |---|---|
-| Find a node | Click **Add Node**, right-click the canvas or press Space. Release a wire over empty space to search for a compatible port. |
-| Move around | Scroll to zoom. Pan with middle drag or Space and drag. On touch, drag empty canvas to pan and pinch to zoom. |
-| Recover a lost node | Press **F** to frame selected nodes or use **Frame All**. |
-| Change a value | Click the value on a node. Use Tab or Shift+Tab for vector components. Enter, Escape or clicking away applies the edit. Ctrl+Z discards an open draft. |
-| Remove a wire | Select the wire and press Delete. The input goes back to its unwired value. |
-| Reuse a branch | Select its nodes and press Ctrl+D, or copy and paste them. Pasting between graphs can bring referenced properties along. |
-| Inspect the result | Open the sidebar and choose a sphere, cube or plane. Select the intended preview material to include its mode and overrides. Check scene lighting in Camera Preview. |
-| Check the cost | Open **Instructions** and compare the counts as you edit. See [reading the listing](Performance.md). |
+| Vertex Offset | Displacement along the mesh's local X, Y and Z axes. An empty input leaves the vertices in place. Only existing vertices move, so a single large face has very few points to bend. |
+| Base Color | RGB surface color before lighting. The alpha value has its own input. |
+| Emission | Light the surface appears to emit. HDR values can exceed 1. A halo around bright areas depends on **Bloom**. |
+| Metallic | Response from nonmetal at 0 to metal at 1. |
+| Smoothness | Sharpness of reflections, from rough at 0 to smooth at 1. |
+| Alpha | Opacity in **Fade** or **Transparent**. Fade also fades highlights. Transparent can keep them. Opaque ignores this input. |
+| Normal (Tangent Space) | Surface direction in tangent space. A normal map changes the lighting on the surface while its silhouette stays the same. See the [texture nodes](Nodes/Texture.md) for sampling and unpacking. |
 
-## Create a Screen Filter
+With **Output** or the empty canvas selected, **Surface → Max Offset** sets the maximum absolute displacement on each local axis. It must be at least 0. A value of 0 prevents displacement. The renderer also uses this value to decide how far the mesh can extend beyond its original bounds. Offset never moves the collider, the Line's route or the object's Transform.
 
-1. Choose **Assets → + → Create → Shader Graph → Screen Filter**. Name it **Invert**. This graph will work on the whole camera image.
-2. Open **Level Settings → Post-processing → + Add Effect → Screen Filter**. Choose **Invert** in **Shader** and click **Edit Graph**.
-3. Find the existing wire from **Sample Input → RGB** to **Output → Base Color**. The initial graph simply passes the previous image through.
+## Screen Filter output
+
+**Sample Input** reads the picture at this point in the stack. Moving the filter past another effect changes which picture it reads. **Base Color** supplies the new RGB image. **Emission** is added to it. An unconnected Base Color keeps the incoming image.
 
 ![Screen Filter graph with its starter wire and a selected effect in Level Settings](/media/reference/ScreenFilter.png)
 
-*The middle pane shows the starter connection. The right pane shows where to assign the graph. This example also has two exposed properties, Amount and Tint.*
+*The starter wire carries Sample Input's RGB to Base Color. This graph also has two exposed properties, Amount and Tint.*
 
-Disconnect the wire. Add **Math → One Minus** and connect **Sample Input → RGB** to **One Minus → In**. Connect **One Minus → Out** to **Output → Base Color**.
+**Screen Position** gives coordinates across the image. **Scene Depth**, **Scene Normal** and **Scene Position** read information about the opaque scene. Their unwired coordinates refer to the current pixel. Transparent objects can appear in Sample Input while these nodes still read the surface behind them.
 
-Watch **Camera Preview** while toggling the effect in **Level Settings**. White should turn black, black should turn white and red should turn cyan. The editor controls keep their usual colors.
-
-For a gradient that stays fixed to the screen, connect **Screen Position → Y** to **Gradient → T**, set Start and End colors, and connect the result to Base Color. Moving the camera leaves the bottom color at the bottom of the image.
-
-## Expose an adjustable value
-
-Add a **Range → Lerp** to the inversion graph. Lerp blends two values. Connect the original RGB to **A**, the inverted color to **B** and the Lerp output to **Base Color**.
-
-1. In the sidebar, use **Graph Properties → +** to create a **Float**. Name it **Amount**, enable **Exposed** and set the default to `1`.
-2. Enable **Limit Range** and set the bounds to `0` and `1`. Drag **Amount** from the sidebar onto the canvas. Connect its output to Lerp's **T**.
-3. Return to the effect in Level Settings. Set **Amount** to `0` for the original image, then `1` for the inversion. At `0.5` the two images cancel to uniform gray before later effects.
-
-![Sample Input RGB splits into a direct wire to A and a One Minus branch to B. Amount controls T. Lerp feeds Base Color.](/media/graph-guide/invert.svg)
-
-*Each effect can use a different Amount even if it shares the same graph.*
-
-**Reset All Properties** clears the current instance's overrides. To animate a filter value, deselect objects and use scene animation. On a Lit graph, edit the [material's animation](../Guide/materials.md#animate-a-material). Two meshes sharing one material share the animation. Make a material unique to animate one mesh independently. Make its graph unique before changing the wiring for just that material.
-
-## Four more effects to try
-
-Try each recipe in a fresh graph. Open [Shader Lab](../Guide/shader-lab.md) to compare them with a finished scene.
-
-![Shader Lab gallery](/samples/Shader%20Lab.png)
-
-*The left exhibit layers surface normals. The center uses transparency. The right uses moving vertex offsets and emission.*
-
-### 1. A traveling glow
-
-1. Use a Lit graph on a plane. Connect **UV → U** to **[Wave 01](Nodes/Procedural.md#wave01) → X**. Leave Time empty so the wave follows the level clock.
-2. Feed the result through **[Fourth Power](Nodes/Math.md#fourthPower)** to narrow the bright bands. Multiply by an HDR Color property named **Glow**. Try a cyan with intensity above 1. Drag the property onto the canvas and connect it to the other Multiply input.
-3. Send the product to **Emission**. Start Preview and scrub the timeline. Set Rate to 0 to freeze the bands, then change its sign to reverse them.
-
-| Wave 01 | Fourth Power |
-|---|---|
-| ![Traveling bands](/media/shader-graph/wave01.png) | ![Fourth power transfer curve](/media/shader-graph/fourthPower.svg) |
-
-**Check.** A wave value of 0.5 falls to 0.0625, while 1 stays 1. If the surface pulses uniformly, check the X wire. If it looks bright without a halo, try Bloom in post-processing.
-
-### 2. Glass with fine surface detail
-
-Begin with **Tidal glass** for transparency and **Copper relief** for the two normal layers. To combine the ideas, use a mesh with UV0, UV1 and tangents.
-
-| Wire or setting | Purpose |
-|---|---|
-| Material mode → Transparent | Preserve highlights as opacity drops. Fade dims highlights too. |
-| Material Inputs → Alpha × Vertex Color → Alpha × exposed Float **Opacity** → Output Alpha | Preserve authored opacity and add one animation control. Give Opacity a 0…1 range and start at 1. |
-| Material Normal Map → Material Inputs → Normal (Tangent Space) → [Normal Blend](Nodes/Geometry.md#normalBlend) Base | Use the primary UV0 map. |
-| Texture 2D property → Sample Texture 2D with UV set to UV1 → RGB → [Normal Unpack](Nodes/Geometry.md#normalUnpack) → Normal Strength → Normal Blend Detail | Use a second set of coordinates. Disable sRGB on the detail data. |
-| Normal Blend → Output Normal (Tangent Space) | Keep the tangent frame based on UV0. |
-
-**Check.** Zero detail strength should leave only the primary surface relief. Invert green if a raised edge looks recessed. At 2 s in Copper relief both strengths are zero. Missing vertex colors read as white. For holes that write depth and cast shadows, use Standard with Cutout. A binary mask in a blended graph keeps the blended surface rules.
-
-### 3. Ripples that cross a mesh
-
-1. Start with a subdivided plane and a Lit graph. Connect **[Object Position](Nodes/Geometry.md#positionOS) → Split → X** to **Wave 01 → X**. Set Frequency to 3 and Rate to −2.
-2. Use **Remap** with its defaults to center the wave around zero. Multiply by 0.15. Connect the result to **Combine → Y** with X and Z at zero.
-3. Connect **Combine → XYZ** to **Vertex Offset**. Set Max Offset to at least 0.15 for this example. For a matching glow on the surface, use UV → U in place of Object Position → X for both branches. Object Position runs only on vertices.
-
-**Check.** The surface rises and falls by 0.15 object units. A single quad has too few vertices for smooth waves. In **Ribbon veil**, compare the animation of the ribbons with the separate Visibility track. A displaced floor still collides at the authored surface.
-
-### 4. Fade distant scenery into a tint
-
-Create a **Screen Filter** graph in Assets. Assign it to a new Screen Filter effect in Level Settings. Keep the original [Sample Input](Nodes/Texture.md#sampleInput).
-
-1. Use **[Scene Depth](Nodes/Texture.md#sceneDepth)** in Eye mode. Divide by 10, then apply **Saturate**. Temporarily connect this mask to Base Color. A surface 5 units ahead gives 0.5. A surface at or beyond 10 gives 1.
-2. Feed **Sample Input → RGB** into **[Lerp](Nodes/Range.md#lerp) → A**, a sky-colored Color into B and the mask into T. Connect Lerp to Base Color.
-3. Open Shader Lab and toggle **Depth veil** in Level Settings while watching Camera Preview. Compare it with **Contour scan** and **Normal survey**. The latter can cover earlier effects when fully applied.
-
-| Example depth mask | World normals encoded as RGB |
+| Depth mask | World normals encoded as RGB |
 |---|---|
 | ![Depth on a test sphere](/media/shader-graph/sceneDepth.png) | ![Normals on a test sphere](/media/shader-graph/sceneNormal.png) |
 
-These two illustrations use synthetic camera inputs. In the level, transparent objects contribute color but do not populate those opaque buffers. Sampling depth behind glass can tint the glass as well. See [camera and filter ordering](../Guide/post-processing.md#read-depth-and-normals-in-a-screen-filter).
+*Both illustrations use a test sphere. See [camera coverage](../Guide/post-processing.md#read-depth-and-normals-in-a-screen-filter) for the conditions under which the scene inputs are available.*
+
+## Preview
+
+| Control | Function |
+|---|---|
+| Material | Lit only. **Standard** uses the preview's own settings. Selecting a compatible material lets you see its inputs and applicable overrides with the graph you are editing. |
+| Mode | Lit only. Choose **Opaque**, **Fade** or **Transparent** with Standard. A selected material supplies its own mode and locks this field. |
+| Sphere, Cube, Plane | Lit only. Changes the preview mesh. The selection leaves your level untouched. |
+| Timeline | Shows the level time in seconds used for the preview. Scrub the main Timeline to change it. |
+
+The Screen Filter preview uses a test picture. Use **Camera Preview** to see the actual previous effect, camera coverage, lights and animated values in your level.
+
+## Graph Properties
+
+A property is a named input that can feed several nodes. **Graph Properties → +** defines one. **Convert to Property** turns an eligible constant into a property. Drag the property onto the canvas or choose **Add Property Node** to use it in a calculation. Defining the property alone won't change the picture.
+
+| Field | Function |
+|---|---|
+| Type | Chosen when you add the property. **Float** is one number. **Vector2**, **Vector3** and **Vector4** store two, three or four numbers. **Color** and **HDR Color** store RGB. **Texture 2D** supplies a texture to a sampling node. |
+| Name | Display name on the node and in the Inspector. Renaming a property keeps its connections. |
+| Exposed | Lets a material or an individual Screen Filter supply a different value. Exposed numbers, vectors and colors can also be [animated](../Guide/properties.md). |
+| Default | Value used wherever an instance has no override. A texture default refers to an asset in this level. |
+| Limit Range | Float only. Restricts the values available to the creator and gives the field a slider. |
+| Minimum and Maximum | Lower and upper bounds for that Float when Limit Range is on. |
+
+Drag the grip to change the field order. The property's menu includes **Find References**, **Rename**, **Duplicate** and **Delete**. Review the references before deleting a property. Removing it can also remove property nodes and disconnect affected outputs. To discard just one material's or effect's overrides, use **Reset All Properties** on that instance.
+
+![Sample Input RGB splits into a direct wire to A and a One Minus branch to B. Amount controls T. Lerp feeds Base Color.](/media/graph-guide/invert.svg)
+
+*One graph can produce different strengths of the same filter. Here Amount feeds Lerp. At 0 you see the original image. At 1 you see its inverse.*
+
+## Instructions
+
+The status bar reports **Compiling**, **Compiled** or **Error**. Open **Instructions** to inspect the compiled program. **Copy Instructions** includes the raw instructions even when their sections are folded.
+
+| Count | What it measures |
+|---|---|
+| CPU | Operations evaluated for the whole draw, such as arithmetic on time and properties. |
+| Vertex | Instructions executed for each vertex. |
+| Fragment | Instructions executed for each fragment. A Screen Filter can cover the whole camera image. |
+| Samples | Texture or scene reads in the fragment program. |
+| Registers | The larger of the two stages' temporary register requirements. |
+
+The number of visible nodes is a poor estimate of the final instruction count. A disconnected branch can contribute nothing. A node with a simple name can require several operations. For exact limits, error handling and a worked listing, see [Compiler output and limits](Performance.md).
+
+[Shader Lab](../Guide/shader-lab.md) shows how these controls work together on normal-mapped models, animated transparent materials and depth-based filters.

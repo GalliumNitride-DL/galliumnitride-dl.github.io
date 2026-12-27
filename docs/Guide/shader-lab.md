@@ -24,4 +24,4 @@ In **Level Settings → Post-processing**, toggle **Depth veil** to compare the 
 
 *Open 06 Normal survey in Assets. Follow the wires from Scene Normal to the output, then adjust Overlay to mix the colors with the incoming image.*
 
-Rebuild individual effects with the [shader walkthroughs](../ShaderGraph/Examples.md), or learn how [camera coverage](post-processing.md) affects depth reads.
+Look up the [Shader Graph controls](../ShaderGraph/Examples.md), or learn how [camera coverage](post-processing.md) affects depth reads.

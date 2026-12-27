@@ -1,46 +1,70 @@
 # Touch controls
 
-Choose **Preferences → Appearance → Workspace → Touch** on desktop to try the landscape workspace. Mobile devices start in this mode. Auto scale fits the usable screen area.
+The **Touch** workspace uses landscape orientation. The panels are the same ones you’ll find in the desktop editor. They open over the scene, so you can dismiss a panel and keep working on the same selection.
 
-## Edit by touch
-
-- Drag **Preferences → General → Gizmo Size** (75–200%) or **Appearance → Pane Opacity** (50–100%). Enter a whole percentage for precision. Handle size and hit area scale together. Touch adds 20% for finger input.
-- Tap a field to edit it. Swipe vertically over a field or section header to scroll without opening it. Drag a numeric caption or slider horizontally to adjust it. Tap a search box when you want the keyboard.
-- Tap a reference name to locate it in Assets or Hierarchy. An amber outline briefly marks the item while your selection stays put. Touch opens the drawer for you. Desktop only reveals items in an already visible pane. Use the small ring button on the right to change the reference.
+Mobile devices start in this workspace. On desktop, choose **Preferences → Appearance → Workspace → Touch** to try it. Switching back to **Desktop** restores your dock layout.
 
 ## Find a panel
 
-- The upper left holds the project menu, Undo, Hierarchy, Assets and Level Settings. Use the project menu for files, Camera Preview, History, Broadcasts and Preferences. Switching back to **Desktop** restores your dock layout.
-- The upper right holds the transform tool, orientation and pivot choices, Playtest, Preview and Fog. Stop stays in reach during playtest.
-- Tap **+** to create an object. Select an object and tap the sliders beside **+** to open Inspector and Animation. Selecting a different object in the viewport closes details. Selecting one in Hierarchy updates an open panel and leaves a closed one closed.
-- Selecting an asset opens Inspector. Materials also have Animation. Opening Level Settings clears the selection and opens scene Animation.
-- Tap the waveform at the bottom to reveal the timeline, playback, speed and time. Tap the down arrow to tuck it away.
-- Open a script or graph from Inspector and a keyframe clip from Animation. These editors fill the screen above the timeline. Use **View** to work in the scene while keeping a clip open. **Record** takes you there automatically. Tap **Keyframes** to return. Closing the editor with **×** finishes the edit and stops recording.
+| Location | Control | Effect |
+|---|---|---|
+| Upper left | Main menu | Opens File, Edit, Camera Preview, History, Broadcasts, Preferences and Help. |
+| Upper left | Undo | Undoes one change. Open History to navigate more than one step. |
+| Upper left | Hierarchy | Opens the object tree on the left. Picking another object here updates an open Inspector. If it’s closed, it stays closed. |
+| Upper left | Assets | Opens the asset browser. Selecting an asset shows its Inspector. Materials also have animation tracks. |
+| Upper left | Level Settings | Clears the object selection and shows scene settings and scene Animation. |
+| Upper right | Transform tool | Shows the current tool. Tap to choose Move, Rotate or Scale. |
+| Upper right | Orientation and handle position | Choose Global or Local and Center or Pivot. See [transform tools](editor.md). |
+| Upper right | Playtest, Preview and Fog | Start or stop a run, preview the animated pose, or change the visibility of fog in the Viewport. |
+| Lower right | **+** | Opens the object creation menu. |
+| Beside **+** | Sliders | Opens the Inspector and Animation tabs for the selected object. Selecting another object directly in the Viewport closes these tabs until you reopen them. |
+| Bottom center | Waveform | Expands the Timeline. Play / Pause, Stop, Step, playback speed and the time readout appear here. The downward chevron folds it away. |
+
+The left and right panels can stay open together. **×** closes the corresponding panel without clearing the selection.
+
+## Edit by touch
+
+| Control | Gesture |
+|---|---|
+| Field or section header | Tap to edit or expand. Swipe vertically to scroll the panel, even if your finger starts over a field. |
+| Number or slider | Tap the number to type. Drag a numeric caption or slider horizontally to adjust it. |
+| Text or search box | Tap to give the field focus and bring up the keyboard. Opening a picker leaves its search field idle. |
+| Reference name | Opens the relevant drawer and briefly marks the referenced object or asset. |
+| Ring beside a reference | Opens the picker to change the assignment. |
+| Reorder handle | Drag the dotted handle on a supported entry to change its order. A waypoint’s order comes from its time. |
+
+Use **Preferences → General → Gizmo Size** to enlarge the handles and their touch targets. **Appearance → UI Scale** changes the interface size. **Pane Opacity** changes how much of the scene shows through the panels. See [Preferences](interface.md) for the ranges.
 
 ## Gestures
 
 | Gesture | Result |
 |---|---|
-| Tap in the viewport | Select the object or clear selection on empty space |
-| Hold an object for half a second and release | Toggle it in the selection |
-| Drag a transform handle | Edit the selection |
-| Drag elsewhere in the view | Orbit |
-| Move two fingers together or pinch | Pan or zoom the view |
-| Swipe the waveform horizontally | Pan the visible range, keeping playback time unchanged |
-| Double-tap the waveform or drag the playhead | Seek to that time |
-| Pinch the waveform | Zoom the time range |
-| Drag empty space in Shader Graph | Pan the graph |
-| Pinch in Shader Graph | Pan and zoom around the midpoint between your fingers |
-| Tap the game image in playtest | Start, continue or turn |
+| Tap an object or empty space | Selects that object or clears the selection. |
+| Hold an object for about half a second and release | Toggles its membership in the selection. |
+| Drag a transform handle | Edits the selection along the handle’s axis or plane. |
+| Drag elsewhere in the Viewport | Orbits the view. |
+| Move two fingers together or pinch | Pans or zooms the view. |
+| Swipe the waveform horizontally | Pans along the song without changing the current time. |
+| Double-tap the waveform or drag the playhead | Seeks to that time. |
+| Pinch the waveform | Zooms the visible time range. |
+| Drag empty space in Shader Graph | Pans the graph. |
+| Pinch in Shader Graph | Zooms around the midpoint of the fingers and pans as that midpoint moves. |
+| Tap the game image in Playtest | Starts, continues or requests a turn. |
 
-Each drawer closes independently with **×** and keeps the selection. Some specialized operations and context menus still require a mouse or keyboard.
+### Full-screen editors
 
-**Moving a Line during Preview** — With even one waypoint, the path controls the Line's position and heading. Click a waypoint marker and drag its Move handle to edit the path. To edit the Line's starting transform, press Esc to release the waypoint and turn off **Preview**. The waypoints stay in world space.
+Open **Shader Graph** or **Script** from an asset’s Inspector. Open **Keyframes** from its node in Animation. Each editor fills the workspace above the foldable Timeline.
+
+In Keyframes, **View** shows the scene while keeping the clip available. **Record** takes you there automatically. Tap **Keyframes** to return. Closing the editor with **×** finishes the edit and stops recording.
+
+A Line with waypoints follows its recorded path in Preview. Select a waypoint marker to adjust that point. Turn Preview off to change the starting Transform. The recorded positions stay in world space.
+
+Some context menus and keyboard shortcuts require a mouse or keyboard. Use the reference picker on touch devices for assignments you would make by dragging an asset on desktop.
 
 ## Android storage
 
-**Save Level As** creates a project folder in the app’s **Levels** directory. Use **Open** and choose that folder to resume. **Save as Bundle** keeps a single editable `.dlfclevel` file in app storage.
+**Save Level As** creates a folder inside the app’s Levels directory. **Open Level** reopens that folder. **Save as Bundle** keeps an editable `.dlfclevel` file in app storage.
 
-For music, asset imports, or **Open Bundle**, tap **Device Files…** to choose a file from Android. Opening a device bundle creates a local copy. If a copy already exists, the editor gives the new one a numbered name. **Save** updates the local copy. Use **Export Bundle** to choose a destination outside the app, including before uninstalling or clearing app data.
+For music, asset imports and **Open Bundle**, **Device Files** lets you choose a file from Android. Opening a device bundle creates a local copy. If a copy already exists, the editor gives the new one a numbered name. **Save Level** updates the local copy.
 
-See [saving and sharing](files.md) for the differences between the file commands.
+Use [Export Bundle](files.md) to put an updated file somewhere outside the app, especially before uninstalling or clearing app data.

@@ -1,68 +1,89 @@
 # Triggers, Trigger Actions and Broadcasts
 
-A Trigger is an invisible volume. When a Line activates it, the editor runs its **Actions** in order. An action can change gameplay directly or send a named message called a broadcast.
+A **Trigger** is an invisible volume. When a Line enters it, turns in it or leaves it, the Trigger runs a list of **Actions**. An action can do something directly, like turning the Line, or send a message to any number of animation tracks. We call the message a **broadcast**.
 
-## Choose when to fire
+## Trigger settings {#choose-when-to-fire}
 
-Choose **Create → Trigger** and place the volume across the route. **Box** uses Size, **Sphere** uses Radius, and **Capsule** uses Radius and Height. Check its extent from above and from the side.
+Select the Trigger to see its outline in the Viewport. The volume is centered on the Trigger's [Transform](transforms.md). Its dimensions are in local units, so scaling the Trigger also scales the volume.
 
-| Activation | When it fires |
+| Field | What it does |
 |---|---|
-| Enter | The Line crosses into the volume |
-| Turn | The Line successfully turns while inside the volume |
-| Exit | The Line leaves the volume |
+| **Shape** | **Box**, **Sphere** or **Capsule**. |
+| **Size** | Full width, height and depth of a Box. The default is `(3, 3, 3)`. |
+| **Radius** | Radius of a Sphere or Capsule. The default is 1.5. |
+| **Height** | Full height of a Capsule along its local Y axis, including both rounded ends. The default is 3. The volume is always at least as tall as its diameter. |
+| **Activation** | **Enter** fires when a Line enters the volume. **Turn** fires when it successfully turns inside. **Exit** fires when it leaves. |
+| **Repeatable** | On by default. Turn this off to let the Trigger fire just once, even if several Lines pass through it. |
+| **Actions** | What happens each time the Trigger fires, in order from top to bottom. |
 
-With **Repeatable** on, each accepted event can run the list again. An Enter trigger needs an exit before that Line can enter again. A Turn trigger can respond several times during one visit. With Repeatable off, the first accepted activation consumes the trigger for **all** Lines. Returning to a Crown before that activation makes it available again.
+The minimum size along each axis and the minimum radius are 0.01. Allow some room along the direction of travel. A fast Line can cross a very thin Trigger between two physics updates.
+
+**Repeatable** doesn't make a Trigger fire continuously. For **Enter** to fire again, the same Line has to leave and come back, or another Line has to enter. A **Turn** Trigger can fire several times without the Line leaving. Returning to a [Crown](checkpoints.md#check-a-crown-rewind) before a one-use Trigger fired makes it available again.
 
 ![The green Trigger in front of the ending pyramid, with its Broadcast action in the Inspector](/media/first-light/gate.png)
 
-*In First Light, the box in front of the pyramid sends Open on entry. The second box at the pyramid ends the run.*
+*The first box sends a broadcast as the Line enters it. The second box at the pyramid ends the level.*
 
-## Open a gate with a broadcast
+## Actions {#action-reference}
 
-1. Select the Trigger before the gate. Set **Activation** to Enter. Under **Actions**, choose **+ Add Trigger Action → Broadcast**. Enter `Open` in **Broadcast**.
-2. Select the left half. In **Animation**, choose **Add Track → Broadcast** and enter `Open` in **Broadcast ID**. Add a Position node. For the First Light layout, leave **Use Delta** off, set Value to `(-4, 0, 60)` and Duration to `1`.
-3. Give the right half a receiving track on the same channel, with `(4, 0, 60)` instead. This example assumes both objects have an aligned, unscaled parent or are at the root.
-4. Play from before the Trigger. Both halves should move apart over one second. At speed 4 the Line travels four units in that time. Allow extra space before the gate.
-5. For an ending, place a second Trigger beyond the opening and add **Level Complete** to it.
+Use **+ Add Trigger Action** to search for an action. Expand its row to edit it, drag the grip to move it or use the trash button to remove it. Order matters. If you want the Line to turn in a new direction right away, put **Set Line Next Way** *before* **Line Turn**.
 
-![A single Open broadcast branches to two Position tracks. A later trigger completes the run.](/media/advanced/broadcast.svg)
+Right-click an action for **Copy Action**, **Paste Action Before** and **Paste Action After**. Right-click the **Actions** header to **Append Action** or copy and paste the whole list. Pasting a list replaces the existing actions. You can edit several Triggers together if they have the same action types in the same order.
 
-*The same message starts both tracks. A second Trigger after the opening controls when the run finishes.*
+### Line actions
 
-The channel name is case-sensitive. Repeating a broadcast restarts its tracks from the most recent send. A [Crown restore](checkpoints.md#check-a-crown-rewind) discards later sends and resumes the most recent surviving one. Ordinary Timeline scrubbing cannot predict the moment the player enters a trigger.
+When you see **Line**, **None (the triggering line)** means the Line that activated the Trigger. You can choose another Line to act on instead. Any Line can still activate the Trigger. If a named Line has been deleted, the action is skipped.
 
-## Action reference
-
-When an action has a **Line** field, **None (the triggering line)** uses the Line that activated the volume. Selecting another Line targets that Line. It does not filter which Line can enter the volume.
-
-| Action | Behavior |
+| Action | Settings and behavior |
 |---|---|
-| Line Turn | Request a turn using the current Next Way. Grounding and controllability still apply. |
-| Set Line Next Way | Set the local Euler **Direction** for the next turn. To turn immediately, put **Line Turn** after this action. |
-| Line Jump | Add **Force** plus **Height** to upward velocity. Gravity and the current vertical speed affect the actual height reached. |
-| Set Line Speed | Change forward speed from the activation time onward. |
-| Set Line Controllable | Enable or disable turns. The Line keeps moving. |
-| Teleport | Add **Delta** in world coordinates. A Delta of `(0, 0, 10)` moves the Line ten units along world +Z. |
-| Camera Follow | Choose a Follow Camera and **Detach** or **Reattach** it. |
-| Play Particles | Start or resume the selected Particle System. |
-| Pause Particles | Suspend its playback. |
-| Stop Particles | Stop the system. Enable **Clear** to remove existing particles. |
-| Emit Particles | Emit **Count** particles from the selected system. |
-| Broadcast | Send a named event to matching listeners. |
-| Level Complete | End the run successfully. |
-| Level Fail | End the run with the chosen **Cause**. |
+| **Line Turn** | Requests a turn using the Line’s current **Next Way**. The usual [turning rules](line.md#set-the-starting-pose) apply. |
+| **Set Line Next Way** | **Direction** sets the rotation to use on the next turn, in degrees relative to the Line's parent. Defaults to `(0, 90, 0)`. The Line keeps its current heading until it turns. |
+| **Line Jump** | Adds **Force** plus **Height** to the Line’s vertical speed. Both start at 0. Despite its name, **Height** doesn't specify the distance the Line will rise. That depends on its initial speed and gravity too. |
+| **Set Line Speed** | **Speed** replaces the horizontal speed in level units per second. The default is 10. |
+| **Set Line Controllable** | **Controllable** determines whether the Line can turn. The Line keeps moving either way. |
+| **Teleport** | Adds **Delta** to the current world position. For example, `(0, 0, 10)` moves the Line ten units along world +Z regardless of which way it's facing. |
 
-Drag an action by its grip to reorder it. Right-click a row for **Copy Action**, **Paste Action Before** or **Paste Action After**. Put actions that end the run last. Later actions are skipped once the run has ended.
+### Camera and particle actions
 
-## Trace a broadcast
+For **Camera Follow**, choose a camera in the [Follow Camera](cameras.md#follow-camera) field. Set **Mode** to **Detach** to hold the point the camera was following in place. Camera animation can still change the view. **Reattach** makes the camera follow the Line again.
 
-Open **Window → Broadcasts**. Search for the channel and select its sender to inspect the Trigger. Select a receiver to open the owner's track. **Track #2** means the second track on that owner, counting Game Start tracks too.
+For each of the following actions, choose the object to affect in **Particle System**. See [Particle System](particles.md) for the emission and lifetime settings.
 
-**Activity Last Run** lists the latest playtest’s sends, newest first. Calls from earlier attempts remain visible after a respawn. Check the attempt and time before assuming a message is still active.
+| Action | Settings and behavior |
+|---|---|
+| **Play Particles** | Starts the system or resumes it if paused. |
+| **Pause Particles** | Freezes the particles in place until playback resumes. |
+| **Stop Particles** | Stops emission. **Clear** is on by default and removes existing particles immediately. Turn it off to let them finish their lifetimes. |
+| **Emit Particles** | Emits a burst of **Count** particles. Enter 1 to 4,096. The default is 20. |
 
-- **No activity** — check the volume, Enabled state and activation. A Turn trigger needs a turn inside the volume.
-- **An amber warning** — look for a missing sender or receiver and run [Level Checks](checks.md).
-- **A send with no visible motion** — inspect the receiver’s Delay, target value and other tracks writing the same property.
+### Broadcast and level actions
 
-Use **Rename** on the channel to change connected endpoints together. Using an existing name merges channels after confirmation. Check any message names typed directly inside scripts separately.
+| Action | Settings and behavior |
+|---|---|
+| **Broadcast** | Enter the channel name in **Broadcast**. The **Line** field identifies the Line associated with the message. All matching tracks receive it. |
+| **Level Complete** | Ends the run successfully for the whole level, regardless of which **Line** you choose. |
+| **Level Fail** | Kills the specified **Line** and ends the run even if **Over When Die** is off. **Cause** records **Obstacle**, **Water**, **Air** or **Custom**. This also disables the usual **Respawn** shortcut. |
+
+Put **Level Complete** and **Level Fail** last. The remaining actions won't run once the level has ended.
+
+## Broadcast channels {#open-a-gate-with-a-broadcast}
+
+A **Broadcast** action is a sender. A [Broadcast track](animation.md) is a receiver. A channel is simply the name they share. Enter the same text in the action's **Broadcast** field and the track's **Broadcast ID**. Names are case-sensitive.
+
+![A single Open broadcast branches to two Position tracks. A later Trigger completes the run.](/media/advanced/broadcast.svg)
+
+*One message starts both halves of the pyramid moving. If you followed [The Ending Pyramid](Beginner/Pyramid.md#open-pyramid-with-a-trigger), your channel is called `open` with a lowercase o. Either spelling works if all three names match.*
+
+Sending the same message again restarts the receiving tracks from the most recent send. If you respawn, later sends are discarded and the tracks resume from the last send that still applies. Use Playtest to check the timing. Scrubbing the Timeline alone can't tell when a player will enter a Trigger.
+
+## Broadcasts window {#trace-a-broadcast}
+
+Open **Window → Broadcasts** to see which Triggers and tracks use a channel.
+
+| Control | What it shows |
+|---|---|
+| **Search channels** | Filters the list by channel name. An unpaired channel is missing a sender or receiver. Check the spelling on both ends or run [Level Check](checks.md). |
+| **Senders** | Triggers that send this message. Select a name to locate the Trigger. |
+| **Receivers** | Tracks that listen for the message. Select one to locate it. **Track #2** means the second track on that owner, counting Game Start tracks too. |
+| **Activity Last Run** | Sends from the latest Playtest, newest first. Earlier attempts stay in the list after you respawn, even if the message no longer affects the level. |
+| **Rename** | Changes the channel name on connected senders and receivers together. If the new name already exists, **Merge** combines the channels. Check names typed directly in scripts separately. |

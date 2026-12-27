@@ -1,29 +1,69 @@
 # Lighting and skyboxes
 
-Use **Level Settings → Lighting** to set the light around the scene. Edit individual [Light objects](light.md) in the Hierarchy.
+A new level has a directional [Light](light.md) named **Sun** and a Skybox asset named **Sky**. Select Sun in the Hierarchy to change the angle of the sunlight. Select Sky in Assets to change the appearance of the sky. **Level Settings → Lighting** is where you choose which light and which skybox the level uses.
 
 ## Choose the sun and sky
 
-The **Sun Source** picker lists directional lights. **Automatic** uses the brightest active directional light. Choose a specific light when several are present and their intensities change over time.
-
-1. Choose **Assets → + → Create → Skybox**.
-2. Select the new asset and choose its sky type. **Procedural** works without any image files.
-3. Assign the asset to **Level Settings → Lighting → Skybox**.
-4. On the level camera, choose **Clear Mode → Skybox**. Inspect the result in **Camera Preview**.
-
-| Skybox type | Inputs |
+| Field | Function |
 |---|---|
-| Procedural | Sky Tint, Ground Color, Atmosphere and controls for the sun disk |
-| Panoramic | A single panorama. Match the Image setting to the source and inspect the rear of the view. |
-| Six-Sided | Six textures. Use the signed axis labels in the Inspector to orient each face. |
-| Cubemap | Six square textures with matching dimensions. Check seams and run [Level Checks](checks.md). |
+| Sun Source | A directional Light in the scene. Its rotation determines the position of the sun in a procedural sky. **Automatic** uses the brightest active directional light. If you want a particular light to remain the sun as other lights change intensity, assign it here. |
+| Skybox | The [Skybox asset](#skybox-inspector) used for the background, sky lighting and reflections. **None** clears the assignment. |
 
-Use **Exposure** to adjust the sky's brightness. For an image-based sky, rotate the sky until a landmark frames the route.
+If the sky looks right in the Viewport but you can't see it in **Camera Preview**, check the [camera](cameras.md). A camera set to clear to a solid color can hide the sky even though the level still uses the sky for lighting. Choose **Clear Mode → Skybox** to draw it.
 
 ## Fill shadows
 
-**Ambient Light** determines how surfaces look away from direct light. Choose **Skybox** to draw color from the sky, **Color** for a uniform fill or **Gradient** to set separate colors for upward, sideways and downward faces.
+The parts of an object facing away from the sun can still receive light. **Ambient Light** determines where this light comes from.
 
-A useful test is to place a white cube under the Sun, then compare its top, side and bottom. With Gradient selected, try a pale blue **Sky Color**, neutral **Equator Color** and darker **Ground Color**. Raise **Ambient Strength** if shaded faces lose detail. The HDR color picker supports values brighter than white through exposure.
+| Mode | Fields |
+|---|---|
+| Skybox | Uses the level's skybox. There are no additional color fields. |
+| Color | **Color** supplies the same ambient light from every direction. |
+| Gradient | **Sky Color** lights upward-facing surfaces, **Equator Color** lights vertical surfaces and **Ground Color** lights downward-facing surfaces. A sloping surface receives a blend. |
 
-**Reflection Strength** changes the environment's contribution to reflective surfaces. Test it on a smooth metallic [material](materials.md). A rough floor can hide the difference.
+These color fields support HDR. Use **Exposure** in the color picker for a color brighter than white.
+
+**Ambient Strength** multiplies the ambient light in any of the three modes. It ranges from 0 to 8. At 1 you get the original strength. At 0 you can still see direct light from the Sun and other lights.
+
+**Reflection Strength** controls how much of the environment appears in reflections, from 0 to 1. The difference is easiest to see on a smooth metallic [material](materials.md).
+
+## Skybox Inspector
+
+Use **Assets → + → Create → Skybox** to create another sky. Creating it doesn't replace the level's current sky. Assign the new asset in **Level Settings → Lighting** when you want to use it.
+
+**Name** identifies the asset in the editor. **Type** determines which fields appear below it. All four types have **Exposure**, a brightness multiplier from 0 to 8. An exposure of 1 leaves the original brightness unchanged.
+
+### Procedural
+
+A procedural sky needs no textures.
+
+| Field | Function |
+|---|---|
+| Sun Disk | **None** hides the disk, **Simple** draws a basic disk and **High Quality** gives you more control over its appearance. Hiding the disk leaves the Light itself on. |
+| Sun Size | Apparent size of the disk, from 0 to 1. |
+| Sun Convergence | How tightly the light around the disk is concentrated in High Quality mode, from 1 to 10. |
+| Atmosphere | Thickness of the atmosphere, from 0 to 5. This changes how much light scatters through the sky, particularly near the horizon. |
+| Sky Tint | Tints the sky above the horizon. |
+| Ground Color | Colors the lower part of the skybox. This is separate from the ambient **Ground Color** and any floor material. |
+
+### Panoramic
+
+All three image-based skyboxes have **Tint**, which colors the image, and **Rotation**, which turns the sky about the vertical axis from −360° to 360°.
+
+| Field | Function |
+|---|---|
+| Panorama | One [texture](images.md#texture) containing the panorama. |
+| Image | Choose **360 Degrees** for a complete panorama or **180 Degrees** for a view covering half the sky. |
+| Mirror Back | For a 180° image, fills the back half with a mirrored copy of the front. |
+
+### Six-Sided and Cubemap
+
+Both types take six [textures](images.md#texture). The labels give the direction covered by each face. In particular, check the signs on the left and right faces when assigning images exported by another program.
+
+| Pair | Positive axis | Negative axis |
+|---|---|---|
+| Z | Front (+Z) | Back (−Z) |
+| X | Left (+X) | Right (−X) |
+| Y | Up (+Y) | Down (−Y) |
+
+**Six-Sided** uses the images separately. **Cubemap** assembles them into one cube texture. For Cubemap, all six images must be square and have the same dimensions. [Level Checks](checks.md) can help you find a missing or mismatched face.

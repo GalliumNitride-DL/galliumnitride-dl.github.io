@@ -46,10 +46,13 @@ try {
   await page.locator('article a[href$="/guide/start/"]').first().click();
   await page.waitForURL('**/guide/start/');
   await visit('/guide/start/','guide');
+  await visit('/guide/beginner/animation/','wall');
+  await page.locator('article a[href$="/guide/animation/#special-nodes"]').click();
+  await page.waitForURL('**/guide/animation/#special-nodes');
+  await page.locator('article h2#special-nodes').waitFor();
   await visit('/guide/beginner/pyramid/','pyramid');
-  const lessonDownload = page.waitForEvent('download');
-  await page.locator('article a[href$="04-first-light.dlfclevel"]').click();
-  assert.equal((await lessonDownload).suggestedFilename(),'04-first-light.dlfclevel');
+  await page.locator('article a[href$="/guide/triggers/#trace-a-broadcast"]').click();
+  await page.waitForURL('**/guide/triggers/#trace-a-broadcast');
   await visit('/guide/line/','line');
   await page.locator('article img[src$="road.png"]').first().waitFor({state:'attached'});
   await page.keyboard.press('Control+k');

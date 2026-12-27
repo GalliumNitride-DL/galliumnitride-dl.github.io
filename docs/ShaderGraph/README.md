@@ -8,7 +8,7 @@ A shader graph computes values for a surface or a camera image. Connect the outp
 | Why won't these ports connect? | [Data types and execution stages](Types.md) covers conversions, defaults and stage restrictions. |
 | What does a graph cost? | [Compiler output and limits](Performance.md) explains the Instructions view, budgets and failure modes. |
 
-New to graphs? [Create a checker pattern and a screen filter](Examples.md) in the Manual. To inspect finished graphs, open [Shader Lab](../Guide/shader-lab.md).
+New to graphs? [Look up the graph editor and its settings](Examples.md) in the Manual. To inspect finished graphs, open [Shader Lab](../Guide/shader-lab.md).
 
 ## Choose a target
 

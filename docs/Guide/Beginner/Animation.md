@@ -1,40 +1,50 @@
 # Animating Objects
 
-The Line reaches the wall in about eight seconds. Give the wall six seconds to slide out of the way. Then turn the camera gently as the player passes.
+Animations are what give life to your level. You can create all kinds of animations inside the DLFC Level Editor (for example, [trigger animations](Pyramid.md#open-pyramid-with-a-trigger), [keyframe animations](../keyframes.md), and more).
 
-Continue with your level or [download the starting point](/tutorial/02-obstacle.dlfclevel).
+Here we will start with the simplest kind: animating with predefined animation nodes.
 
 ## Move the wall
 
-A **track** decides when an animation starts. A **node** describes one change. Each animation in this lesson needs just one of each.
+Inside the DLFC Level Editor, each object holds a collection of **animation tracks**. Each track represents a sequence of changes to the object over time. Each track
+consists of **animation nodes** that describe a single change to the object.
 
-1. Turn **Preview** off. Select **Wall** in the Hierarchy and open **Animation** beside the Inspector.
-2. Choose **Add Track → Game Start**. This track starts when the player starts the run.
-3. On the new track, choose **+ Add Node**. Search for `Position` and choose **Transform / Position**. Click the node’s name if its details are closed.
-4. Set **Duration** to `6` and **Value** to `(4, 1, 32)`. Leave **Delay** at `0` and **Use Delta** off. Set **Interpolation** to **In Out Sine** for a gentle start and stop.
+When in Playtest, the nodes and tracks are evaluated to determine the object's state.
 
-![Position node on Wall with Duration 6, Value 4, 1, 32 and Use Delta unchecked.](/media/first-light/animation.png)
+> Assets and the scene itself can hold animation tracks of their own, too (see [Choose the target](../animation.md#choose-the-target)). They can be used to animate properties such as a material's color or the scene's fog. They work the same way as objects' tracks.
 
-*The Inspector holds the starting position. Value on the node is where the wall ends up. Only X changes.*
+For example, we can animate the wall to move to another position at a fixed time.
 
-## Check the motion
+1. Select the wall object in the Hierarchy and open **Animation** beside the Inspector.
+2. Choose **Add Track → Game Start**. This adds an empty **animation track** to the wall object. The track will start as soon as the player starts the level.
+3. Within the new track, choose **+ Add Node**. Search for `Position` and choose **Transform / Position**. This creates a new **animation node** inside the track that alters the wall's position when evaluated.
 
-Turn on **Preview** in the top toolbar. Drag the Timeline playhead from 0 to 6 seconds. The wall should move sideways until the middle of the floor is clear. Drag back to 0 and switch **Preview** off.
+![Wall add node](/media/first-light/wall-add-node.png)
 
-If the wall jumps forward or rises into the air, check all three numbers under **Value**. With **Use Delta** off, the last two numbers must still be `1` and `32`.
+4. Now we can set the node's properties to define how the wall moves.
 
-## Turn the Follow Camera
+> All transform animations take place in [**local space**](../transforms.md#position-rotation-and-scale) (relative to the object's parent).
 
-1. Select **Follow Camera** in the Hierarchy. The Animation panel now shows that camera’s tracks.
-2. Choose **Add Track → Game Start**, then **+ Add Node → Transform / Rotation**.
-3. Set **Duration** to `12` and **Value** to `(35, -20, 0)`. Use **In Out Sine** again and leave **Use Delta** off.
+![Wall node properties](/media/first-light/wall-animation-node.png)
 
-![Follow Camera Rotation node showing a 12-second move with a final Y angle of negative 20 degrees.](/media/first-light/rotation.png)
+- **Delay** is how long the node waits before starting the animation.
+- **Duration** is how long the animation takes to complete.
+- [**Interpolation**](../curves.md) defines how the animation progresses over time. For example, **In Out Sine** starts slowly, speeds up in the middle, and slows down at the end, creating a smooth motion.
+- **Value** is the final value to animate the position to.
+- **Use Delta** determines whether the value above is absolute or relative to the object's starting position. If checked, the wall will move relative to its starting position.
 
-*The camera starts at Y = 20° and swings to Y = -20° while it keeps following the Line.*
+In the configuration in the above screenshot, the wall will wait for 1 second after the level starts, then move to `(0, 30, 15)` over 2 seconds, with the In Out Sine interpolation. The wall will rise up into the air and out of the way of the Line.
 
-## Play past the wall
+> By default, all the animation nodes within a track are evaluated sequentially, and the delay of each node means the waiting time after its previous node finishes.
+>
+> If you want to animate multiple properties at the same time, you can use the **Parallel** node to group several nodes together. See [Special nodes](../animation.md#special-nodes).
 
-With Preview off, click **Playtest** and start the run. Let the Line go straight. The wall should already be out of the way when you reach it. Leave Playtest before the Line runs off the end and save.
+## Check the Motion with Preview
 
-[Download this stage](/tutorial/03-animation.dlfclevel) or continue to [The Ending Pyramid](Pyramid.md).
+Turn on **Preview** in the top toolbar. If you drag the playhead across the Timeline, you will see the wall rise up at the right time. You can also Playtest the level to see the animation in action.
+
+## Animate the Follow Camera
+
+Similarly, we can animate the Follow Camera to rotate around the Line while it moves forward. This is done by animating its **Rotation** property.
+
+> The Follow Camera is the only object in DLFC Level Editor whose Transform / Rotation is treated differently. See [how the Follow Camera orbits the Line](../cameras.md#follow-camera).
