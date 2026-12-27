@@ -1,0 +1,1 @@
+{"extends":"@docusaurus/tsconfig","include":["src","*.ts"],"compilerOptions":{"baseUrl":".","types":["node","react","@docusaurus/module-type-aliases"]}}

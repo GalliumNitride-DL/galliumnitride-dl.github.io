@@ -1,0 +1,3695 @@
+{
+  "total": 92,
+  "nodes": [
+    {
+      "kind": "float",
+      "name": "Float",
+      "category": "Input",
+      "inputs": [
+        {
+          "key": "value",
+          "name": "Value",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": false
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "float2",
+      "name": "Vector2",
+      "category": "Input",
+      "inputs": [
+        {
+          "key": "value",
+          "name": "Value",
+          "type": "Float2",
+          "default": {
+            "type": "Float2",
+            "values": [
+              0.0,
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": false
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "float3",
+      "name": "Vector3",
+      "category": "Input",
+      "inputs": [
+        {
+          "key": "value",
+          "name": "Value",
+          "type": "Float3",
+          "default": {
+            "type": "Float3",
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": false
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "float4",
+      "name": "Vector4",
+      "category": "Input",
+      "inputs": [
+        {
+          "key": "value",
+          "name": "Value",
+          "type": "Float4",
+          "default": {
+            "type": "Float4",
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": false
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float4",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "color",
+      "name": "Color",
+      "category": "Input",
+      "inputs": [
+        {
+          "key": "value",
+          "name": "Value",
+          "type": "Color",
+          "default": {
+            "type": "Color",
+            "values": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": false
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "hdrColor",
+      "name": "HDR Color",
+      "category": "Input",
+      "inputs": [
+        {
+          "key": "value",
+          "name": "Value",
+          "type": "HDRColor",
+          "default": {
+            "type": "HDRColor",
+            "values": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": false
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "HDRColor",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "property",
+      "name": "Property",
+      "category": "Input",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "time",
+      "name": "Level Time",
+      "category": "Input",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "uv",
+      "name": "UV",
+      "category": "Input",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "u",
+          "name": "U",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "v",
+          "name": "V",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [
+        "UV0",
+        "UV1"
+      ],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "screenPosition",
+      "name": "Screen Position",
+      "category": "Input",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "x",
+          "name": "X",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "y",
+          "name": "Y",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "material",
+      "name": "Material Inputs",
+      "category": "Input",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "baseColor",
+          "name": "Base Color",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "emission",
+          "name": "Emission",
+          "type": "HDRColor",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "metallic",
+          "name": "Metallic",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "smoothness",
+          "name": "Smoothness",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "alpha",
+          "name": "Alpha",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "normalTS",
+          "name": "Normal (Tangent Space)",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": true,
+      "screenFilter": false
+    },
+    {
+      "kind": "positionOS",
+      "name": "Object Position",
+      "category": "Geometry",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": true,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": false
+    },
+    {
+      "kind": "normalOS",
+      "name": "Object Normal",
+      "category": "Geometry",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": true,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": false
+    },
+    {
+      "kind": "positionWS",
+      "name": "World Position",
+      "category": "Geometry",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": true,
+      "screenFilter": false
+    },
+    {
+      "kind": "normalWS",
+      "name": "World Normal",
+      "category": "Geometry",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": true,
+      "screenFilter": false
+    },
+    {
+      "kind": "viewWS",
+      "name": "View Direction",
+      "category": "Geometry",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": true,
+      "screenFilter": false
+    },
+    {
+      "kind": "vertexColor",
+      "name": "Vertex Color",
+      "category": "Geometry",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "RGB",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "rgba",
+          "name": "RGBA",
+          "type": "Float4",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "alpha",
+          "name": "Alpha",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": false
+    },
+    {
+      "kind": "tangent",
+      "name": "Tangent",
+      "category": "Geometry",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": true,
+      "screenFilter": false
+    },
+    {
+      "kind": "bitangent",
+      "name": "Bitangent",
+      "category": "Geometry",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": true,
+      "screenFilter": false
+    },
+    {
+      "kind": "transformDirection",
+      "name": "Transform Direction",
+      "category": "Geometry",
+      "inputs": [
+        {
+          "key": "in",
+          "name": "Direction",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [
+        "Object to World",
+        "World to Object",
+        "Tangent to World",
+        "World to Tangent",
+        "Object to Tangent",
+        "Tangent to Object"
+      ],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": true,
+      "screenFilter": false
+    },
+    {
+      "kind": "normalUnpack",
+      "name": "Normal Unpack",
+      "category": "Geometry",
+      "inputs": [
+        {
+          "key": "in",
+          "name": "RGB",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [
+        "RGB",
+        "Flip Green"
+      ],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "normalStrength",
+      "name": "Normal Strength",
+      "category": "Geometry",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "Normal",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "strength",
+          "name": "Strength",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "normalBlend",
+      "name": "Normal Blend",
+      "category": "Geometry",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "Base",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "Detail",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "add",
+      "name": "Add",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "A",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "B",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "subtract",
+      "name": "Subtract",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "A",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "B",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "multiply",
+      "name": "Multiply",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "A",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "B",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "divide",
+      "name": "Divide",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "A",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "B",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "oneMinus",
+      "name": "One Minus",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "negate",
+      "name": "Negate",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "absolute",
+      "name": "Absolute",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "sign",
+      "name": "Sign",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "power",
+      "name": "Power",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "Base",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "Exponent",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              2.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "fourthPower",
+      "name": "Fourth Power",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "squareRoot",
+      "name": "Square Root",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "reciprocal",
+      "name": "Reciprocal",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "exp2",
+      "name": "Exponential (Base 2)",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "log2",
+      "name": "Logarithm (Base 2)",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "floor",
+      "name": "Floor",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "ceiling",
+      "name": "Ceiling",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "round",
+      "name": "Round",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "truncate",
+      "name": "Truncate",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "fraction",
+      "name": "Fraction",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "remainder",
+      "name": "Remainder",
+      "category": "Math",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "A",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "B",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "minimum",
+      "name": "Minimum",
+      "category": "Range",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "A",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "B",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "maximum",
+      "name": "Maximum",
+      "category": "Range",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "A",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "B",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "clamp",
+      "name": "Clamp",
+      "category": "Range",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "Min",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "c",
+          "name": "Max",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "saturate",
+      "name": "Saturate",
+      "category": "Range",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "lerp",
+      "name": "Lerp",
+      "category": "Range",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "A",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "B",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "c",
+          "name": "T",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.5
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "step",
+      "name": "Step",
+      "category": "Range",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "Edge",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.5
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "smoothstep",
+      "name": "Smoothstep",
+      "category": "Range",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "Min",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "c",
+          "name": "Max",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "remap",
+      "name": "Remap",
+      "category": "Range",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "from",
+          "name": "In Range",
+          "type": "Float2",
+          "default": {
+            "type": "Float2",
+            "values": [
+              0.0,
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "to",
+          "name": "Out Range",
+          "type": "Float2",
+          "default": {
+            "type": "Float2",
+            "values": [
+              -1.0,
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "sine",
+      "name": "Sine",
+      "category": "Trigonometry",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "cosine",
+      "name": "Cosine",
+      "category": "Trigonometry",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "arcsine",
+      "name": "Arcsine",
+      "category": "Trigonometry",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "arccosine",
+      "name": "Arccosine",
+      "category": "Trigonometry",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "atan2",
+      "name": "Atan2",
+      "category": "Trigonometry",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "Y",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "X",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "compare",
+      "name": "Compare",
+      "category": "Logic",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "A",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "B",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [
+        "Equal",
+        "Not Equal",
+        "Less",
+        "Less or Equal",
+        "Greater",
+        "Greater or Equal"
+      ],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "select",
+      "name": "Select",
+      "category": "Logic",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "Condition",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "True",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "c",
+          "name": "False",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "split",
+      "name": "Split",
+      "category": "Vector",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "x",
+          "name": "X",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "y",
+          "name": "Y",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "z",
+          "name": "Z",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "w",
+          "name": "W",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "combine",
+      "name": "Combine",
+      "category": "Vector",
+      "inputs": [
+        {
+          "key": "x",
+          "name": "X",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "y",
+          "name": "Y",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "z",
+          "name": "Z",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "w",
+          "name": "W",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "xy",
+          "name": "XY",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "xyz",
+          "name": "XYZ",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "out",
+          "name": "XYZW",
+          "type": "Float4",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "rgb",
+          "name": "RGB",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "dot",
+      "name": "Dot Product",
+      "category": "Vector",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "A",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "B",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "cross",
+      "name": "Cross Product",
+      "category": "Vector",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "A",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "B",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "length",
+      "name": "Length",
+      "category": "Vector",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "distance",
+      "name": "Distance",
+      "category": "Vector",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "A",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "B",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "normalize",
+      "name": "Normalize",
+      "category": "Vector",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "asColor",
+      "name": "Vector to Color",
+      "category": "Color",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "Vector",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "asVector",
+      "name": "Color to Vector",
+      "category": "Color",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "Color",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "grayscale",
+      "name": "Grayscale",
+      "category": "Color",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "Color",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "saturation",
+      "name": "Saturation",
+      "category": "Color",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "Color",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "Saturation",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "contrast",
+      "name": "Contrast",
+      "category": "Color",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "Color",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "Contrast",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "sampleTexture",
+      "name": "Sample Texture 2D",
+      "category": "Texture",
+      "inputs": [
+        {
+          "key": "texture",
+          "name": "Texture",
+          "type": "Texture2D",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "uv",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "RGB",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "rgba",
+          "name": "RGBA",
+          "type": "Float4",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "alpha",
+          "name": "Alpha",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "textureSize",
+      "name": "Texture Size",
+      "category": "Texture",
+      "inputs": [
+        {
+          "key": "texture",
+          "name": "Texture",
+          "type": "Texture2D",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Size",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "inverse",
+          "name": "Texel Size",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "sceneDepth",
+      "name": "Scene Depth",
+      "category": "Texture",
+      "inputs": [
+        {
+          "key": "uv",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [
+        "Eye",
+        "Linear 01",
+        "Raw"
+      ],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": false,
+      "screenFilter": true
+    },
+    {
+      "kind": "sceneNormal",
+      "name": "Scene Normal",
+      "category": "Texture",
+      "inputs": [
+        {
+          "key": "uv",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": false,
+      "screenFilter": true
+    },
+    {
+      "kind": "scenePosition",
+      "name": "Scene Position",
+      "category": "Texture",
+      "inputs": [
+        {
+          "key": "uv",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": false,
+      "screenFilter": true
+    },
+    {
+      "kind": "screenTexelSize",
+      "name": "Screen Texel Size",
+      "category": "Texture",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": false,
+      "screenFilter": true
+    },
+    {
+      "kind": "sampleInput",
+      "name": "Sample Input",
+      "category": "Texture",
+      "inputs": [
+        {
+          "key": "uv",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "RGB",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "rgba",
+          "name": "RGBA",
+          "type": "Float4",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "alpha",
+          "name": "Alpha",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": false,
+      "screenFilter": true
+    },
+    {
+      "kind": "inputSize",
+      "name": "Input Size",
+      "category": "Texture",
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Size",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "inverse",
+          "name": "Texel Size",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": false,
+      "screenFilter": true
+    },
+    {
+      "kind": "tilingOffset",
+      "name": "Tiling and Offset",
+      "category": "UV",
+      "inputs": [
+        {
+          "key": "uv",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "tiling",
+          "name": "Tiling",
+          "type": "Float2",
+          "default": {
+            "type": "Float2",
+            "values": [
+              1.0,
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "offset",
+          "name": "Offset",
+          "type": "Float2",
+          "default": {
+            "type": "Float2",
+            "values": [
+              0.0,
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "pan",
+      "name": "Pan",
+      "category": "UV",
+      "inputs": [
+        {
+          "key": "uv",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "speed",
+          "name": "Speed",
+          "type": "Float2",
+          "default": {
+            "type": "Float2",
+            "values": [
+              1.0,
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "time",
+          "name": "Time",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "rotate",
+      "name": "Rotate",
+      "category": "UV",
+      "inputs": [
+        {
+          "key": "uv",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "center",
+          "name": "Center",
+          "type": "Float2",
+          "default": {
+            "type": "Float2",
+            "values": [
+              0.5,
+              0.5
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "angle",
+          "name": "Radians",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "polar",
+      "name": "Polar Coordinates",
+      "category": "UV",
+      "inputs": [
+        {
+          "key": "uv",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "center",
+          "name": "Center",
+          "type": "Float2",
+          "default": {
+            "type": "Float2",
+            "values": [
+              0.5,
+              0.5
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "flipbook",
+      "name": "Flipbook",
+      "category": "UV",
+      "inputs": [
+        {
+          "key": "uv",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "size",
+          "name": "Columns, Rows",
+          "type": "Float2",
+          "default": {
+            "type": "Float2",
+            "values": [
+              4.0,
+              4.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "index",
+          "name": "Frame",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "wave01",
+      "name": "Wave 01",
+      "category": "Procedural",
+      "inputs": [
+        {
+          "key": "x",
+          "name": "X",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "time",
+          "name": "Time",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "frequency",
+          "name": "Frequency",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              25.1327419
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "rate",
+          "name": "Rate",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              -3.2
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "gradient",
+      "name": "Gradient",
+      "category": "Procedural",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "Start",
+          "type": "Color",
+          "default": {
+            "type": "Color",
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "b",
+          "name": "End",
+          "type": "Color",
+          "default": {
+            "type": "Color",
+            "values": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        },
+        {
+          "key": "t",
+          "name": "T",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.5
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "checkerboard",
+      "name": "Checkerboard",
+      "category": "Procedural",
+      "inputs": [
+        {
+          "key": "uv",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "scale",
+          "name": "Scale",
+          "type": "Float2",
+          "default": {
+            "type": "Float2",
+            "values": [
+              8.0,
+              8.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "hash",
+      "name": "Hash",
+      "category": "Procedural",
+      "inputs": [
+        {
+          "key": "uv",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "noise",
+      "name": "Value Noise",
+      "category": "Procedural",
+      "inputs": [
+        {
+          "key": "uv",
+          "name": "UV",
+          "type": "Float2",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "scale",
+          "name": "Scale",
+          "type": "Float",
+          "default": {
+            "type": "Float",
+            "values": [
+              8.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "ddx",
+      "name": "DDX",
+      "category": "Derivative",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "ddy",
+      "name": "DDY",
+      "category": "Derivative",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "fwidth",
+      "name": "Fwidth",
+      "category": "Derivative",
+      "inputs": [
+        {
+          "key": "a",
+          "name": "In",
+          "type": "Auto",
+          "default": {
+            "type": "Float",
+            "values": [
+              0.0
+            ]
+          },
+          "editable": true,
+          "connectable": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "out",
+          "name": "Out",
+          "type": "Auto",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": true,
+      "lit": true,
+      "screenFilter": true
+    },
+    {
+      "kind": "output",
+      "name": "Output",
+      "category": "Output",
+      "inputs": [
+        {
+          "key": "offset",
+          "name": "Vertex Offset",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "baseColor",
+          "name": "Base Color",
+          "type": "Color",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "emission",
+          "name": "Emission",
+          "type": "HDRColor",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "metallic",
+          "name": "Metallic",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "smoothness",
+          "name": "Smoothness",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "alpha",
+          "name": "Alpha",
+          "type": "Float",
+          "editable": false,
+          "connectable": true
+        },
+        {
+          "key": "normalTS",
+          "name": "Normal (Tangent Space)",
+          "type": "Float3",
+          "editable": false,
+          "connectable": true
+        }
+      ],
+      "outputs": [],
+      "options": [],
+      "vertexOnly": false,
+      "fragmentOnly": false,
+      "lit": true,
+      "screenFilter": true
+    }
+  ],
+  "limits": {
+    "nodes": 128,
+    "edges": 256,
+    "depth": 64,
+    "numeric": 8,
+    "textures": 2,
+    "vertex": 256,
+    "fragment": 256,
+    "samples": 8,
+    "filterSamples": 16,
+    "registers": 8,
+    "sourceBytes": 131072
+  },
+  "litModes": [
+    "Opaque",
+    "Fade",
+    "Transparent"
+  ],
+  "screenFilter": {
+    "id": "filter",
+    "name": "Screen Filter",
+    "target": "ScreenFilter",
+    "displacement": 0.0,
+    "properties": [],
+    "nodes": [
+      {
+        "id": "output",
+        "kind": "output",
+        "x": 400.0,
+        "y": 40.0
+      },
+      {
+        "id": "input",
+        "kind": "sampleInput",
+        "x": 50.0,
+        "y": 40.0
+      }
+    ],
+    "edges": [
+      {
+        "from": "input",
+        "output": "out",
+        "to": "output",
+        "input": "baseColor"
+      }
+    ]
+  },
+  "output": {
+    "id": "example",
+    "name": "Example",
+    "target": "Lit",
+    "displacement": 1.0,
+    "properties": [],
+    "nodes": [
+      {
+        "id": "output",
+        "kind": "output",
+        "x": 400.0,
+        "y": 40.0
+      }
+    ],
+    "edges": []
+  },
+  "LitRules": {
+    "outputs": [
+      "offset",
+      "baseColor",
+      "emission",
+      "metallic",
+      "smoothness",
+      "alpha",
+      "normalTS"
+    ],
+    "options": {
+      "uv": [
+        0,
+        1
+      ],
+      "transformDirection": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "normalUnpack": [
+        0,
+        1
+      ],
+      "compare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "ScreenFilterRules": {
+    "outputs": [
+      "baseColor",
+      "emission"
+    ],
+    "options": {
+      "uv": [
+        0
+      ],
+      "normalUnpack": [
+        0,
+        1
+      ],
+      "compare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sceneDepth": [
+        0,
+        1,
+        2
+      ]
+    }
+  }
+}

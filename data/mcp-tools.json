@@ -1,0 +1,2132 @@
+[
+  {
+    "name": "editor_state",
+    "description": "Get the live level handle, revision, selection, clock, and supported object types.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "objects",
+    "description": "List hierarchy entries (paged) or inspect an object and its editable component fields by ID.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "search": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "asset_info",
+    "description": "List level assets by kind, or read an asset and its users.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "Mesh",
+            "Material",
+            "Texture",
+            "Sprite",
+            "Font",
+            "Skybox",
+            "ShaderGraph",
+            "Script",
+            "Model"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "level_checks",
+    "description": "Check the current level's references and broadcasts and return its statistics.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "object_edit",
+    "description": "Create, delete, or move objects. Create takes kind and optional name, parent and index. Delete and move take ids.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "create",
+            "delete",
+            "move"
+          ]
+        },
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 128
+        },
+        "parent": {
+          "type": "string"
+        },
+        "index": {
+          "type": "integer"
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "set_properties",
+    "description": "Set an array of property edits as one undo step. Mesh fields include MeshId, MaterialId and SlotOverrides [{slotId,materialId}]. Use expectedMeshId to reject stale edits. Include SlotOverrides explicitly when changing a mesh with overrides. Each has id, optional component, property, and value. Root properties: Name, Enabled, LocalPosition, LocalEulerAngles, LocalScale.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "edits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "component": {
+                "type": "string"
+              },
+              "expectedMeshId": {
+                "type": "string"
+              },
+              "property": {
+                "type": "string"
+              },
+              "value": {
+                "description": "A typed JSON value: number, boolean, string, reference ID, numeric vector/color array, SlotOverrides array of {slotId,materialId} pairs, Bursts array of {time,count} pairs, or crown Lines array of {lineId,position,rotation,nextWay,speed,verticalSpeed,controllable}. All three vectors are world-space numeric triples. Do not encode JSON as a string."
+              }
+            },
+            "required": [
+              "id",
+              "property",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 128
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "edits",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "selection",
+    "description": "Select, clear, copy, cut, paste, duplicate, or frame the explicit object IDs or current selection.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "select",
+            "clear",
+            "copy",
+            "cut",
+            "paste",
+            "duplicate",
+            "frame"
+          ]
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 128
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "history",
+    "description": "Read newest-first history, undo, redo or move to a position.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "read",
+            "move",
+            "undo",
+            "redo"
+          ]
+        },
+        "position": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "broadcasts",
+    "description": "Read channels and last-run activity, or rename a channel. Merging requires merge=true.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "read",
+            "rename"
+          ]
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "merge": {
+          "type": "boolean"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "graph_catalog",
+    "description": "List graph nodes and port keys, or get source, compiled instructions and costs by graph ID.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "graph_validate",
+    "description": "Dry-run a graph_edit batch, optionally including material bindings. Empty id selects Standard.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "Lit",
+                "ScreenFilter"
+              ]
+            },
+            "displacement": {
+              "type": "number",
+              "minimum": 0
+            },
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "propertyId": {
+                    "type": "string"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "option": {
+                    "type": "integer"
+                  },
+                  "inputs": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "Float",
+                            "Float2",
+                            "Float3",
+                            "Float4",
+                            "Color",
+                            "HDRColor",
+                            "Texture2D"
+                          ]
+                        },
+                        "values": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 1,
+                          "maxItems": 4
+                        },
+                        "textureId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string"
+                  },
+                  "output": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  },
+                  "input": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "from",
+                  "output",
+                  "to",
+                  "input"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "properties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "Float",
+                          "Float2",
+                          "Float3",
+                          "Float4",
+                          "Color",
+                          "HDRColor",
+                          "Texture2D"
+                        ]
+                      },
+                      "values": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 1,
+                        "maxItems": 4
+                      },
+                      "textureId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "exposed": {
+                    "type": "boolean"
+                  },
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "default"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "nodes"
+          ],
+          "additionalProperties": false
+        },
+        "create": {
+          "type": "boolean"
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "materialId": {
+                "type": "string"
+              },
+              "reset": {
+                "type": "boolean"
+              },
+              "overrides": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "Float",
+                        "Float2",
+                        "Float3",
+                        "Float4",
+                        "Color",
+                        "HDRColor",
+                        "Texture2D"
+                      ]
+                    },
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 1,
+                      "maxItems": 4
+                    },
+                    "textureId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "materialId"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "graph_edit",
+    "description": "Replace a graph source and/or bind materials atomically. Supply the full source from graph_catalog. Set create=true and a fresh id to create. An empty id selects Standard. Bindings use materialId, reset and optional typed overrides by property ID. Reset confirms removal of old overrides.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "Lit",
+                "ScreenFilter"
+              ]
+            },
+            "displacement": {
+              "type": "number",
+              "minimum": 0
+            },
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "propertyId": {
+                    "type": "string"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "option": {
+                    "type": "integer"
+                  },
+                  "inputs": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "Float",
+                            "Float2",
+                            "Float3",
+                            "Float4",
+                            "Color",
+                            "HDRColor",
+                            "Texture2D"
+                          ]
+                        },
+                        "values": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 1,
+                          "maxItems": 4
+                        },
+                        "textureId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string"
+                  },
+                  "output": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  },
+                  "input": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "from",
+                  "output",
+                  "to",
+                  "input"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "properties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "Float",
+                          "Float2",
+                          "Float3",
+                          "Float4",
+                          "Color",
+                          "HDRColor",
+                          "Texture2D"
+                        ]
+                      },
+                      "values": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 1,
+                        "maxItems": 4
+                      },
+                      "textureId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "exposed": {
+                    "type": "boolean"
+                  },
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "default"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "nodes"
+          ],
+          "additionalProperties": false
+        },
+        "create": {
+          "type": "boolean"
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "materialId": {
+                "type": "string"
+              },
+              "reset": {
+                "type": "boolean"
+              },
+              "overrides": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "Float",
+                        "Float2",
+                        "Float3",
+                        "Float4",
+                        "Color",
+                        "HDRColor",
+                        "Texture2D"
+                      ]
+                    },
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 1,
+                      "maxItems": 4
+                    },
+                    "textureId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "materialId"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 256
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "asset_edit",
+    "description": "Create Material, Sprite, Skybox or ShaderGraph (target Lit or ScreenFilter) assets, remove, import, refresh or set an asset property. Use set with property Slot and value {slotId,name?,defaultMaterialId?} for a mesh slot. Assign a material shader with graph_edit. Material supports Metallic, Smoothness, Emission (HDR), EmissionTextureId, NormalTextureId, NormalStrength (0 to 2), NormalFlipGreen and Mode (Opaque/Fade/Transparent, Standard also supports Cutout).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "create",
+            "remove",
+            "import",
+            "refresh",
+            "set"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "Mesh",
+            "Material",
+            "Texture",
+            "Sprite",
+            "Font",
+            "Skybox",
+            "ShaderGraph",
+            "Script",
+            "Model"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "property": {
+          "type": "string"
+        },
+        "value": {},
+        "target": {
+          "type": "string",
+          "enum": [
+            "Lit",
+            "ScreenFilter"
+          ]
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "animation",
+    "description": "Read, sample or replace the tracks of the subject (environment, object:ID, material:ID). Read first, edit the track/node array, then write it to insert, remove, copy, or move items. Omit IDs on new nodes and tracks.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "read",
+            "replace",
+            "sample"
+          ]
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "trigger": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "GameStart",
+                      "Broadcast"
+                    ]
+                  },
+                  "broadcastId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              },
+              "end": {
+                "type": "string",
+                "enum": [
+                  "Hold",
+                  "Restore"
+                ]
+              },
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/animationNode"
+                }
+              }
+            },
+            "required": [
+              "trigger",
+              "nodes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 64,
+          "description": "Track objects, not JSON strings. Omit IDs for new tracks/nodes. GameStart example: {trigger:{kind:'GameStart'},end:'Hold',nodes:[{type:'property',path:'transform.localPosition',delay:1,duration:0.5,ease:'OutQuad',value:[1,2,3]}]}."
+        },
+        "time": {
+          "type": "number"
+        },
+        "starts": {
+          "type": "object",
+          "description": "Optional hypothetical last start time per broadcast track ID.",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "subject",
+        "operation",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "animationNode": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "keyframes",
+                "cameraShake",
+                "property",
+                "transform",
+                "sequence",
+                "parallel",
+                "loop"
+              ]
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "transform.localPosition",
+                    "transform.localEulerAngles",
+                    "transform.localScale",
+                    "object.enabled",
+                    "camera.fov",
+                    "camera.distance",
+                    "camera.pivotOffset",
+                    "camera.smoothTime",
+                    "water.color",
+                    "water.opacity",
+                    "water.height",
+                    "water.length",
+                    "water.speed",
+                    "water.direction",
+                    "water.steepness",
+                    "water.reflection",
+                    "water.reflectivity",
+                    "water.refraction",
+                    "water.distortion",
+                    "light.color",
+                    "light.intensity",
+                    "light.range",
+                    "light.spotAngle",
+                    "particles.emissionRate",
+                    "particles.startColor",
+                    "particles.sizeMultiplier",
+                    "particles.speedMultiplier",
+                    "particles.velocity",
+                    "particles.gravity",
+                    "particles.drag",
+                    "particles.radius",
+                    "particles.angle",
+                    "particles.orbital",
+                    "particles.radial",
+                    "particles.noiseStrength",
+                    "particles.noiseFrequency",
+                    "particles.fieldStrength",
+                    "particles.distanceMultiplier",
+                    "particles.forceMultiplier",
+                    "particlefield.direction",
+                    "particlefield.pull",
+                    "particlefield.spin",
+                    "particlefield.vortex",
+                    "particlefield.drag",
+                    "particlefield.range",
+                    "light.shadows",
+                    "light.shadowStrength",
+                    "environment.post.bloomEnabled",
+                    "environment.post.bloomThreshold",
+                    "environment.post.bloomIntensity",
+                    "environment.post.bloomScatter",
+                    "environment.post.bloomTint",
+                    "environment.post.gradeEnabled",
+                    "environment.post.exposure",
+                    "environment.post.contrast",
+                    "environment.post.saturation",
+                    "environment.post.hue",
+                    "environment.post.filter",
+                    "environment.post.vignetteEnabled",
+                    "environment.post.vignetteColor",
+                    "environment.post.vignetteIntensity",
+                    "environment.post.vignetteSoftness",
+                    "environment.post.centerX",
+                    "environment.post.centerY",
+                    "environment.post.lensEnabled",
+                    "environment.post.aberration",
+                    "environment.post.distortion",
+                    "environment.post.lensScale",
+                    "environment.post.fadeColor",
+                    "environment.post.fade",
+                    "environment.gravity",
+                    "environment.fogColor",
+                    "environment.fogDensity",
+                    "environment.fogStartDistance",
+                    "environment.fogEndDistance",
+                    "environment.ambientColor",
+                    "environment.ambientSkyColor",
+                    "environment.ambientEquatorColor",
+                    "environment.ambientGroundColor",
+                    "environment.ambientStrength",
+                    "environment.reflectionStrength",
+                    "material.albedo",
+                    "material.emissionColor",
+                    "material.metallic",
+                    "material.smoothness",
+                    "material.normalStrength",
+                    "material.cutoff"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "^environment[.]post[.][a-fA-F0-9]{32}[.][a-zA-Z]+$"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^material[.]graph/[^/]+/[^/]+$"
+                }
+              ],
+              "description": "Required for property nodes. Read the subject to discover allowed paths and value types."
+            },
+            "delay": {
+              "type": "number",
+              "minimum": 0
+            },
+            "duration": {
+              "type": "number",
+              "minimum": 0
+            },
+            "ease": {
+              "type": "string",
+              "enum": [
+                "Linear",
+                "InSine",
+                "OutSine",
+                "InOutSine",
+                "InQuad",
+                "OutQuad",
+                "InOutQuad",
+                "InCubic",
+                "OutCubic",
+                "InOutCubic",
+                "InBack",
+                "OutBack",
+                "InOutBack",
+                "SmoothStep"
+              ]
+            },
+            "curve": {
+              "type": "object",
+              "properties": {
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "time": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "value": {
+                        "type": "number"
+                      },
+                      "tangent": {
+                        "type": "string",
+                        "enum": [
+                          "Smooth",
+                          "Linear",
+                          "Flat",
+                          "Free",
+                          "Step"
+                        ]
+                      },
+                      "inSlope": {
+                        "type": "number"
+                      },
+                      "outSlope": {
+                        "type": "number"
+                      },
+                      "broken": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "time",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "points"
+              ],
+              "additionalProperties": false
+            },
+            "useCurve": {
+              "type": "boolean"
+            },
+            "graphType": {
+              "type": "string",
+              "enum": [
+                "Float",
+                "Float2",
+                "Float3",
+                "Float4",
+                "Color",
+                "HDRColor"
+              ]
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "graphType": {
+                    "type": "string",
+                    "enum": [
+                      "Float",
+                      "Float2",
+                      "Float3",
+                      "Float4",
+                      "Color",
+                      "HDRColor"
+                    ]
+                  },
+                  "keys": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "time": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "mode": {
+                          "type": "string",
+                          "enum": [
+                            "Ease",
+                            "Hold",
+                            "Curve"
+                          ]
+                        },
+                        "curve": {
+                          "type": "object",
+                          "properties": {
+                            "points": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "time": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "value": {
+                                    "type": "number"
+                                  },
+                                  "tangent": {
+                                    "type": "string",
+                                    "enum": [
+                                      "Smooth",
+                                      "Linear",
+                                      "Flat",
+                                      "Free",
+                                      "Step"
+                                    ]
+                                  },
+                                  "inSlope": {
+                                    "type": "number"
+                                  },
+                                  "outSlope": {
+                                    "type": "number"
+                                  },
+                                  "broken": {
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "time",
+                                  "value"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "points"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "resumeHold": {
+                          "type": "boolean"
+                        },
+                        "ease": {
+                          "type": "string",
+                          "enum": [
+                            "Linear",
+                            "InSine",
+                            "OutSine",
+                            "InOutSine",
+                            "InQuad",
+                            "OutQuad",
+                            "InOutQuad",
+                            "InCubic",
+                            "OutCubic",
+                            "InOutCubic",
+                            "InBack",
+                            "OutBack",
+                            "InOutBack",
+                            "SmoothStep"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 4
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "time",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "path",
+                  "keys"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "useDelta": {
+              "type": "boolean"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 4
+                }
+              ]
+            },
+            "position": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "rotation": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "scale": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "frequency": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 120
+            },
+            "fadeOut": {
+              "type": "boolean"
+            },
+            "iterations": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/animationNode"
+              }
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "waypoint",
+    "description": "Read, append, insert a midpoint, edit, delete, clear, or arm recording on a line. A teleport arrival shares the previous waypoint's time.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "read",
+            "append",
+            "insert",
+            "edit",
+            "delete",
+            "clear",
+            "record"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "index": {
+          "type": "integer"
+        },
+        "time": {
+          "type": "number"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "description": "World-space coordinates [x, y, z]."
+        },
+        "teleport": {
+          "type": "boolean"
+        },
+        "record": {
+          "type": "boolean"
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "id",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "crown",
+    "description": "Read a crown and proposed Line Data rows, or arm Record on Next Run (record=true/false). Use set_properties for CrownIconId (a crownicon object), SpinSpeed (degrees per second), Time (Fixed/OnPickup), LevelTime, LineData (Automatic/Manual) and Lines.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "read",
+            "record"
+          ]
+        },
+        "record": {
+          "type": "boolean"
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "operation",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "trigger_actions",
+    "description": "Read or replace the ordered actions of a trigger to add, edit, reorder, or remove actions. Each action uses its serialized type and parameters.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "read",
+            "replace"
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "lineTurn",
+                  "setLineNextWay",
+                  "lineJump",
+                  "setLineSpeed",
+                  "setLineControllable",
+                  "teleport",
+                  "broadcast",
+                  "playParticles",
+                  "pauseParticles",
+                  "stopParticles",
+                  "emitParticles",
+                  "cameraFollow",
+                  "levelComplete",
+                  "levelFail"
+                ]
+              },
+              "cameraId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "Detach",
+                  "Reattach"
+                ]
+              },
+              "particleId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "clear": {
+                "type": "boolean"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4096
+              },
+              "targetLineId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "direction": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "force": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              },
+              "speed": {
+                "type": "number"
+              },
+              "controllable": {
+                "type": "boolean"
+              },
+              "delta": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "broadcastId": {
+                "type": "string"
+              },
+              "cause": {
+                "type": "string",
+                "enum": [
+                  "Obstacle",
+                  "Water",
+                  "Air",
+                  "Custom"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Action objects, not JSON strings. Example: {type:'broadcast',broadcastId:'ending'}."
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "operation",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "environment",
+    "description": "Read or edit current environment fields. Edits use the LevelEnvironment property names and JSON values.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "edits": {
+          "type": "object",
+          "properties": {
+            "Gravity": {
+              "type": "number"
+            },
+            "Post": {
+              "type": "object",
+              "properties": {
+                "Stack": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "Bloom",
+                          "ColorAdjustments",
+                          "ToneMapping",
+                          "Vignette",
+                          "Lens",
+                          "ScreenFade",
+                          "ScreenFilter"
+                        ]
+                      },
+                      "enabled": {
+                        "type": "boolean"
+                      },
+                      "settings": {
+                        "type": "object"
+                      },
+                      "shaderGraphId": {
+                        "type": "string"
+                      },
+                      "shaderParameters": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "Float",
+                                "Float2",
+                                "Float3",
+                                "Float4",
+                                "Color",
+                                "HDRColor",
+                                "Texture2D"
+                              ]
+                            },
+                            "values": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 1,
+                              "maxItems": 4
+                            },
+                            "textureId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            "FogEnabled": {
+              "type": "boolean"
+            },
+            "FogMode": {
+              "type": "string",
+              "enum": [
+                "Linear",
+                "Exponential",
+                "ExponentialSquared"
+              ]
+            },
+            "FogColor": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4,
+              "description": "RGBA in Unity Color units. Ambient RGB supports HDR values above 1."
+            },
+            "FogDensity": {
+              "type": "number"
+            },
+            "FogStartDistance": {
+              "type": "number"
+            },
+            "FogEndDistance": {
+              "type": "number"
+            },
+            "AmbientMode": {
+              "type": "string",
+              "enum": [
+                "Skybox",
+                "Flat",
+                "Gradient"
+              ]
+            },
+            "AmbientColor": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4,
+              "description": "RGBA in Unity Color units. Ambient RGB supports HDR values above 1."
+            },
+            "AmbientSkyColor": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4,
+              "description": "RGBA in Unity Color units. Ambient RGB supports HDR values above 1."
+            },
+            "AmbientEquatorColor": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4,
+              "description": "RGBA in Unity Color units. Ambient RGB supports HDR values above 1."
+            },
+            "AmbientGroundColor": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4,
+              "description": "RGBA in Unity Color units. Ambient RGB supports HDR values above 1."
+            },
+            "AmbientStrength": {
+              "type": "number"
+            },
+            "ReflectionStrength": {
+              "type": "number"
+            },
+            "SunSourceId": {
+              "type": "string"
+            },
+            "SkyboxId": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "music",
+    "description": "Inspect or start importing a song into a saved level with no existing song. Use job_status to read the import result.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "read",
+            "import"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "job_status",
+    "description": "Read the status of an import job for the current level.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "run_events",
+    "description": "Read the playtest phase, attempt, collection counts, available crowns and active route events. Use broadcasts for earlier attempts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "playback",
+    "description": "Control preview play/pause/stop/step/seek/speed, preview/fog, or enter/exit/tap/restart a playtest. Use collections with enabled to pause/dismiss, or respawn with the collected crown id. Respawn waits for a separate tap to continue without turning. Entering a scripted level requires prior local approval.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "play",
+            "pause",
+            "stop",
+            "step",
+            "seek",
+            "speed",
+            "preview",
+            "fog",
+            "enter",
+            "exit",
+            "tap",
+            "respawn",
+            "restart",
+            "collections"
+          ]
+        },
+        "seconds": {
+          "type": "number"
+        },
+        "speed": {
+          "type": "number"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "workspace",
+    "description": "Control panes, split ratios, transform tools, appearance, viewport navigation, and timeline view.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "show",
+            "hide",
+            "float",
+            "dock",
+            "reset_layout",
+            "split",
+            "tool",
+            "orientation",
+            "pivot",
+            "orbit",
+            "pan",
+            "look",
+            "fly",
+            "focus",
+            "zoom",
+            "timeline_pan",
+            "timeline_zoom",
+            "timeline_fit",
+            "scale",
+            "theme",
+            "opacity"
+          ]
+        },
+        "pane": {
+          "type": "string"
+        },
+        "value": {},
+        "fraction": {
+          "type": "number"
+        },
+        "document": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation",
+        "document",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "screenshot",
+    "description": "Capture the editor application, viewport, final camera composite, or an asset preview as PNG image content.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "editor",
+            "viewport",
+            "camera",
+            "asset"
+          ]
+        },
+        "kind": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  }
+]

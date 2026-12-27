@@ -1,0 +1,4257 @@
+{
+  "float": {
+    "source": {
+      "id": "demo_float",
+      "name": "Float",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "float",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  0 instructions\nMetallic = Zero"
+  },
+  "float2": {
+    "source": {
+      "id": "demo_float2",
+      "name": "Vector2",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "float2",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  0 instructions\nMetallic = Zero"
+  },
+  "float3": {
+    "source": {
+      "id": "demo_float3",
+      "name": "Vector3",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "float3",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  0 instructions\nMetallic = Zero"
+  },
+  "float4": {
+    "source": {
+      "id": "demo_float4",
+      "name": "Vector4",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "float4",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  0 instructions\nMetallic = Zero"
+  },
+  "color": {
+    "source": {
+      "id": "demo_color",
+      "name": "Color",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "color",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (1, 1, 1, 0)\n\nVertex  0 instructions\n\nFragment  0 instructions\nBaseColor = K0"
+  },
+  "hdrColor": {
+    "source": {
+      "id": "demo_hdrColor",
+      "name": "HDR Color",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "hdrColor",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (1, 1, 1, 0)\n\nVertex  0 instructions\n\nFragment  0 instructions\nBaseColor = K0"
+  },
+  "property": {
+    "source": {
+      "id": "demo_property",
+      "name": "Property",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [
+        {
+          "id": "gain",
+          "name": "gain",
+          "exposed": true,
+          "default": {
+            "type": "Float",
+            "values": [
+              0.6
+            ]
+          }
+        }
+      ],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "property",
+          "propertyId": "gain",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nU0 = gain\nP0 = U0\n\nVertex  0 instructions\n\nFragment  0 instructions\nMetallic = P0"
+  },
+  "time": {
+    "source": {
+      "id": "demo_time",
+      "name": "Level Time",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "time",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  0 instructions\nMetallic = LevelSeconds"
+  },
+  "uv": {
+    "source": {
+      "id": "demo_uv",
+      "name": "UV",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "uv",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  SWZ  R0, UV0  aux=0  [channel]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)"
+  },
+  "screenPosition": {
+    "source": {
+      "id": "demo_screenPosition",
+      "name": "Screen Position",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "screenPosition",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  SWZ  R0, ScreenUV  aux=0  [channel]\nMetallic = R0\nRaw words\n(1, 73, 63, 63)"
+  },
+  "material": {
+    "source": {
+      "id": "demo_material",
+      "name": "Material Inputs",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "material",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "baseColor",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  0 instructions\nBaseColor = BaseColor"
+  },
+  "positionOS": {
+    "source": {
+      "id": "demo_positionOS",
+      "name": "Object Position",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "positionOS",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "offset"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\nOffsetOS = PositionOS\n\nFragment  0 instructions"
+  },
+  "normalOS": {
+    "source": {
+      "id": "demo_normalOS",
+      "name": "Object Normal",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "normalOS",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "offset"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\nOffsetOS = NormalOS\n\nFragment  0 instructions"
+  },
+  "positionWS": {
+    "source": {
+      "id": "demo_positionWS",
+      "name": "World Position",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "positionWS",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  SWZ  R0, PositionWS  aux=0  [channel]\nMetallic = R0\nRaw words\n(1, 64, 63, 63)"
+  },
+  "normalWS": {
+    "source": {
+      "id": "demo_normalWS",
+      "name": "World Normal",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "normalWS",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  SWZ  R0, NormalWS  aux=0  [channel]\nMetallic = R0\nRaw words\n(1, 65, 63, 63)"
+  },
+  "viewWS": {
+    "source": {
+      "id": "demo_viewWS",
+      "name": "View Direction",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "viewWS",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  SWZ  R0, ViewWS  aux=0  [channel]\nMetallic = R0\nRaw words\n(1, 66, 63, 63)"
+  },
+  "vertexColor": {
+    "source": {
+      "id": "demo_vertexColor",
+      "name": "Vertex Color",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "vertexColor",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  SWZ  R0, VertexColor  aux=548  [node]\nBaseColor = R0\nRaw words\n(8978433, 75, 63, 63)"
+  },
+  "tangent": {
+    "source": {
+      "id": "demo_tangent",
+      "name": "Tangent",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "tangent",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  SWZ  R0, TangentWS  aux=0  [channel]\nMetallic = R0\nRaw words\n(1, 76, 63, 63)"
+  },
+  "bitangent": {
+    "source": {
+      "id": "demo_bitangent",
+      "name": "Bitangent",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "bitangent",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  SWZ  R0, BitangentWS  aux=0  [channel]\nMetallic = R0\nRaw words\n(1, 77, 63, 63)"
+  },
+  "transformDirection": {
+    "source": {
+      "id": "demo_transformDirection",
+      "name": "Transform Direction",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "transformDirection",
+          "x": 300.0,
+          "y": 0.0,
+          "option": 3
+        },
+        {
+          "id": "direction",
+          "kind": "viewWS",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "direction",
+          "output": "out",
+          "to": "node",
+          "input": "in"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  DIRECTION  R0, ViewWS  aux=3  [node]\n001  SWZ  R0, R0  aux=0  [channel]\nMetallic = R0\nRaw words\n(49228, 66, 63, 63)\n(1, 0, 63, 63)"
+  },
+  "normalUnpack": {
+    "source": {
+      "id": "demo_normalUnpack",
+      "name": "Normal Unpack",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [
+        {
+          "id": "normalMap",
+          "name": "normalMap",
+          "exposed": true,
+          "default": {
+            "type": "Texture2D",
+            "textureId": ""
+          }
+        }
+      ],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 1060.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "normalUnpack",
+          "x": 540.0,
+          "y": 0.0
+        },
+        {
+          "id": "bump",
+          "kind": "property",
+          "propertyId": "normalMap",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "tex",
+          "kind": "sampleTexture",
+          "x": 270.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 800.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "bump",
+          "output": "out",
+          "to": "tex",
+          "input": "texture"
+        },
+        {
+          "from": "tex",
+          "output": "out",
+          "to": "node",
+          "input": "in"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nTexture0 = normalMap\n\nVertex  0 instructions\n\nFragment  6 instructions\n000  SAMPLE_LOD  R0, UV0, Zero  aux=0  [tex]\n001  SWZ  R0, R0  aux=548  [tex]\n002  MULI  R0, R0, 2  aux=0  [node]\n003  SUBI  R0, R0, 1  aux=0  [node]\n004  NORMALIZE  R0, R0  aux=3  [node]\n005  SWZ  R0, R0  aux=0  [channel]\nMetallic = R0\nRaw words\n(71, 56, 60, 63)\n(8978433, 0, 63, 63)\n(140, 0, 2, 63)\n(139, 0, 1, 63)\n(49206, 0, 63, 63)\n(1, 0, 63, 63)"
+  },
+  "normalStrength": {
+    "source": {
+      "id": "demo_normalStrength",
+      "name": "Normal Strength",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "normalStrength",
+          "x": 300.0,
+          "y": 0.0,
+          "inputs": {
+            "strength": {
+              "type": "Float",
+              "values": [
+                1.7
+              ]
+            }
+          }
+        },
+        {
+          "id": "direction",
+          "kind": "material",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "direction",
+          "output": "normalTS",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  7 instructions\n000  SWZ  R0, NormalTS  aux=260  [node]\n001  MULI  R0, R0, 1.7  aux=0  [node]\n002  SWZ  R1, NormalTS  aux=2  [node]\n003  LERP_RRI  R1, One, R1, 1  aux=0  [node]\n004  JOIN  R0, R0, R1  aux=1  [node]\n005  NORMALIZE  R0, R0  aux=3  [node]\n006  SWZ  R0, R0  aux=0  [channel]\nMetallic = R0\nRaw words\n(4259841, 79, 63, 63)\n(140, 0, 1.7, 63)\n(33281, 79, 63, 63)\n(790, 61, 1, 1)\n(16386, 0, 1, 63)\n(49206, 0, 63, 63)\n(1, 0, 63, 63)"
+  },
+  "normalBlend": {
+    "source": {
+      "id": "demo_normalBlend",
+      "name": "Normal Blend",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [
+        {
+          "id": "detail",
+          "name": "detail",
+          "exposed": true,
+          "default": {
+            "type": "Texture2D",
+            "textureId": ""
+          }
+        }
+      ],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 1340.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "normalBlend",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "surface",
+          "kind": "material",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "bump",
+          "kind": "property",
+          "propertyId": "detail",
+          "x": 0.0,
+          "y": 190.0
+        },
+        {
+          "id": "tex",
+          "kind": "sampleTexture",
+          "x": 280.0,
+          "y": 260.0
+        },
+        {
+          "id": "decode",
+          "kind": "normalUnpack",
+          "x": 540.0,
+          "y": 260.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 1080.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "bump",
+          "output": "out",
+          "to": "tex",
+          "input": "texture"
+        },
+        {
+          "from": "tex",
+          "output": "out",
+          "to": "decode",
+          "input": "in"
+        },
+        {
+          "from": "surface",
+          "output": "normalTS",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "decode",
+          "output": "out",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nTexture0 = detail\n\nVertex  0 instructions\n\nFragment  14 instructions\n000  SAMPLE_LOD  R0, UV0, Zero  aux=0  [tex]\n001  SWZ  R0, R0  aux=548  [tex]\n002  MULI  R0, R0, 2  aux=0  [decode]\n003  SUBI  R0, R0, 1  aux=0  [decode]\n004  NORMALIZE  R0, R0  aux=3  [decode]\n005  SWZ  R1, NormalTS  aux=260  [node]\n006  SWZ  R2, R0  aux=260  [node]\n007  ADD  R1, R1, R2  aux=0  [node]\n008  SWZ  R2, NormalTS  aux=2  [node]\n009  SWZ  R0, R0  aux=2  [node]\n010  MUL  R0, R2, R0  aux=0  [node]\n011  JOIN  R0, R1, R0  aux=1  [node]\n012  NORMALIZE  R0, R0  aux=3  [node]\n013  SWZ  R0, R0  aux=0  [channel]\nMetallic = R0\nRaw words\n(71, 56, 60, 63)\n(8978433, 0, 63, 63)\n(140, 0, 2, 63)\n(139, 0, 1, 63)\n(49206, 0, 63, 63)\n(4260353, 79, 63, 63)\n(4260865, 0, 63, 63)\n(522, 1, 2, 63)\n(33793, 79, 63, 63)\n(32769, 0, 63, 63)\n(12, 2, 0, 63)\n(16386, 1, 0, 63)\n(49206, 0, 63, 63)\n(1, 0, 63, 63)"
+  },
+  "add": {
+    "source": {
+      "id": "demo_add",
+      "name": "Add",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "add",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "coord",
+          "output": "v",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  3 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SWZ  R1, UV0  aux=1  [coord]\n002  ADD  R0, R0, R1  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(16897, 56, 63, 63)\n(10, 0, 1, 63)"
+  },
+  "subtract": {
+    "source": {
+      "id": "demo_subtract",
+      "name": "Subtract",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "subtract",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "coord",
+          "output": "v",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  3 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SWZ  R1, UV0  aux=1  [coord]\n002  SUB  R0, R0, R1  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(16897, 56, 63, 63)\n(11, 0, 1, 63)"
+  },
+  "multiply": {
+    "source": {
+      "id": "demo_multiply",
+      "name": "Multiply",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "multiply",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "coord",
+          "output": "v",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  3 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SWZ  R1, UV0  aux=1  [coord]\n002  MUL  R0, R0, R1  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(16897, 56, 63, 63)\n(12, 0, 1, 63)"
+  },
+  "divide": {
+    "source": {
+      "id": "demo_divide",
+      "name": "Divide",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "divide",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "coord",
+          "output": "v",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  3 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SWZ  R1, UV0  aux=1  [coord]\n002  DIV  R0, R0, R1  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(16897, 56, 63, 63)\n(13, 0, 1, 63)"
+  },
+  "oneMinus": {
+    "source": {
+      "id": "demo_oneMinus",
+      "name": "One Minus",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "oneMinus",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SUB  R0, One, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(11, 61, 0, 63)"
+  },
+  "negate": {
+    "source": {
+      "id": "demo_negate",
+      "name": "Negate",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "negate",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  NEG  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(15, 0, 63, 63)"
+  },
+  "absolute": {
+    "source": {
+      "id": "demo_absolute",
+      "name": "Absolute",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "absolute",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  ABS  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(16, 0, 63, 63)"
+  },
+  "sign": {
+    "source": {
+      "id": "demo_sign",
+      "name": "Sign",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "sign",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SIGN  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(17, 0, 63, 63)"
+  },
+  "power": {
+    "source": {
+      "id": "demo_power",
+      "name": "Power",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "power",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  POWI  R0, R0, 2  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(165, 0, 2, 63)"
+  },
+  "fourthPower": {
+    "source": {
+      "id": "demo_fourthPower",
+      "name": "Fourth Power",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "fourthPower",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  POW4  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(82, 0, 63, 63)"
+  },
+  "squareRoot": {
+    "source": {
+      "id": "demo_squareRoot",
+      "name": "Square Root",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "squareRoot",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SQRT  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(36, 0, 63, 63)"
+  },
+  "reciprocal": {
+    "source": {
+      "id": "demo_reciprocal",
+      "name": "Reciprocal",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "reciprocal",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  DIV  R0, One, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(13, 61, 0, 63)"
+  },
+  "exp2": {
+    "source": {
+      "id": "demo_exp2",
+      "name": "Exponential (Base 2)",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "exp2",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  EXP2  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(38, 0, 63, 63)"
+  },
+  "log2": {
+    "source": {
+      "id": "demo_log2",
+      "name": "Logarithm (Base 2)",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "log2",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  LOG2  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(39, 0, 63, 63)"
+  },
+  "floor": {
+    "source": {
+      "id": "demo_floor",
+      "name": "Floor",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "floor",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  FLOOR  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(30, 0, 63, 63)"
+  },
+  "ceiling": {
+    "source": {
+      "id": "demo_ceiling",
+      "name": "Ceiling",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "ceiling",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  CEIL  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(31, 0, 63, 63)"
+  },
+  "round": {
+    "source": {
+      "id": "demo_round",
+      "name": "Round",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "round",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  ROUND  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(32, 0, 63, 63)"
+  },
+  "truncate": {
+    "source": {
+      "id": "demo_truncate",
+      "name": "Truncate",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "truncate",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  TRUNC  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(33, 0, 63, 63)"
+  },
+  "fraction": {
+    "source": {
+      "id": "demo_fraction",
+      "name": "Fraction",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "fraction",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  FRAC  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(34, 0, 63, 63)"
+  },
+  "remainder": {
+    "source": {
+      "id": "demo_remainder",
+      "name": "Remainder",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "remainder",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "coord",
+          "output": "v",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  3 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SWZ  R1, UV0  aux=1  [coord]\n002  REM  R0, R0, R1  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(16897, 56, 63, 63)\n(35, 0, 1, 63)"
+  },
+  "minimum": {
+    "source": {
+      "id": "demo_minimum",
+      "name": "Minimum",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "minimum",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "coord",
+          "output": "v",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  3 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SWZ  R1, UV0  aux=1  [coord]\n002  MIN  R0, R0, R1  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(16897, 56, 63, 63)\n(18, 0, 1, 63)"
+  },
+  "maximum": {
+    "source": {
+      "id": "demo_maximum",
+      "name": "Maximum",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "maximum",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "coord",
+          "output": "v",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  3 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SWZ  R1, UV0  aux=1  [coord]\n002  MAX  R0, R0, R1  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(16897, 56, 63, 63)\n(19, 0, 1, 63)"
+  },
+  "clamp": {
+    "source": {
+      "id": "demo_clamp",
+      "name": "Clamp",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "clamp",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SAT  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(20, 0, 63, 63)"
+  },
+  "saturate": {
+    "source": {
+      "id": "demo_saturate",
+      "name": "Saturate",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "saturate",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SAT  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(20, 0, 63, 63)"
+  },
+  "lerp": {
+    "source": {
+      "id": "demo_lerp",
+      "name": "Lerp",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "lerp",
+          "x": 300.0,
+          "y": 0.0,
+          "inputs": {
+            "b": {
+              "type": "Float",
+              "values": [
+                0.75
+              ]
+            }
+          }
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "c"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  LERP_RIR  R0, Zero, 0.75, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(150, 60, 0.75, 0)"
+  },
+  "step": {
+    "source": {
+      "id": "demo_step",
+      "name": "Step",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "step",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (0.5, 0.5, 0.5, 0.5)\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  STEP  R0, K0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(23, 32, 0, 63)"
+  },
+  "smoothstep": {
+    "source": {
+      "id": "demo_smoothstep",
+      "name": "Smoothstep",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "smoothstep",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SMOOTH01  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(83, 0, 63, 63)"
+  },
+  "remap": {
+    "source": {
+      "id": "demo_remap",
+      "name": "Remap",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "remap",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  MAD_RII  R0, R0, 2, -1  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(398, 0, 2, -1)"
+  },
+  "sine": {
+    "source": {
+      "id": "demo_sine",
+      "name": "Sine",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "sine",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SIN  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(40, 0, 63, 63)"
+  },
+  "cosine": {
+    "source": {
+      "id": "demo_cosine",
+      "name": "Cosine",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "cosine",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  COS  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(41, 0, 63, 63)"
+  },
+  "arcsine": {
+    "source": {
+      "id": "demo_arcsine",
+      "name": "Arcsine",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "arcsine",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  ASIN  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(42, 0, 63, 63)"
+  },
+  "arccosine": {
+    "source": {
+      "id": "demo_arccosine",
+      "name": "Arccosine",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "arccosine",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  ACOS  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(43, 0, 63, 63)"
+  },
+  "atan2": {
+    "source": {
+      "id": "demo_atan2",
+      "name": "Atan2",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "atan2",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "coord",
+          "output": "v",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  3 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SWZ  R1, UV0  aux=1  [coord]\n002  ATAN2  R0, R0, R1  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(16897, 56, 63, 63)\n(44, 0, 1, 63)"
+  },
+  "compare": {
+    "source": {
+      "id": "demo_compare",
+      "name": "Compare",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "compare",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "coord",
+          "output": "v",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  3 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SWZ  R1, UV0  aux=1  [coord]\n002  CMP  R0, R0, R1  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(16897, 56, 63, 63)\n(25, 0, 1, 63)"
+  },
+  "select": {
+    "source": {
+      "id": "demo_select",
+      "name": "Select",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "select",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SELECT_RII  R0, R0, 1, 0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(410, 0, 1, 0)"
+  },
+  "split": {
+    "source": {
+      "id": "demo_split",
+      "name": "Split",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "split",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "direction",
+          "kind": "vertexColor",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "direction",
+          "output": "rgba",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  SWZ  R0, VertexColor  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 75, 63, 63)"
+  },
+  "combine": {
+    "source": {
+      "id": "demo_combine",
+      "name": "Combine",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "combine",
+          "x": 300.0,
+          "y": 0.0,
+          "inputs": {
+            "z": {
+              "type": "Float",
+              "values": [
+                0.5
+              ]
+            }
+          }
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "x"
+        },
+        {
+          "from": "coord",
+          "output": "v",
+          "to": "node",
+          "input": "y"
+        },
+        {
+          "from": "node",
+          "output": "xy",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=260  [node]\n001  SWZ  R0, R0  aux=0  [channel]\nMetallic = R0\nRaw words\n(4259841, 56, 63, 63)\n(1, 0, 63, 63)"
+  },
+  "dot": {
+    "source": {
+      "id": "demo_dot",
+      "name": "Dot Product",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "dot",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "normal",
+          "kind": "normalWS",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "eye",
+          "kind": "viewWS",
+          "x": 0.0,
+          "y": 160.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "normal",
+          "output": "out",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "eye",
+          "output": "out",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  DOT  R0, NormalWS, ViewWS  aux=3  [node]\nMetallic = R0\nRaw words\n(49202, 65, 66, 63)"
+  },
+  "cross": {
+    "source": {
+      "id": "demo_cross",
+      "name": "Cross Product",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "cross",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "normal",
+          "kind": "normalWS",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "eye",
+          "kind": "viewWS",
+          "x": 0.0,
+          "y": 160.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "normal",
+          "output": "out",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "eye",
+          "output": "out",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  CROSS  R0, NormalWS, ViewWS  aux=0  [node]\n001  SWZ  R0, R0  aux=0  [channel]\nMetallic = R0\nRaw words\n(51, 65, 66, 63)\n(1, 0, 63, 63)"
+  },
+  "length": {
+    "source": {
+      "id": "demo_length",
+      "name": "Length",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "length",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "direction",
+          "kind": "normalWS",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "direction",
+          "output": "out",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  LENGTH  R0, NormalWS  aux=3  [node]\nMetallic = R0\nRaw words\n(49204, 65, 63, 63)"
+  },
+  "distance": {
+    "source": {
+      "id": "demo_distance",
+      "name": "Distance",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "distance",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "normal",
+          "kind": "normalWS",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "eye",
+          "kind": "viewWS",
+          "x": 0.0,
+          "y": 160.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "normal",
+          "output": "out",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "eye",
+          "output": "out",
+          "to": "node",
+          "input": "b"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  DISTANCE  R0, NormalWS, ViewWS  aux=3  [node]\nMetallic = R0\nRaw words\n(49205, 65, 66, 63)"
+  },
+  "normalize": {
+    "source": {
+      "id": "demo_normalize",
+      "name": "Normalize",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "normalize",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "direction",
+          "kind": "normalWS",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "direction",
+          "output": "out",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  NORMALIZE  R0, NormalWS  aux=3  [node]\n001  SWZ  R0, R0  aux=0  [channel]\nMetallic = R0\nRaw words\n(49206, 65, 63, 63)\n(1, 0, 63, 63)"
+  },
+  "asColor": {
+    "source": {
+      "id": "demo_asColor",
+      "name": "Vector to Color",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "asColor",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "direction",
+          "kind": "normalWS",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "direction",
+          "output": "out",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  0 instructions\nBaseColor = NormalWS"
+  },
+  "asVector": {
+    "source": {
+      "id": "demo_asVector",
+      "name": "Color to Vector",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "asVector",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "surface",
+          "kind": "material",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "surface",
+          "output": "baseColor",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  SWZ  R0, BaseColor  aux=0  [channel]\nMetallic = R0\nRaw words\n(1, 69, 63, 63)"
+  },
+  "grayscale": {
+    "source": {
+      "id": "demo_grayscale",
+      "name": "Grayscale",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "grayscale",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "surface",
+          "kind": "material",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "surface",
+          "output": "baseColor",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (0.2126, 0.7152, 0.0722, 0)\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  DOT  R0, BaseColor, K0  aux=3  [node]\nMetallic = R0\nRaw words\n(49202, 69, 32, 63)"
+  },
+  "saturation": {
+    "source": {
+      "id": "demo_saturation",
+      "name": "Saturation",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "saturation",
+          "x": 300.0,
+          "y": 0.0,
+          "inputs": {
+            "b": {
+              "type": "Float",
+              "values": [
+                1.5
+              ]
+            }
+          }
+        },
+        {
+          "id": "surface",
+          "kind": "material",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "surface",
+          "output": "baseColor",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (0.2126, 0.7152, 0.0722, 0)\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  DOT  R0, BaseColor, K0  aux=3  [node]\n001  LERP_RRI  R0, R0, BaseColor, 1.5  aux=0  [node]\nBaseColor = R0\nRaw words\n(49202, 69, 32, 63)\n(278, 0, 69, 1.5)"
+  },
+  "contrast": {
+    "source": {
+      "id": "demo_contrast",
+      "name": "Contrast",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "contrast",
+          "x": 300.0,
+          "y": 0.0,
+          "inputs": {
+            "b": {
+              "type": "Float",
+              "values": [
+                1.5
+              ]
+            }
+          }
+        },
+        {
+          "id": "surface",
+          "kind": "material",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "surface",
+          "output": "baseColor",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SUBI  R0, BaseColor, 0.5  aux=0  [node]\n001  MAD_RII  R0, R0, 1.5, 0.5  aux=0  [node]\nBaseColor = R0\nRaw words\n(139, 69, 0.5, 63)\n(398, 0, 1.5, 0.5)"
+  },
+  "sampleTexture": {
+    "source": {
+      "id": "demo_sampleTexture",
+      "name": "Sample Texture 2D",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [
+        {
+          "id": "image",
+          "name": "image",
+          "exposed": true,
+          "default": {
+            "type": "Texture2D",
+            "textureId": ""
+          }
+        }
+      ],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "sampleTexture",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "texture",
+          "kind": "property",
+          "propertyId": "image",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "texture",
+          "output": "out",
+          "to": "node",
+          "input": "texture"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nTexture0 = image\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SAMPLE_LOD  R0, UV0, Zero  aux=0  [node]\n001  SWZ  R0, R0  aux=548  [node]\nBaseColor = R0\nRaw words\n(71, 56, 60, 63)\n(8978433, 0, 63, 63)"
+  },
+  "textureSize": {
+    "source": {
+      "id": "demo_textureSize",
+      "name": "Texture Size",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [
+        {
+          "id": "image",
+          "name": "image",
+          "exposed": true,
+          "default": {
+            "type": "Texture2D",
+            "textureId": ""
+          }
+        }
+      ],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "textureSize",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "texture",
+          "kind": "property",
+          "propertyId": "image",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "texture",
+          "output": "out",
+          "to": "node",
+          "input": "texture"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nTexture0 = image\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, TexelInfo0  aux=260  [node]\n001  SWZ  R0, R0  aux=0  [channel]\nMetallic = R0\nRaw words\n(4259841, 67, 63, 63)\n(1, 0, 63, 63)"
+  },
+  "sceneDepth": {
+    "source": {
+      "id": "demo_sceneDepth",
+      "name": "Scene Depth",
+      "target": "ScreenFilter",
+      "displacement": 0.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "sceneDepth",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nTexture0 = Screen Input\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SCENE  R0, ScreenUV  aux=0  [node]\n001  SWZ  R0, R0  aux=512  [output]\nBaseColor = R0\nRaw words\n(75, 73, 63, 63)\n(8388609, 0, 63, 63)"
+  },
+  "sceneNormal": {
+    "source": {
+      "id": "demo_sceneNormal",
+      "name": "Scene Normal",
+      "target": "ScreenFilter",
+      "displacement": 0.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "sceneNormal",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nTexture0 = Screen Input\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SCENE  R0, ScreenUV  aux=3  [node]\n001  SWZ  R0, R0  aux=512  [output]\nBaseColor = R0\nRaw words\n(49227, 73, 63, 63)\n(8388609, 0, 63, 63)"
+  },
+  "scenePosition": {
+    "source": {
+      "id": "demo_scenePosition",
+      "name": "Scene Position",
+      "target": "ScreenFilter",
+      "displacement": 0.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "scenePosition",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nTexture0 = Screen Input\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SCENE  R0, ScreenUV  aux=4  [node]\n001  SWZ  R0, R0  aux=512  [output]\nBaseColor = R0\nRaw words\n(65611, 73, 63, 63)\n(8388609, 0, 63, 63)"
+  },
+  "screenTexelSize": {
+    "source": {
+      "id": "demo_screenTexelSize",
+      "name": "Screen Texel Size",
+      "target": "ScreenFilter",
+      "displacement": 0.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "screenTexelSize",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nTexture0 = Screen Input\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, TexelInfo0  aux=270  [node]\n001  SWZ  R0, R0  aux=512  [output]\nBaseColor = R0\nRaw words\n(4423681, 67, 63, 63)\n(8388609, 0, 63, 63)"
+  },
+  "sampleInput": {
+    "source": {
+      "id": "demo_sampleInput",
+      "name": "Sample Input",
+      "target": "ScreenFilter",
+      "displacement": 0.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "sampleInput",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nTexture0 = Screen Input\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SAMPLE_LOD  R0, UV0, Zero  aux=0  [node]\n001  SWZ  R0, R0  aux=548  [node]\nBaseColor = R0\nRaw words\n(71, 56, 60, 63)\n(8978433, 0, 63, 63)"
+  },
+  "inputSize": {
+    "source": {
+      "id": "demo_inputSize",
+      "name": "Input Size",
+      "target": "ScreenFilter",
+      "displacement": 0.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "inputSize",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nTexture0 = Screen Input\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, TexelInfo0  aux=260  [node]\n001  SWZ  R0, R0  aux=512  [output]\nBaseColor = R0\nRaw words\n(4259841, 67, 63, 63)\n(8388609, 0, 63, 63)"
+  },
+  "tilingOffset": {
+    "source": {
+      "id": "demo_tilingOffset",
+      "name": "Tiling and Offset",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "tilingOffset",
+          "x": 300.0,
+          "y": 0.0,
+          "inputs": {
+            "tiling": {
+              "type": "Float2",
+              "values": [
+                2.0,
+                3.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (2, 3, 0, 0)\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  MUL  R0, UV0, K0  aux=0  [node]\n001  SWZ  R0, R0  aux=0  [channel]\nMetallic = R0\nRaw words\n(12, 56, 32, 63)\n(1, 0, 63, 63)"
+  },
+  "pan": {
+    "source": {
+      "id": "demo_pan",
+      "name": "Pan",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "pan",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (1, 0, 0, 0)\n\nVertex  0 instructions\n\nFragment  3 instructions\n000  MUL  R0, K0, LevelSeconds  aux=0  [node]\n001  ADD  R0, UV0, R0  aux=0  [node]\n002  SWZ  R0, R0  aux=0  [channel]\nMetallic = R0\nRaw words\n(12, 32, 57, 63)\n(10, 56, 0, 63)\n(1, 0, 63, 63)"
+  },
+  "rotate": {
+    "source": {
+      "id": "demo_rotate",
+      "name": "Rotate",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "rotate",
+          "x": 300.0,
+          "y": 0.0,
+          "inputs": {
+            "angle": {
+              "type": "Float",
+              "values": [
+                0.65
+              ]
+            }
+          }
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (0.5, 0.5, 0, 0)\nK1 = (-1, 1, 0, 0)\n\nVertex  0 instructions\n\nFragment  7 instructions\n000  SUB  R0, UV0, K0  aux=0  [node]\n001  SWZ  R1, R0  aux=257  [node]\n002  MUL  R1, R1, K1  aux=0  [node]\n003  MULI  R0, R0, 0.7960838  aux=0  [node]\n004  MAD_RIR  R0, R1, 0.6051864, R0  aux=0  [node]\n005  ADD  R0, R0, K0  aux=0  [node]\n006  SWZ  R0, R0  aux=0  [channel]\nMetallic = R0\nRaw words\n(11, 56, 32, 63)\n(4211201, 0, 63, 63)\n(524, 1, 33, 63)\n(140, 0, 0.7960838, 63)\n(142, 1, 0.6051864, 0)\n(10, 0, 32, 63)\n(1, 0, 63, 63)"
+  },
+  "polar": {
+    "source": {
+      "id": "demo_polar",
+      "name": "Polar Coordinates",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "polar",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (0.5, 0.5, 0, 0)\n\nVertex  0 instructions\n\nFragment  7 instructions\n000  SUB  R0, UV0, K0  aux=0  [node]\n001  LENGTH  R1, R0  aux=2  [node]\n002  SWZ  R2, R0  aux=1  [node]\n003  SWZ  R0, R0  aux=0  [node]\n004  ATAN2  R0, R2, R0  aux=0  [node]\n005  JOIN  R0, R1, R0  aux=0  [node]\n006  SWZ  R0, R0  aux=0  [channel]\nMetallic = R0\nRaw words\n(11, 56, 32, 63)\n(33332, 0, 63, 63)\n(17409, 0, 63, 63)\n(1, 0, 63, 63)\n(44, 2, 0, 63)\n(2, 1, 0, 63)\n(1, 0, 63, 63)"
+  },
+  "flipbook": {
+    "source": {
+      "id": "demo_flipbook",
+      "name": "Flipbook",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "flipbook",
+          "x": 300.0,
+          "y": 0.0,
+          "inputs": {
+            "index": {
+              "type": "Float",
+              "values": [
+                6.0
+              ]
+            }
+          }
+        },
+        {
+          "id": "channel",
+          "kind": "split",
+          "x": 560.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "channel",
+          "input": "a"
+        },
+        {
+          "from": "channel",
+          "output": "x",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (2, 1, 0, 0)\nK1 = (4, 4, 0, 0)\n\nVertex  0 instructions\n\nFragment  3 instructions\n000  ADD  R0, UV0, K0  aux=0  [node]\n001  DIV  R0, R0, K1  aux=0  [node]\n002  SWZ  R0, R0  aux=0  [channel]\nMetallic = R0\nRaw words\n(10, 56, 32, 63)\n(13, 0, 33, 63)\n(1, 0, 63, 63)"
+  },
+  "wave01": {
+    "source": {
+      "id": "demo_wave01",
+      "name": "Wave 01",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "wave01",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "x"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (25.1327419, -3.2, 0, 0)\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  OSC01  R0, R0, LevelSeconds, K0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(81, 0, 57, 32)"
+  },
+  "gradient": {
+    "source": {
+      "id": "demo_gradient",
+      "name": "Gradient",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "gradient",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "t"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "baseColor"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (0, 0, 0, 0)\nK1 = (1, 1, 1, 0)\n\nVertex  0 instructions\n\nFragment  3 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  SAT  R0, R0  aux=0  [node]\n002  LERP  R0, K0, K1, R0  aux=0  [node]\nBaseColor = R0\nRaw words\n(1, 56, 63, 63)\n(20, 0, 63, 63)\n(22, 32, 33, 0)"
+  },
+  "checkerboard": {
+    "source": {
+      "id": "demo_checkerboard",
+      "name": "Checkerboard",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "checkerboard",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (8, 8, 0, 0)\n\nVertex  0 instructions\n\nFragment  7 instructions\n000  MUL  R0, UV0, K0  aux=0  [node]\n001  FLOOR  R0, R0  aux=0  [node]\n002  SWZ  R1, R0  aux=0  [node]\n003  SWZ  R0, R0  aux=1  [node]\n004  ADD  R0, R1, R0  aux=0  [node]\n005  ABS  R0, R0  aux=0  [node]\n006  REMI  R0, R0, 2  aux=0  [node]\nMetallic = R0\nRaw words\n(12, 56, 32, 63)\n(30, 0, 63, 63)\n(513, 0, 63, 63)\n(16385, 0, 63, 63)\n(10, 1, 0, 63)\n(16, 0, 63, 63)\n(163, 0, 2, 63)"
+  },
+  "hash": {
+    "source": {
+      "id": "demo_hash",
+      "name": "Hash",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "hash",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  HASH2  R0, UV0  aux=0  [node]\nMetallic = R0\nRaw words\n(60, 56, 63, 63)"
+  },
+  "noise": {
+    "source": {
+      "id": "demo_noise",
+      "name": "Value Noise",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "noise",
+          "x": 300.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\nK0 = (1, 0, 0, 0)\nK1 = (0, 1, 0, 0)\nK2 = (1, 1, 0, 0)\n\nVertex  0 instructions\n\nFragment  16 instructions\n000  MULI  R0, UV0, 8  aux=0  [node]\n001  FLOOR  R1, R0  aux=0  [node]\n002  FRAC  R0, R0  aux=0  [node]\n003  SMOOTH01  R0, R0  aux=0  [node]\n004  HASH2  R2, R1  aux=0  [node]\n005  ADD  R3, R1, K0  aux=0  [node]\n006  HASH2  R3, R3  aux=0  [node]\n007  SWZ  R4, R0  aux=0  [node]\n008  LERP  R2, R2, R3, R4  aux=0  [node]\n009  ADD  R3, R1, K1  aux=0  [node]\n010  HASH2  R3, R3  aux=0  [node]\n011  ADD  R1, R1, K2  aux=0  [node]\n012  HASH2  R1, R1  aux=0  [node]\n013  LERP  R1, R3, R1, R4  aux=0  [node]\n014  SWZ  R0, R0  aux=1  [node]\n015  LERP  R0, R2, R1, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(140, 56, 8, 63)\n(542, 0, 63, 63)\n(34, 0, 63, 63)\n(83, 0, 63, 63)\n(1084, 1, 63, 63)\n(1546, 1, 32, 63)\n(1596, 3, 63, 63)\n(2049, 0, 63, 63)\n(1046, 2, 3, 4)\n(1546, 1, 33, 63)\n(1596, 3, 63, 63)\n(522, 1, 34, 63)\n(572, 1, 63, 63)\n(534, 3, 1, 4)\n(16385, 0, 63, 63)\n(22, 2, 1, 0)"
+  },
+  "ddx": {
+    "source": {
+      "id": "demo_ddx",
+      "name": "DDX",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "ddx",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  DDX  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(73, 0, 63, 63)"
+  },
+  "ddy": {
+    "source": {
+      "id": "demo_ddy",
+      "name": "DDY",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "ddy",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  2 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  DDY  R0, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(74, 0, 63, 63)"
+  },
+  "fwidth": {
+    "source": {
+      "id": "demo_fwidth",
+      "name": "Fwidth",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "node",
+          "kind": "fwidth",
+          "x": 300.0,
+          "y": 0.0
+        },
+        {
+          "id": "coord",
+          "kind": "uv",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "coord",
+          "output": "u",
+          "to": "node",
+          "input": "a"
+        },
+        {
+          "from": "node",
+          "output": "out",
+          "to": "output",
+          "input": "metallic"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  6 instructions\n000  SWZ  R0, UV0  aux=0  [coord]\n001  DDX  R1, R0  aux=0  [node]\n002  ABS  R1, R1  aux=0  [node]\n003  DDY  R0, R0  aux=0  [node]\n004  ABS  R0, R0  aux=0  [node]\n005  ADD  R0, R1, R0  aux=0  [node]\nMetallic = R0\nRaw words\n(1, 56, 63, 63)\n(585, 0, 63, 63)\n(528, 1, 63, 63)\n(74, 0, 63, 63)\n(16, 0, 63, 63)\n(10, 1, 0, 63)"
+  },
+  "output": {
+    "source": {
+      "id": "demo_output",
+      "name": "Output",
+      "target": "Lit",
+      "displacement": 1.0,
+      "properties": [],
+      "nodes": [
+        {
+          "id": "output",
+          "kind": "output",
+          "x": 820.0,
+          "y": 0.0
+        },
+        {
+          "id": "input",
+          "kind": "material",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "invert",
+          "kind": "oneMinus",
+          "x": 310.0,
+          "y": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "from": "input",
+          "output": "smoothness",
+          "to": "invert",
+          "input": "a"
+        },
+        {
+          "from": "invert",
+          "output": "out",
+          "to": "output",
+          "input": "smoothness"
+        }
+      ]
+    },
+    "program": "CPU uniforms\n\nVertex  0 instructions\n\nFragment  1 instructions\n000  SUB  R0, One, Smoothness  aux=0  [invert]\nSmoothness = R0\nRaw words\n(11, 61, 72, 63)"
+  }
+}

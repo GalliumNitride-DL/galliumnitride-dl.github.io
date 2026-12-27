@@ -1,0 +1,49 @@
+{
+  "name": "dlfc-creator-docs",
+  "version": "0.5.0",
+  "private": true,
+  "scripts": {
+    "start": "npm run prepare:docs && docusaurus start --no-open",
+    "build": "npm run prepare:docs && docusaurus build",
+    "serve": "docusaurus serve --no-open",
+    "prepare:docs": "node scripts/prepare.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "python scripts/check.py && npm run typecheck && npm run build && node scripts/verify.mjs",
+    "test:browser": "node scripts/browser.mjs"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@mdx-js/react": "^3.1.0",
+    "clsx": "^2.1.1",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/tsconfig": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "github-slugger": "1.5.0",
+    "cheerio": "1.1.2",
+    "playwright-core": "^1.57.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome versions",
+      "last 3 firefox versions",
+      "last 5 safari versions"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0"
+  }
+}

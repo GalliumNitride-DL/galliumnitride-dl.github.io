@@ -1,0 +1,766 @@
+{
+  "version": "0.5",
+  "levelSchema": 16,
+  "runtime": "MoonSharp 2.0, locally approved Playtest only",
+  "notation": "R = read only, RW = writable where allowed, ? = optional argument or nullable value. obj = object handle.",
+  "callbackContract": {
+    "typeColumn": "Fields of e or frame, or the type of dt. Every e adds time:number, sequence:int, attempt:int.",
+    "readOnly": [
+      "OnPauseChanged",
+      "OnFinish",
+      "OnRender",
+      "OnUnload"
+    ],
+    "actionsReturnFalse": [
+      "OnLoad",
+      "OnRestart",
+      "OnRespawn"
+    ],
+    "actionsCanQueueBeforeAdvancing": [
+      "OnGameStart",
+      "OnContinue"
+    ],
+    "otherActions": "Require ctx.player.canAct. Read-only callbacks reject writes and actions with an error.",
+    "drawing": "Only OnRender. Coordinates normalized from the top left of the composite.",
+    "retry": "Keep locals and runtime properties. Retain history only where time <= e.resumeTime and sequence <= e.cutSequence. No callback replay. Restart starts fresh."
+  },
+  "limits": {
+    "MaxSource": 65536,
+    "MaxTotal": 524288,
+    "MaxBindings": 128,
+    "MaxActions": 256,
+    "MaxEvents": 512,
+    "MaxDraw": 64,
+    "CallbackBudget": 10000,
+    "StepBudget": 200000
+  },
+  "callbacks": {
+    "OnLoad": {
+      "signature": "OnLoad(ctx, e)",
+      "type": "playtest:bool",
+      "description": "All. Handles and attachment properties are ready. Local Playtest sets playtest to true. Runs before the first tap, including on restart."
+    },
+    "OnRestart": {
+      "signature": "OnRestart(ctx, e)",
+      "type": "—",
+      "description": "All. Only on explicit restart. All new instances finish loading first."
+    },
+    "OnPlayerAction": {
+      "signature": "OnPlayerAction(ctx, e)",
+      "type": "action:string, requestId:int, origin:string",
+      "description": "All. One accepted Start, Continue or Turn input. The origin is Player. A turn request can affect several Lines or none."
+    },
+    "OnGameStart": {
+      "signature": "OnGameStart(ctx, e)",
+      "type": "—",
+      "description": "All. Follows the Start input and initial animation sample, before initial pickup checks. Earlier events do not replay when starting from Preview."
+    },
+    "OnLineTurn": {
+      "signature": "OnLineTurn(ctx, e)",
+      "type": "line:Line, origin:string, requestId:int?, buffered:bool, previousRotation:Vector3, rotation:Vector3, nextWay:Vector3",
+      "description": "Line. Successful turn. Origin is Player, Trigger or Script. Only player turns have a request ID. buffered marks a delayed turn. Both rotations are world Euler degrees. The *next* heading is local Euler degrees."
+    },
+    "OnEnterGround": {
+      "signature": "OnEnterGround(ctx, e)",
+      "type": "line:Line, position:Vector3",
+      "description": "Line. The movement ground probe changes to grounded. Position is in world space."
+    },
+    "OnExitGround": {
+      "signature": "OnExitGround(ctx, e)",
+      "type": "line:Line, position:Vector3",
+      "description": "Line. The movement ground probe changes to airborne. Position is in world space."
+    },
+    "OnTeleport": {
+      "signature": "OnTeleport(ctx, e)",
+      "type": "line:Line, previousPosition:Vector3, position:Vector3",
+      "description": "Line. Positions before and after a teleport in world space. A teleport refreshes the ground baseline without a landing event."
+    },
+    "OnLineDie": {
+      "signature": "OnLineDie(ctx, e)",
+      "type": "line:Line, cause:string, fatal:bool",
+      "description": "Line. Cause is Obstacle, Water, Air or Custom. fatal says whether this death ends the run. Other Lines may survive a nonfatal death."
+    },
+    "OnTrigger": {
+      "signature": "OnTrigger(ctx, e)",
+      "type": "trigger:Trigger, line:Line, activation:string",
+      "description": "Trigger and Line. Once per accepted Enter, Turn or Exit activation, even with an empty native action list. Native actions have already run by the callback."
+    },
+    "OnBroadcast": {
+      "signature": "OnBroadcast(ctx, e)",
+      "type": "channel:string, line:Line?, senderId:string, sender:Trigger?",
+      "description": "Input. A Trigger sends its object ID and handle. A script sends its attachment ID, normally with sender == nil. A script may omit the Line."
+    },
+    "OnDiamondPick": {
+      "signature": "OnDiamondPick(ctx, e)",
+      "type": "diamond:Diamond, line:Line, count:int",
+      "description": "Diamond and Line. count is the resulting number of Diamonds."
+    },
+    "OnCheckpointPick": {
+      "signature": "OnCheckpointPick(ctx, e)",
+      "type": "crown:Crown, line:Line, count:int, pickupTime:number, targetTime:number, resumeTime:number?, pending:bool, usedFallback:bool, manualLineData:bool",
+      "description": "All. A Line collects a Crown. count is the resulting number of Crowns. A fixed destination may still be pending."
+    },
+    "OnCheckpointChanged": {
+      "signature": "OnCheckpointChanged(ctx, e)",
+      "type": "crown:Crown, count:int, pickupTime:number, targetTime:number, resumeTime:number?, pending:bool, usedFallback:bool, manualLineData:bool",
+      "description": "All. A previously collected Crown reached its fixed sample time. Check pending and resumeTime. No second pickup or Line is implied."
+    },
+    "OnRespawn": {
+      "signature": "OnRespawn(ctx, e)",
+      "type": "crown:Crown, reason:string, previousTime:number, pickupTime:number, targetTime:number, resumeTime:number, cutSequence:int, manualLineData:bool, usedFallback:bool",
+      "description": "All. Once after a successful Retry or Jump and before the first waiting frame. Adjust private history here."
+    },
+    "OnContinue": {
+      "signature": "OnContinue(ctx, e)",
+      "type": "—",
+      "description": "All. Follows an accepted Continue input after a restore. This tap does not turn the Line."
+    },
+    "OnPauseChanged": {
+      "signature": "OnPauseChanged(ctx, e)",
+      "type": "paused:bool",
+      "description": "All. Effective clock pause or resume. Start, audio hold and waiting for Continue are separate states."
+    },
+    "OnFinish": {
+      "signature": "OnFinish(ctx, e)",
+      "type": "result:string, cause:string?",
+      "description": "All. First terminal result, Failed or Completed. The cause may be absent. A playtest may subsequently return to a Crown."
+    },
+    "Update": {
+      "signature": "Update(ctx, dt)",
+      "type": "dt:number",
+      "description": "All. Once per advancing simulation step while actions are accepted. Use positive level seconds, already speed-scaled. No updates during a pause, wait or restore."
+    },
+    "OnRender": {
+      "signature": "OnRender(ctx, frame)",
+      "type": "aspect:number, state:string",
+      "description": "All visible owners and Scene scripts. After resolving edits, including initialization and restore. Draw using the composed image's width divided by height and current phase. Cached drawings can be shown again without another call."
+    },
+    "OnUnload": {
+      "signature": "OnUnload(ctx, e)",
+      "type": "—",
+      "description": "All. Best-effort cleanup on exit or before restarting. Its sequence is zero. A halted VM may skip cleanup."
+    }
+  },
+  "context": {
+    "ctx.time": {
+      "signature": "ctx.time",
+      "type": "number",
+      "description": "Current level seconds. While waiting to start this is the chosen start time. It can move backward on restore."
+    },
+    "ctx.attempt": {
+      "signature": "ctx.attempt",
+      "type": "int",
+      "description": "Starts at 1. Increments on a successful Crown restore. Restart resets it to 1."
+    },
+    "ctx.bindingId": {
+      "signature": "ctx.bindingId",
+      "type": "string",
+      "description": "Stable ID of this attachment. Use it to identify a script broadcast sender."
+    },
+    "ctx.owner": {
+      "signature": "ctx.owner",
+      "type": "Object?",
+      "description": "Object or Trigger that hosts this attachment. Scene scripts receive nil."
+    },
+    "ctx.props": {
+      "signature": "ctx.props",
+      "type": "Properties",
+      "description": "Values of this attachment, addressed by key. Unknown keys raise an error."
+    },
+    "ctx.level.name": {
+      "signature": "ctx.level.name",
+      "type": "string",
+      "description": "Level name."
+    },
+    "ctx.level.duration": {
+      "signature": "ctx.level.duration",
+      "type": "number",
+      "description": "Music length in seconds, or 0 without a known duration."
+    },
+    "ctx.level.startTime": {
+      "signature": "ctx.level.startTime",
+      "type": "number",
+      "description": "Run origin in level seconds, including Preview offset. Restoring a Crown keeps this origin."
+    },
+    "ctx.scene:find": {
+      "signature": "ctx.scene:find(id)",
+      "type": "Object?",
+      "description": "Look up an object by stable string ID, up to 256 UTF-16 units. Missing IDs return nil. For reusable scripts prefer a declared reference over a hard-coded ID."
+    },
+    "ctx.scene.state": {
+      "signature": "ctx.scene.state",
+      "type": "string",
+      "description": "One of WaitingStart, WaitingContinue, WaitingAudio, Running, Paused, Failed, Completed."
+    },
+    "ctx.scene.primaryCamera": {
+      "signature": "ctx.scene.primaryCamera",
+      "type": "Object?",
+      "description": "Current primary camera, if available."
+    },
+    "ctx.scene.crown": {
+      "signature": "ctx.scene.crown",
+      "type": "Crown?",
+      "description": "Active checkpoint, if available."
+    },
+    "ctx.scene.crowns": {
+      "signature": "ctx.scene.crowns",
+      "type": "int",
+      "description": "Current Crown count, including any rewind."
+    },
+    "ctx.scene.diamonds": {
+      "signature": "ctx.scene.diamonds",
+      "type": "int",
+      "description": "Current Diamond count, including any rewind."
+    },
+    "ctx.player.canAct": {
+      "signature": "ctx.player.canAct",
+      "type": "bool",
+      "description": "True while the run and clock are advancing outside loading, audio and continue waits. Individual Lines have their own turn restrictions."
+    },
+    "ctx.player.action": {
+      "signature": "ctx.player.action",
+      "type": "string?",
+      "description": "Most recent dispatched Start, Turn or Continue input. Initially nil. This value persists between frames."
+    },
+    "ctx.player.requestId": {
+      "signature": "ctx.player.requestId",
+      "type": "int?",
+      "description": "Most recent player input ID, initially nil. Compare with e.requestId in OnLineTurn."
+    },
+    "ctx.actions": {
+      "signature": "ctx.actions",
+      "type": "Actions",
+      "description": "Gameplay command queue."
+    },
+    "ctx.draw": {
+      "signature": "ctx.draw",
+      "type": "Drawing?",
+      "description": "Available only in OnRender."
+    },
+    "ctx.log": {
+      "signature": "ctx.log(value)",
+      "type": "nil",
+      "description": "Log a finite number, string, Boolean or nil with attempt and time. Messages commit on successful return."
+    }
+  },
+  "fieldTypes": {
+    "Number": {
+      "signature": "Number",
+      "type": "number RW",
+      "description": "Finite number."
+    },
+    "Integer": {
+      "signature": "Integer",
+      "type": "int RW",
+      "description": "Whole number from −2,147,483,648 to 2,147,483,647."
+    },
+    "Boolean": {
+      "signature": "Boolean",
+      "type": "bool RW",
+      "description": "Use true or false. Numbers are rejected."
+    },
+    "Text": {
+      "signature": "Text",
+      "type": "string RW",
+      "description": "Up to 4,096 UTF-16 units. A required field needs nonblank text at startup."
+    },
+    "Vector3": {
+      "signature": "Vector3",
+      "type": "Vector3 RW",
+      "description": "Three numeric components. Read a copy and assign it back."
+    },
+    "Color": {
+      "signature": "Color",
+      "type": "Color RW",
+      "description": "Authored RGB, initially opaque. Use 0–1 channels for normal color."
+    },
+    "HDRColor": {
+      "signature": "HDRColor",
+      "type": "Color RW",
+      "description": "Authored RGB, initially opaque. Supports bright values above 1. The destination may clamp them."
+    },
+    "Object": {
+      "signature": "Object",
+      "type": "Object? R",
+      "description": "Any existing object. Empty optional references give nil."
+    },
+    "Line": {
+      "signature": "Line",
+      "type": "Line? R",
+      "description": "A Line handle. Empty optional references give nil."
+    },
+    "Broadcast": {
+      "signature": "Broadcast",
+      "type": "string R",
+      "description": "Broadcast Output. Declare the channel on this attachment before sending."
+    },
+    "BroadcastInput": {
+      "signature": "BroadcastInput",
+      "type": "string R",
+      "description": "Broadcast Input. Subscribes this instance to matching OnBroadcast events."
+    }
+  },
+  "members": {
+    "obj.id": {
+      "signature": "obj.id",
+      "type": "string R",
+      "description": "Stable object ID. Use for identity comparisons."
+    },
+    "obj.kind": {
+      "signature": "obj.kind",
+      "type": "string R",
+      "description": "Lowercase type ID. See the list below."
+    },
+    "obj.name": {
+      "signature": "obj.name",
+      "type": "string R",
+      "description": "Display name, which can repeat."
+    },
+    "obj.parent": {
+      "signature": "obj.parent",
+      "type": "Object? R",
+      "description": "Parent in the authored hierarchy. A root has no parent."
+    },
+    "obj.isAlive": {
+      "signature": "obj.isAlive",
+      "type": "bool R",
+      "description": "True for a valid handle in this run. Check obj.line.dead for a Line's gameplay status."
+    },
+    "obj.enabled": {
+      "signature": "obj.enabled",
+      "type": "bool RW",
+      "description": "Local activation flag. Hiding an object leaves enabled script attachments and animation tracks running."
+    },
+    "obj.activeInHierarchy": {
+      "signature": "obj.activeInHierarchy",
+      "type": "bool R",
+      "description": "Effective active state, including ancestors."
+    },
+    "obj.collected": {
+      "signature": "obj.collected",
+      "type": "bool? R",
+      "description": "Whether this pickup has been collected. Available on pickup components."
+    },
+    "obj.consumed": {
+      "signature": "obj.consumed",
+      "type": "bool? R",
+      "description": "Whether a Trigger has been consumed. Repeatable triggers can fire again."
+    },
+    "obj.transform.localPosition": {
+      "signature": "obj.transform.localPosition",
+      "type": "Vector3 RW",
+      "description": "Parent-space position. A running Line teleports. Follow Camera position is read-only."
+    },
+    "obj.transform.localEulerAngles": {
+      "signature": "obj.transform.localEulerAngles",
+      "type": "Vector3 RW",
+      "description": "Local Euler angles in degrees. Line facing is read-only."
+    },
+    "obj.transform.localRotation": {
+      "signature": "obj.transform.localRotation",
+      "type": "Quaternion RW",
+      "description": "Same orientation as local Euler angles, as a quaternion. Read-only on Lines."
+    },
+    "obj.transform.localScale": {
+      "signature": "obj.transform.localScale",
+      "type": "Vector3 RW",
+      "description": "Local scale. Read-only on Lines and Follow Cameras."
+    },
+    "obj.transform.worldPosition": {
+      "signature": "obj.transform.worldPosition",
+      "type": "Vector3 RW",
+      "description": "Absolute world position. A running Line teleports. Follow Camera position is read-only."
+    },
+    "obj.transform.worldRotation": {
+      "signature": "obj.transform.worldRotation",
+      "type": "Quaternion RW",
+      "description": "Absolute orientation. Read-only on Lines."
+    },
+    "obj.line.speed": {
+      "signature": "obj.line.speed",
+      "type": "number RW",
+      "description": "0–10,000 world units per level second. Changing speed maintains the motion anchor."
+    },
+    "obj.line.controllable": {
+      "signature": "obj.line.controllable",
+      "type": "bool RW",
+      "description": "Enables input turns. Grounding and run state still apply."
+    },
+    "obj.line.nextWay": {
+      "signature": "obj.line.nextWay",
+      "type": "Vector3 RW",
+      "description": "Local Euler degrees used for the next successful turn. The turn swaps this with the previous local heading."
+    },
+    "obj.line.grounded": {
+      "signature": "obj.line.grounded",
+      "type": "bool R",
+      "description": "Result of the latest ground probe."
+    },
+    "obj.line.dead": {
+      "signature": "obj.line.dead",
+      "type": "bool R",
+      "description": "Whether the Line has died. A nonfatal death can leave the run active."
+    },
+    "obj.camera.fov": {
+      "signature": "obj.camera.fov",
+      "type": "number RW",
+      "description": "Perspective vertical field of view, 1–179 degrees. Both camera types."
+    },
+    "obj.camera.distance": {
+      "signature": "obj.camera.distance",
+      "type": "number RW",
+      "description": "Follow Camera. Distance behind the pivot along the camera's view axis."
+    },
+    "obj.camera.followDistance": {
+      "signature": "obj.camera.followDistance",
+      "type": "number RW",
+      "description": "Alias of distance. Both names address one value."
+    },
+    "obj.camera.pivotOffset": {
+      "signature": "obj.camera.pivotOffset",
+      "type": "Vector3 RW",
+      "description": "Follow Camera. World offset added to the followed point."
+    },
+    "obj.camera.smoothTime": {
+      "signature": "obj.camera.smoothTime",
+      "type": "number RW",
+      "description": "Follow Camera. Nonnegative follow smoothing time in seconds."
+    },
+    "obj.light.color": {
+      "signature": "obj.light.color",
+      "type": "Color RW",
+      "description": "Light color. Components clamp to 0–1. Increase intensity for a brighter light."
+    },
+    "obj.light.intensity": {
+      "signature": "obj.light.intensity",
+      "type": "number RW",
+      "description": "Nonnegative brightness multiplier."
+    },
+    "obj.light.range": {
+      "signature": "obj.light.range",
+      "type": "number RW",
+      "description": "Point and spot lights. At least 0.01 world units."
+    },
+    "obj.light.spotAngle": {
+      "signature": "obj.light.spotAngle",
+      "type": "number RW",
+      "description": "Spotlight only. Cone angle in degrees, 1–179."
+    },
+    "obj.light.shadows": {
+      "signature": "obj.light.shadows",
+      "type": "bool RW",
+      "description": "Enables shadow casting where supported."
+    },
+    "obj.light.shadowStrength": {
+      "signature": "obj.light.shadowStrength",
+      "type": "number RW",
+      "description": "Shadow strength, 0–1."
+    },
+    "obj.particles.emissionRate": {
+      "signature": "obj.particles.emissionRate",
+      "type": "number RW",
+      "description": "0–2,000. Multiplies the time emission profile."
+    },
+    "obj.particles.distanceMultiplier": {
+      "signature": "obj.particles.distanceMultiplier",
+      "type": "number RW",
+      "description": "0–100. Multiplies distance-based emission."
+    },
+    "obj.particles.startColor": {
+      "signature": "obj.particles.startColor",
+      "type": "Color RW",
+      "description": "Birth tint for new particles. RGBA clamps to 0–1."
+    },
+    "obj.particles.sizeMultiplier": {
+      "signature": "obj.particles.sizeMultiplier",
+      "type": "number RW",
+      "description": "0–100. Scales the birth size of new particles."
+    },
+    "obj.particles.speedMultiplier": {
+      "signature": "obj.particles.speedMultiplier",
+      "type": "number RW",
+      "description": "0–100. Scales the birth speed of new particles."
+    },
+    "obj.particles.radius": {
+      "signature": "obj.particles.radius",
+      "type": "number RW",
+      "description": "0–500. Radius of shapes that use one."
+    },
+    "obj.particles.angle": {
+      "signature": "obj.particles.angle",
+      "type": "number RW",
+      "description": "0–90 degrees. Cone angle."
+    },
+    "obj.particles.velocity": {
+      "signature": "obj.particles.velocity",
+      "type": "Vector3 RW",
+      "description": "Linear velocity offset in the configured velocity space, or simulation space by default."
+    },
+    "obj.particles.orbital": {
+      "signature": "obj.particles.orbital",
+      "type": "Vector3 RW",
+      "description": "Orbital velocity offset around each axis."
+    },
+    "obj.particles.radial": {
+      "signature": "obj.particles.radial",
+      "type": "number RW",
+      "description": "−500 to 500. Radial velocity offset."
+    },
+    "obj.particles.gravity": {
+      "signature": "obj.particles.gravity",
+      "type": "Vector3 RW",
+      "description": "World-space acceleration added to particle forces."
+    },
+    "obj.particles.forceMultiplier": {
+      "signature": "obj.particles.forceMultiplier",
+      "type": "number RW",
+      "description": "−100 to 100. Scales force curves separately from gravity."
+    },
+    "obj.particles.drag": {
+      "signature": "obj.particles.drag",
+      "type": "number RW",
+      "description": "0–100. Drag added to the velocity limit profile."
+    },
+    "obj.particles.noiseStrength": {
+      "signature": "obj.particles.noiseStrength",
+      "type": "number RW",
+      "description": "0–100. Strength multiplier for enabled noise curves."
+    },
+    "obj.particles.noiseFrequency": {
+      "signature": "obj.particles.noiseFrequency",
+      "type": "number RW",
+      "description": "0–50. Frequency used by the Noise module."
+    },
+    "obj.particles.fieldStrength": {
+      "signature": "obj.particles.fieldStrength",
+      "type": "number RW",
+      "description": "−10 to 10. Multiplies the influence of external force fields."
+    }
+  },
+  "actions": {
+    "ctx.actions:broadcast": {
+      "signature": "ctx.actions:broadcast(channel, line?)",
+      "type": "bool",
+      "description": "Pass an exact Broadcast Output string declared on this attachment, up to 256 UTF-16 units. Include a Line handle or omit it. Matching inputs receive OnBroadcast and matching tracks start from the send time."
+    },
+    "ctx.actions:requestTurn": {
+      "signature": "ctx.actions:requestTurn(line)",
+      "type": "bool",
+      "description": "Request a normal turn on a Line. The Line must be alive, grounded, controllable and unfrozen to turn immediately. A live, unfrozen Line can buffer the request for up to 0.08 level seconds. Verify success in OnLineTurn with origin Script."
+    },
+    "ctx.actions:jump": {
+      "signature": "ctx.actions:jump(line, velocity)",
+      "type": "bool",
+      "description": "Add a number from −10,000 to 10,000 to the Line's world Y velocity in units per second. A positive value pushes up. A dead or frozen Line ignores the impulse."
+    },
+    "ctx.actions:teleport": {
+      "signature": "ctx.actions:teleport(line, position)",
+      "type": "bool",
+      "description": "Move a live Line to a Vector3 absolute world position and reset its movement anchor. Read the before and after positions in OnTeleport."
+    },
+    "ctx.actions:emit": {
+      "signature": "ctx.actions:emit(emitter, count)",
+      "type": "bool",
+      "description": "Queue a burst of 1–256 particles, integer only, on a Particle System object. The emitter and simulation budgets can limit the visible count."
+    },
+    "ctx.actions:complete": {
+      "signature": "ctx.actions:complete()",
+      "type": "bool",
+      "description": "Finish with Completed. The first terminal result wins and clears remaining queued work."
+    },
+    "ctx.actions:fail": {
+      "signature": "ctx.actions:fail()",
+      "type": "bool",
+      "description": "Finish with Failed and cause Custom. This is an explicit failure. Ordinary Retry is disabled. Editor playtest still permits jumping to an available Crown."
+    }
+  },
+  "draw": {
+    "ctx.draw:rect": {
+      "signature": "ctx.draw:rect(x, y, width, height, color?)",
+      "type": "bool",
+      "description": "Fill a rectangle from its upper left. Width and height are fractions of the image. A zero dimension draws nothing."
+    },
+    "ctx.draw:line": {
+      "signature": "ctx.draw:line(x1, y1, x2, y2, color?, thickness?)",
+      "type": "bool",
+      "description": "Draw between two endpoints. Thickness is 1–16 UI units, default 2."
+    },
+    "ctx.draw:text": {
+      "signature": "ctx.draw:text(x, y, text, color?, size?)",
+      "type": "bool",
+      "description": "Plain string up to 256 UTF-16 units, anchored at the upper left. Font size is 8–64 UI units, default 16. Rich text is off."
+    }
+  },
+  "helpers": {
+    "assert": {
+      "signature": "assert(value, message?)",
+      "type": "value",
+      "description": "Returns the first argument if truthy. Otherwise raises a callback error. Optional message up to 512 UTF-16 units."
+    },
+    "error": {
+      "signature": "error(message)",
+      "type": "never",
+      "description": "Raises an error with a string up to 512 UTF-16 units."
+    },
+    "ipairs": {
+      "signature": "ipairs(list)",
+      "type": "iterator",
+      "description": "Iterate consecutive integer slots from 1 until the first nil. Use for i, v in ipairs(list) do … end. For named fields use direct access."
+    },
+    "type": {
+      "signature": "type(value)",
+      "type": "string",
+      "description": "Lowercase runtime type, for example \"number\", \"table\", \"function\" or \"nil\". A vector is a table."
+    },
+    "tonumber": {
+      "signature": "tonumber(value)",
+      "type": "number?",
+      "description": "Accepts a number or a numeric string up to 128 UTF-16 units. Use a period for decimals. An invalid numeric string returns nil. Other argument types raise an error."
+    },
+    "tostring": {
+      "signature": "tostring(value)",
+      "type": "string",
+      "description": "Formats a finite number, bounded string, Boolean or nil. For a handle pass obj.name or obj.id."
+    },
+    "string.len": {
+      "signature": "string.len(text)",
+      "type": "int",
+      "description": "Count UTF-16 code units, up to 4,096. A supplementary character can occupy two units."
+    },
+    "string.lower": {
+      "signature": "string.lower(text)",
+      "type": "string",
+      "description": "Invariant lowercase. Accepts up to 4,096 UTF-16 units."
+    },
+    "string.upper": {
+      "signature": "string.upper(text)",
+      "type": "string",
+      "description": "Invariant uppercase. Accepts up to 4,096 UTF-16 units."
+    },
+    "math.pi": {
+      "signature": "math.pi",
+      "type": "number",
+      "description": "π. One full turn is 2 * math.pi radians."
+    },
+    "math.sin": {
+      "signature": "math.sin(x)",
+      "type": "number",
+      "description": "Sine of radians."
+    },
+    "math.cos": {
+      "signature": "math.cos(x)",
+      "type": "number",
+      "description": "Cosine of radians."
+    },
+    "math.tan": {
+      "signature": "math.tan(x)",
+      "type": "number",
+      "description": "Tangent of radians. Avoid odd multiples of π/2."
+    },
+    "math.rad": {
+      "signature": "math.rad(degrees)",
+      "type": "number",
+      "description": "Degrees to radians."
+    },
+    "math.deg": {
+      "signature": "math.deg(radians)",
+      "type": "number",
+      "description": "Radians to degrees."
+    },
+    "math.abs": {
+      "signature": "math.abs(x)",
+      "type": "number",
+      "description": "Absolute value."
+    },
+    "math.sqrt": {
+      "signature": "math.sqrt(x)",
+      "type": "number",
+      "description": "Square root. Keep x nonnegative to avoid a nonfinite result."
+    },
+    "math.floor": {
+      "signature": "math.floor(x)",
+      "type": "number",
+      "description": "Round toward negative infinity."
+    },
+    "math.ceil": {
+      "signature": "math.ceil(x)",
+      "type": "number",
+      "description": "Round toward positive infinity."
+    },
+    "math.min": {
+      "signature": "math.min(a, b)",
+      "type": "number",
+      "description": "Smaller of two numbers."
+    },
+    "math.max": {
+      "signature": "math.max(a, b)",
+      "type": "number",
+      "description": "Larger of two numbers."
+    },
+    "math.clamp": {
+      "signature": "math.clamp(x, low, high)",
+      "type": "number",
+      "description": "Restrict x to an inclusive interval. Keep low ≤ high."
+    },
+    "math.lerp": {
+      "signature": "math.lerp(a, b, t)",
+      "type": "number",
+      "description": "Linear interpolation from a to b. Clamps t to 0–1."
+    },
+    "math.smoothstep": {
+      "signature": "math.smoothstep(a, b, t)",
+      "type": "number",
+      "description": "Ease from a to b using a cubic curve with zero end slopes. Clamps t to 0–1."
+    },
+    "math.random": {
+      "signature": "math.random()",
+      "type": "number",
+      "description": "Next value from this instance's own stream, 0 inclusive to 1 exclusive. No range or seed argument. Retry continues the sequence. Restart creates new streams in attachment order."
+    },
+    "Vector3": {
+      "signature": "Vector3(x, y, z)",
+      "type": "Vector3",
+      "description": "New vector with fields x, y and z. Supports a + b, a - b, -a, a * n, n * a and a / n for vectors a and b and scalar n. Avoid division by zero."
+    },
+    "v.magnitude": {
+      "signature": "v.magnitude",
+      "type": "number",
+      "description": "Length of a Vector3."
+    },
+    "v.normalized": {
+      "signature": "v.normalized",
+      "type": "Vector3",
+      "description": "Unit direction. Tiny vectors produce a zero vector."
+    },
+    "Vector3.lerp": {
+      "signature": "Vector3.lerp(a, b, t)",
+      "type": "Vector3",
+      "description": "Interpolate between two vectors. Clamps t to 0–1."
+    },
+    "Vector3.dot": {
+      "signature": "Vector3.dot(a, b)",
+      "type": "number",
+      "description": "Scalar dot product. For unit vectors it is the cosine of their angle."
+    },
+    "Vector3.cross": {
+      "signature": "Vector3.cross(a, b)",
+      "type": "Vector3",
+      "description": "Vector perpendicular to both inputs. Reversing input order reverses the direction."
+    },
+    "Quaternion.euler": {
+      "signature": "Quaternion.euler(angles)",
+      "type": "Quaternion",
+      "description": "Convert a Vector3 of Euler **degrees** into a rotation with fields x, y, z and w."
+    },
+    "Quaternion.slerp": {
+      "signature": "Quaternion.slerp(a, b, t)",
+      "type": "Quaternion",
+      "description": "Spherical interpolation of two rotations. Clamps t to 0–1. Rotation arguments are normalized and near-zero quaternions are rejected."
+    },
+    "Color": {
+      "signature": "Color(r, g, b, a?)",
+      "type": "Color",
+      "description": "RGBA table with r, g, b and a. Alpha defaults to 1. Use 0–1 for normal channels. HDR values can exceed 1 when the destination allows it."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "sidebar.creator.category.Getting started": {
+    "message": "入门"
+  },
+  "sidebar.creator.category.Building a scene": {
+    "message": "搭建场景"
+  },
+  "sidebar.creator.category.Animation and gameplay": {
+    "message": "动画与玩法"
+  },
+  "sidebar.creator.category.Shader Graph": {
+    "message": "着色器图"
+  },
+  "sidebar.creator.category.Node library": {
+    "message": "节点库"
+  },
+  "sidebar.creator.category.Scripting": {
+    "message": "脚本"
+  },
+  "sidebar.creator.category.Automation": {
+    "message": "自动化"
+  }
+}

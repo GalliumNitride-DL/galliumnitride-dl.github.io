@@ -1,0 +1,4 @@
+interface:
+  display_name: "DLFC Level Editor"
+  short_description: "Inspect, edit, and verify the open DLFC UGC level"
+  default_prompt: "Use $dlfc-level to trace unpaired broadcasts in the open level and suggest fixes without making changes."

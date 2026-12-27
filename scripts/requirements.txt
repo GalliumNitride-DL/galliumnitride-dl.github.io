@@ -1,0 +1,3 @@
+# Validation and packaging of the creator skills
+jsonschema>=4.18,<5
+PyYAML>=6,<7

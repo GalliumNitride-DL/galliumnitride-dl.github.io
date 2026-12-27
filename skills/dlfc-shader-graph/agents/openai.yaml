@@ -1,0 +1,4 @@
+interface:
+  display_name: "DLFC Shader Graph"
+  short_description: "Create, validate, and inspect DLFC shader graphs"
+  default_prompt: "Use $dlfc-shader-graph to validate a screen-space depth mask without changing the level."

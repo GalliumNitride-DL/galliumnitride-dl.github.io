@@ -1,0 +1,4 @@
+interface:
+  display_name: "DLFC Lua Scripting"
+  short_description: "Draft Lua, plan script wiring, and debug Crown retries"
+  default_prompt: "Use $dlfc-lua to draft a turn counter that rewinds on Crown retries and list its attachment settings."

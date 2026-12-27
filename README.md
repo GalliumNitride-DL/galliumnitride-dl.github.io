@@ -1,0 +1,47 @@
+# DLFC Creator Guide
+
+The English and Simplified Chinese creator site for DLFC UGC 0.5. This repository contains public documentation, the Docusaurus site, the four sample bundles and three agent skills. It can be built without Unity or the game repository.
+
+## Preview both languages
+
+Use Node.js 22 or 24 and npm. From this folder run the following commands.
+
+```sh
+npm ci
+npm run build
+npm run serve -- --host 127.0.0.1 --port 4173
+```
+
+Open [English](http://127.0.0.1:4173/) or [简体中文](http://127.0.0.1:4173/zh-Hans/). The production preview includes both languages and local search. Press Ctrl+K or Command+K to look up a field path, callback, node or topic.
+
+For styling, `npm start` runs the development server for English. Use `npm start -- --locale zh-Hans` for Chinese. Run `npm run prepare:docs` again after editing Markdown. This refreshes the staged pages and search data. A full production build always prepares both languages.
+
+## Authoring
+
+| Content | Source |
+|---|---|
+| English | [docs](docs/README.md) |
+| 简体中文 | [i18n/zh-Hans](i18n/zh-Hans/docusaurus-plugin-content-docs/current/README.md) |
+| Shader formulas, compiled examples, API snapshots | [Reference workflow](scripts/README.md) |
+| Local search and Markdown preparation | [prepare.mjs](scripts/prepare.mjs) |
+| Navigation and theme | [sidebars.ts](sidebars.ts), [site config](docusaurus.config.ts), [src](src) |
+| Downloadable files | [Samples](static/samples) and [skills](skills/README.md) |
+
+Add a page to both trees with matching filenames and add its stable ID to the sidebar. Write normal Markdown, using relative links to other Markdown files and root-relative paths for public downloads. The build stages Docusaurus pages with explicit routes, converts node anchors and adds searchable API rows. Production files are under `build/`. The site is configured for the GitHub user-site root.
+
+## Verification
+
+```sh
+python -m pip install -r scripts/requirements.txt
+npm run check
+```
+
+This checks the paired pages, catalogs, scripts, sample files, skill ZIPs, TypeScript and the final bilingual build. It then follows generated links and search targets in the static HTML. See [reference maintenance](scripts/README.md) for an optional comparison against the game.
+
+For browser checks, first serve the production build on port 4173, then run `npm run test:browser` in another terminal. The browser runner uses installed Edge, or a Chromium executable specified in `DOCS_BROWSER`. Set `DOCS_PREVIEW` to a different loopback URL if needed. Screenshots are stored under `.work/shots/`.
+
+## Publication
+
+This branch is a local preview. Building never deploys. A GitHub Pages deployment should publish the generated `build/` directory only. Keep the previous site on the public branch until the new site and Pages workflow are reviewed. A standard static HTML file can still be served from the old branch during that review.
+
+The site uses locally served Ubuntu fonts. The font license, copyright and trademark notices are included in [static/fonts](static/fonts). Chinese text uses the device's installed CJK fonts.

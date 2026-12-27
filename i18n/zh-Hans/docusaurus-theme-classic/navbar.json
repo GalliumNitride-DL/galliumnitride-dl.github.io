@@ -1,0 +1,17 @@
+{
+  "item.label.Guide": {
+    "message": "指南"
+  },
+  "item.label.Shader Graph": {
+    "message": "着色器图"
+  },
+  "item.label.Scripting": {
+    "message": "脚本"
+  },
+  "item.label.Samples": {
+    "message": "示例关卡"
+  },
+  "item.label.MCP": {
+    "message": "MCP"
+  }
+}
