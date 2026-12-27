@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="168" viewBox="0 0 432 168">
+<title>Interpolated vertex colors across a triangle. Each corner supplies one primary color.</title>
+<rect x="0" y="0" width="432" height="168" rx="7" fill="#111c27"/>
+<defs>
+<linearGradient id="r" gradientUnits="userSpaceOnUse" x1="80" y1="140" x2="192.25" y2="6.09"><stop stop-color="#f00"/><stop offset="1" stop-color="#000"/></linearGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="216" y1="26" x2="216.00" y2="140.00"><stop stop-color="#0f0"/><stop offset="1" stop-color="#000"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="352" y1="140" x2="239.75" y2="6.09"><stop stop-color="#00f"/><stop offset="1" stop-color="#000"/></linearGradient>
+</defs><g style="isolation:isolate">
+<path style="mix-blend-mode:screen" fill="url(#r)" d="M80 140L216 26L352 140Z"/>
+<path style="mix-blend-mode:screen" fill="url(#g)" d="M80 140L216 26L352 140Z"/>
+<path style="mix-blend-mode:screen" fill="url(#b)" d="M80 140L216 26L352 140Z"/>
+</g>
+<text x="56" y="145" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">Red</text>
+<text x="216" y="19" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">Green</text>
+<text x="378" y="145" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">Blue</text>
+</svg>

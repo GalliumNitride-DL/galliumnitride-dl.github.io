@@ -1,0 +1,90 @@
+[
+  {
+    "type": "category",
+    "label": "Editor Controls",
+    "link": {
+      "type": "doc",
+      "id": "guide-controls"
+    },
+    "items": [
+      "guide-interface",
+      "guide-editor",
+      "guide-selection",
+      "guide-touch",
+      "guide-files"
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Object Types",
+    "link": {
+      "type": "doc",
+      "id": "guide-objects"
+    },
+    "items": [
+      "guide-transforms",
+      "guide-mesh",
+      "guide-sprite-text",
+      "guide-light",
+      "guide-water",
+      "guide-cameras",
+      "guide-checkpoints"
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Asset System",
+    "link": {
+      "type": "doc",
+      "id": "guide-assets"
+    },
+    "items": [
+      "guide-models",
+      "guide-materials",
+      "guide-images"
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Level Settings",
+    "link": {
+      "type": "doc",
+      "id": "guide-settings"
+    },
+    "items": [
+      "guide-lighting",
+      "guide-post-processing",
+      "guide-checks"
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Animation System",
+    "link": {
+      "type": "doc",
+      "id": "guide-animation"
+    },
+    "items": [
+      "guide-properties",
+      "guide-curves"
+    ]
+  },
+  {
+    "type": "doc",
+    "id": "guide-keyframes",
+    "label": "Keyframe Animations"
+  },
+  "guide-triggers",
+  "guide-line",
+  "guide-particles",
+  {
+    "type": "doc",
+    "id": "shader-graph-examples",
+    "label": "Creating Custom Shaders and Screen Filters"
+  },
+  {
+    "type": "doc",
+    "id": "scripting-first-script",
+    "label": "Scripting"
+  }
+]

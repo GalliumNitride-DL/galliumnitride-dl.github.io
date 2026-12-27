@@ -1,18 +1,36 @@
-# Particle systems
+# Particle Systems
 
-For a working example, open [Particle Lab](/samples/Particle%20Lab.dlfclevel), enable **Preview** and start playback. Use **Camera Preview** to see the three displays together. Select **Orbit / Donut** for paired curves, **Cascade / Fountain** for collisions or **Vortex / Hemisphere** for the force field.
+A Particle System creates many small images or meshes from one object. The object is the **emitter**. Each particle lives for its own **lifetime**. The emitter can keep producing particles long after the first ones disappear.
+
+## Inspect a working effect
+
+Open [Particle Lab](/samples/Particle%20Lab.dlfclevel), enable **Preview** and start playback. Use **Camera Preview** to see the three displays together. Select **Orbit / Donut** for paired curves, **Cascade / Fountain** for collisions or **Vortex / Hemisphere** for the force field.
 
 ![Particle Lab gallery](/samples/Particle%20Lab.png)
 
+*Use the [Particle Lab walkthrough](Samples/Particle.md) to compare a shaped emitter, collisions and an external force field in one scene.*
+
+## Choose how long the effect runs
+
+Under **Main**, set **Duration** for one emission cycle. Turn on **Loop** for a continuous fountain. Set **Start Delay** to wait before the effect begins. Under **Start Properties**, set a particle’s initial lifetime, speed, size and color.
+
+Choose **World** space if a passing vehicle should leave smoke behind. Choose **Local** if a halo should follow the vehicle. Choose **Custom** to supply an explicit **Reference** object.
+
 ## Make a burst of sparks
 
-1. Create a **Particle System**. Under **Emission**, set Rate to 0. Add a burst at 0 seconds with Count 24. Set Min Count to 12 for 12–24 sparks. Leave it at 0 for a fixed count.
+1. Create a **Particle System**. Under **Emission**, set Rate to 0. Add a burst at 0 seconds with Count 24. Set Min Count to 12 for 12–24 sparks. Leave Min Count at 0 for exactly 24 sparks.
 2. Open **Add Module** and choose **Color over Lifetime**. Use the field chevron to choose **Gradient**. Add an orange stop between white and red on the lower rail. Set the rightmost stop on the upper rail to 0% alpha. Stop positions and opacity can be edited numerically. Ctrl+Z works inside the color picker, then inside the gradient. Closing the gradient records one edit.
-3. Choose **Random Between Two Curves** in **Size over Lifetime**. Use **A** and **B** to draw two downward curves on one plot. The shading shows the range of sizes. Use **Collision** to choose Ground, Obstacle or both. Sparks always pass through Lines, pickups and Water.
+3. Add **Size over Lifetime** and choose **Random Between Two Curves**. Use **A** and **B** to draw two downward curves on one plot. The shading shows the range of sizes. Use **Collision** to choose Ground, Obstacle or both. Sparks always pass through Lines, pickups and Water.
 4. To add wind, create a **Particle Force Field**, set Direction, and link it under **External Forces** on the emitter. Only linked fields affect it.
 5. To add a flash on impact, create a second Particle System and turn off its **Play on Start**. Under **Sub Emitters** on the first system, reference the second and choose Collision. Set Count on the link. For a volume effect, choose Trigger instead, add a Trigger under **Triggers**, and set Enter to Emit. These contacts never execute gameplay actions.
 
 Press Play with Preview on. To repeat your test, press Stop and start again. The **Add Module** menu opens an existing module or adds it to your stack. Click its trash icon to remove it. You can restore its settings by adding it again.
+
+## Trigger a burst during play
+
+To throw sparks when the Line crosses a gate, turn off **Play on Start** on the emitter. Put a Trigger across the road, choose **Enter**, and add **Emit Particles** to its Actions. Select the emitter in **Particle System** and set **Count** to `24`. The action supplies the count for this burst. For a whole timed sequence, choose **Play Particles** to run the emitter’s own schedule.
+
+Use Playtest to cross the gate. Scrubbing can show where the emitter will be without firing the action.
 
 ## Choose a module
 
@@ -31,6 +49,10 @@ Press Play with Preview on. To repeat your test, press Stop and start again. The
 ## Edit a distribution
 
 Try a single value first. Use Random Between Two Constants to vary each birth within a range. For two curves, the editor displays both profiles with a shared scale. Check the horizontal axis before changing a point. It can represent age, emitter cycle, speed, distance or length.
+
+![Gradient with opacity stops above and three color stops below](/media/advanced/gradient.svg)
+
+*The colors change from white to orange to red. Opacity stays at 100% until the orange stop and then fades to zero.*
 
 In a gradient, the upper rail controls opacity and the lower rail controls RGB. Tap an empty spot to add a stop. Use two to eight stops per rail. Fixed mode creates hard transitions. Left and Right move a stop by 1%, or 10% with Shift. Random Color samples one position on a gradient.
 

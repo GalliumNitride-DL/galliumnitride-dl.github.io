@@ -1,50 +1,65 @@
-# Object reference
+# Object Types
 
-Choose an object from **Create**, then select it in the Hierarchy to edit it in the Inspector. This reference summarizes the available types and their main controls; linked guides show workflows in context.
+An object has a place in the **Hierarchy** and a position in the level. An [asset](assets.md) supplies reusable data. For example, two Mesh objects can have different positions and share one stone material.
 
-Most objects share **Name**, **Enabled**, **Transform** (position, rotation and scale) and **Scripts** controls. The controls under the object-specific heading vary by type. See [Animation properties](properties.md) for properties that can be animated.
+Choose **Create**, then select the new object in the Hierarchy to edit it. Start with [Transforms and shared properties](transforms.md) for **Name**, **Enabled**, **Transform** and **Scripts**.
 
 ## Empty
-Creates an Object with the shared controls and no object-specific renderer or gameplay controls.
+
+Creates a parent with just the shared controls. Group several pieces under an Empty to rotate them together around a pivot.
 
 ## Mesh
-A Mesh provides geometry for the level. A new Mesh uses a plain cube when no mesh is selected; its Inspector has **Mesh**, **Material** and **Collision** controls. The visible material does not change the collision. See [Models](models.md) and [Materials](materials.md).
+
+A new Mesh uses a plain cube. Assign geometry, material and collision separately. See [Mesh](mesh.md) for the difference between a floor, a hazard and decoration.
 
 ## Sprite
-Displays a sprite asset. A new Sprite has **None** selected, so choose an asset to display it. Adjust **Tint**, **Flip X/Y**, **Sorting Order** and **Facing** (Fixed, Billboard or Yaw Billboard).
+
+Displays a flat image. Create a [Sprite asset](images.md) first and assign it in the [Sprite Inspector](sprite-text.md). A new Sprite has no image.
 
 ## Text
-Displays text in the level. Set content, font, size, style and color; alignment, wrapping, overflow, width and height control the layout. **Sorting Order** and **Facing** control presentation. A new Text object displays “Text”.
+
+Displays a label in the scene. Use [Text settings](sprite-text.md#text) for its font, size, alignment and wrapping.
 
 ## Light
-Illuminates the scene. Choose **Directional**, **Point** or **Spot**, then adjust color, intensity and shadows. Point and Spot lights have a range; Spot also exposes a spot angle.
+
+Choose a [Directional, Point or Spot light](light.md) to illuminate scenery or cast shadows.
 
 ## Water
-Creates a wave surface. Controls include color and opacity, wave height, wavelength, speed, direction and steepness, reflection and refraction, surface dimensions and subdivisions. See [Water](water.md).
+
+Creates a surface with waves, reflection and refraction. [Water](water.md) has no gameplay collision.
 
 ## Particle System
-Emits particles for visual effects. **Main** controls playback, duration, simulation space and particle limit. Configure start properties, emission and bursts, shape, motion, color over lifetime and rendering through its modules. See [Particle systems](particles.md).
+
+Emits individual particles over time or in bursts. Start with [a burst of sparks](particles.md#make-a-burst-of-sparks).
 
 ## Particle Force Field
-Defines a field that can influence linked particle systems. Adjust its shape, range, direction, gravity, rotation, drag and falloff. Link it under the emitter's **External Forces** module; only linked fields affect it. See [Particle systems](particles.md).
+
+Influences linked emitters. Adjust shape, range, direction, gravity, rotation, drag and falloff, then link the field in [External Forces](particles.md#connect-the-scene).
 
 ## Line
-The Line is the moving player object. Its Inspector includes speed, next direction, controllability, material and waypoints; it can record waypoints on a run. Start with [Your first level](start.md) to place and test one.
+
+The player steers this object. [Line and Road Maker](line.md) covers speed, turns, waypoints, recording and building a playable road.
 
 ## Trigger
-Defines a volume that runs configured actions on activation. Set shape and size, activation and repeatability, then add actions in the Inspector. A new Trigger has no actions. The action menu includes Line Turn, Set Line Next Way, Line Jump, Set Line Speed, Set Line Controllable, Teleport, Play/Pause/Stop/Emit Particles, Camera Follow, Broadcast, Level Complete and Level Fail. In Level Complete, leaving Line at None uses the triggering Line.
+
+Runs a list of actions when a Line enters, turns inside or leaves a volume. Use [Triggers, Trigger Actions and Broadcasts](triggers.md) to control gameplay and start animations.
 
 ## Crown
-A Crown is a checkpoint with its own activation volume; it does not need an extra Trigger. Choose a Line, material, spin speed and volume, and configure the respawn time and Line data. A Crown Icon can be assigned as the visible destination for its aura. See [Crowns and Diamonds](checkpoints.md).
+
+A [checkpoint](checkpoints.md) records a place and time to resume after a collision. A Crown has its own activation volume.
 
 ## Crown Icon
-A visible destination for a Crown's aura. Create it, position it and assign it in the Crown's **Crown Icon** field. Its own Inspector shows the shared object controls. See [Crowns and Diamonds](checkpoints.md).
+
+A visual destination for a collected Crown’s aura. Create the icon, position it and select it in the [Crown](checkpoints.md#set-up-a-crown) Inspector. Its own Inspector contains just the shared controls.
 
 ## Diamond
-A collectible with its own activation volume; it does not need an extra Trigger. Choose the Line, material, spin speed and volume. See [Crowns and Diamonds](checkpoints.md) for pickup and respawn behavior.
+
+A [collectible](checkpoints.md) with its own activation volume. Choose the Line, material and spin speed.
 
 ## Follow Camera
-A camera that stays with a Line. Select **Follow Line** or leave it at None to use the first Line. Adjust field of view, clipping, clear mode, distance, pivot offset and smooth time. See [Your first level](start.md) and [Keyframes and cameras](keyframes.md).
+
+A [Follow Camera](cameras.md#follow-camera) frames a moving Line. Adjust its distance and smoothing, then animate its orbit with a Rotation node.
 
 ## Keyframe Camera
-A camera for a shot positioned independently of the Line. It has depth, field of view, clipping and clear-mode controls; animate eligible properties using keyframes. See [Keyframes and cameras](keyframes.md).
+
+A [Keyframe Camera](cameras.md#keyframe-camera) can stay in a fixed location or follow a path you author. Try [a four-second camera move](keyframes.md#make-a-four-second-camera-move).

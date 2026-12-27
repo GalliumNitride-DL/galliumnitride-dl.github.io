@@ -1,12 +1,12 @@
 {
-  "item.label.Guide": {
-    "message": "指南"
+  "item.label.Manual": {
+    "message": "使用手册"
   },
-  "item.label.Shader Graph": {
-    "message": "着色器图"
+  "item.label.Shader Reference": {
+    "message": "着色器参考"
   },
-  "item.label.Scripting": {
-    "message": "脚本"
+  "item.label.Scripting Reference": {
+    "message": "脚本参考"
   },
   "item.label.Samples": {
     "message": "示例关卡"

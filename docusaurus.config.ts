@@ -28,11 +28,10 @@ const config: Config = {
     navbar: {
       title: 'DLFC Docs', logo: {src: 'brand.svg', alt: ''},
       items: [
-        {to: '/guide/', label: 'Guide', position: 'left'},
-        {to: '/shader-graph/', label: 'Shader Graph', position: 'left'},
-        {to: '/scripting/', label: 'Scripting', position: 'left'},
-        {to: '/automation/', label: 'MCP', position: 'left'},
-        {to: '/samples/', label: 'Samples', position: 'left'},
+        {type: 'docSidebar', sidebarId: 'creator', label: 'Manual', position: 'left'},
+        {type: 'docSidebar', sidebarId: 'shaderGraph', label: 'Shader Reference', position: 'left'},
+        {type: 'docSidebar', sidebarId: 'scripting', label: 'Scripting Reference', position: 'left'},
+        {type: 'docSidebar', sidebarId: 'automation', label: 'MCP', position: 'left'},
         {type: 'search', position: 'right'},
         {type: 'localeDropdown', position: 'right'},
       ],

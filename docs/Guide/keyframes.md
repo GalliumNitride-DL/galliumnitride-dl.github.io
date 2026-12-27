@@ -1,10 +1,10 @@
-# Keyframes and cameras
+# Keyframe Animations
 
 Use a **Keyframe Camera** for a shot you can position independently of the Line. A **Follow Camera** stays with a Line and uses individual property nodes. You can also add keyframe clips to other eligible objects, materials and scene settings.
 
 ## Make a four-second camera move
 
-Choose **Create → Keyframe Camera**. In **Animation**, add a **Game Start** track and choose **Add Node → Keyframe**. This creates an empty one-second clip and opens **Keyframes** above the music Timeline. Set **Duration** to `4` and choose **+ Add Property → Camera / Field of View**. A property starts with a key at zero.
+Choose **Create → Keyframe Camera**. In **Animation**, add a **Game Start** track and choose **Add Node → Keyframe**. This creates an empty one-second clip and opens the **Keyframes** window. Set **Duration** to `4` and choose **+ Add Property → Camera / Field of View**. A property starts with a key at zero.
 
 | Local time | Field of view | Y rotation |
 |---|---:|---:|
@@ -30,7 +30,7 @@ The camera inherits its parent transform. Scale affects its hierarchy. Use field
 
 A **Follow Camera** uses individual property nodes for orbit rotation, field of view, follow distance, pivot offset and smooth time. For keyframe clips, choose **Keyframe Camera**. Any clips already saved on a Follow Camera appear as **Unavailable**. Use the trash button to remove them.
 
-### Edit several keys
+## Edit several keys
 
 Double-click a **Keyframe** node or choose **Edit Keyframes**. You can also use **Window → Keyframes**. Dock or float it separately from Timeline. The top picker switches clips on the selected target. The toolbar padlock toggles **Lock**, which keeps the clip visible when you select another object. Select its original target again to record.
 
@@ -51,7 +51,7 @@ Double-click a **Keyframe** node or choose **Edit Keyframes**. You can also use 
 | Work inside a loop | Choose a **Pass**. All passes share the same keys. |
 | Preview a broadcast | Set **Broadcast at** to a hypothetical level time. Hiding the sheet removes that preview start. No gameplay event is sent. |
 
-### Record edits
+## Record edits
 
 **Record** pauses playback, enables Preview and seeks to the clip start if needed. Drag either ruler, then edit an eligible value in the Inspector, Level Settings or the selected material. You can also move, rotate or scale an eligible object with the viewport gizmo. The first edit of an unlisted property after time zero seeds its starting value at zero. Subsequent edits at the same time update one key. Each completed edit can be undone separately.
 

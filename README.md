@@ -1,6 +1,6 @@
 # DLFC Creator Guide
 
-The English and Simplified Chinese creator site for DLFC UGC 0.5. This repository contains public documentation, the Docusaurus site, the four sample bundles and three agent skills. It can be built without Unity or the game repository.
+The English and Simplified Chinese creator site for DLFC UGC 0.5. This repository contains public documentation, the Docusaurus site, four sample labs, four First Light tutorial bundles and three agent skills. It can be built without Unity or the game repository.
 
 ## Preview both languages
 
@@ -27,7 +27,7 @@ For styling, `npm start` runs the development server for English. Use `npm start
 | Navigation and theme | [sidebars.ts](sidebars.ts), [site config](docusaurus.config.ts), [src](src) |
 | Downloadable files | [Samples](static/samples) and [skills](skills/README.md) |
 
-Add a page to both trees with matching filenames and add its stable ID to the sidebar. Write normal Markdown, using relative links to other Markdown files and root-relative paths for public downloads. The build stages Docusaurus pages with explicit routes, converts node anchors and adds searchable API rows. Production files are under `build/`. The site is configured for the GitHub user-site root.
+Add a page to both trees with matching filenames and add its stable ID to the sidebar. For an English-first draft, run `python scripts/placeholders.py`. This only fills missing files. Replace the entire one-line placeholder when translating. The site shows the English article under a translation notice until then. The original Chinese introductions in README.md, Guide/start.md and Scripting.md cover a different project. Remove each from `pendingRevision` in `scripts/prepare.mjs` after translating its replacement. Write normal Markdown, using relative links to other Markdown files and root-relative paths for public downloads. The build stages Docusaurus pages with explicit routes, converts node anchors and adds searchable API rows. Production files are under `build/`. The site is configured for the GitHub user-site root.
 
 ## Verification
 

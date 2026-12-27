@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 298" role="img" aria-labelledby="title desc">
+  <title id="title">One advancing step</title>
+  <desc id="desc">Gameplay, events, Update and gameplay actions run in succession. Any command from the later pickup and event phase waits for the next advancing step.</desc>
+  <defs>
+    <style>text { font-family: Ubuntu, Arial, sans-serif; font-size: 18px; fill: #e8f2ff } .label { font-weight: bold } .accent { fill: #77e1ed } .detail { fill: #bfd2e4; font-size: 16px } .code { fill: #c9edf2; font: 17px Consolas, monospace } .node { fill: #192e42; stroke: #34566c; stroke-width: 1.2 } .wire { fill:none; stroke:#72ddeb; stroke-width:2; marker-end:url(#arrow) }</style>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#72ddeb"/></marker>
+  </defs>
+  <rect width="740" height="298" rx="12" fill="#0f1d2a"/>
+  <path class="wire" d="M222 65H260"/>
+  <path class="wire" d="M472 65H510"/>
+  <path class="wire" d="M620 105V141"/>
+  <path class="wire" d="M518 189H478"/>
+  <path class="wire" d="M268 189H228"/>
+  <path class="wire" d="M370 230V266H688V232" stroke-dasharray="5 4"/>
+  <g text-anchor="middle">
+    <g transform="translate(120,65)"><rect class="node" x="-100" y="-38" width="200" height="76" rx="9"/><text y="-5" class="label">1   Gameplay</text><text class="detail" y="21">Move and sample</text></g>
+    <g transform="translate(370,65)"><rect class="node" x="-100" y="-38" width="200" height="76" rx="9"/><text y="-5" class="label">2   Callbacks</text><text class="detail" y="21">Deliver waiting events</text></g>
+    <g transform="translate(620,65)"><rect class="node" x="-100" y="-38" width="200" height="76" rx="9"/><text y="-5" class="label">3   Update</text><text class="detail" y="21">Run advancing logic</text></g>
+    <g transform="translate(620,189)"><rect class="node" x="-100" y="-38" width="200" height="76" rx="9"/><text y="-5" class="label">4   Actions</text><text class="detail" y="21">Flush the queue once</text></g>
+    <g transform="translate(370,189)"><rect class="node" x="-100" y="-38" width="200" height="76" rx="9"/><text y="-5" class="label">5   Pickups</text><text class="detail" y="21">Deliver new events</text></g>
+    <g transform="translate(120,189)"><rect class="node" x="-100" y="-38" width="200" height="76" rx="9"/><text y="-5" class="label">6   Render</text><text class="detail" y="21">Prepare the overlay</text></g>
+    <text class="accent" x="528" y="256" style="font-size:16px">Commands wait for the next step</text>
+  </g>
+</svg>

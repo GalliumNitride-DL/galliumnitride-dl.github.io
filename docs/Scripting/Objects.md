@@ -1,6 +1,6 @@
-# Object and component members
+# Objects and Members
 
-[Lua API](README.md) / [Creator guide](../README.md)
+[Find an object by type](Members/Common.md#object-types) to check its exact fields and access. The tables on this page combine all object types for quick lookup.
 
 Use `ctx.owner`, a reference such as `ctx.props.runner` or `ctx.scene:find(id)`. In the tables, replace `obj` with that handle. `R` means read-only, `RW` allows writes during [writable callbacks](Lifecycle.md), and `?` allows `nil`. Unavailable components return `nil`. Accessing an unavailable field on an existing component can raise an error.
 
@@ -20,7 +20,7 @@ Only the five component groups below are exposed. An animation path or Inspector
 | `obj.collected` | `bool? R` | Whether this pickup has been collected. Available on pickup components. |
 | `obj.consumed` | `bool? R` | Whether a Trigger has been consumed. Repeatable triggers can fire again. |
 
-The type IDs are `group`, `mesh`, `sprite`, `text`, `light`, `water`, `particlefield`, `particles`, `line`, `trigger`, `crown`, `crownicon`, `diamond`, `camera` (Follow Camera) and `keyframecamera` (Keyframe Camera).
+See [the full list of type IDs](Members/Common.md#object-types) and the members exposed by each type.
 
 ## Transform
 

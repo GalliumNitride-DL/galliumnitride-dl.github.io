@@ -1,10 +1,8 @@
 # Output
 
-[All nodes](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
+[Node Library](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
 
-The equations are HLSL-style pseudocode. Expand an example to see actual instructions for the entire wiring, including any conversion nodes. Results depend on connections and constants.
-
-[Output](#output)
+Route values to the fixed destinations of a Lit material or a Screen Filter. Leave an input unwired to use its fallback.
 
 <a id="output"></a>
 
@@ -13,6 +11,10 @@ The equations are HLSL-style pseudocode. Expand an example to see actual instruc
 `output` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Routes connected values to the final surface or filter.
+
+![Wiring One Minus into Smoothness overrides just that Lit channel. The others keep their original values.](/media/shader-graph/output.svg)
+
+_Wiring One Minus into Smoothness overrides just that Lit channel. The others keep their original values._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|

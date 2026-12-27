@@ -4,6 +4,10 @@
 
 Guide a signal across a suspended causeway. The golden Line takes four corners automatically. Each turquoise relay sends a pulse. The third pulse raises a bridge ahead of the Line. The complete trip takes about 14 seconds and uses no external media.
 
+![Three relay stations send pulses toward a bridge. The Crown comes after the second pulse and the third pulse raises the bridge.](/media/lua/relay.svg)
+
+*Follow the signal from the three relays to the bridge. Returning to Halfway Crown leaves two pulses in the counter.*
+
 ## Run it
 
 1. Choose **File → Open Bundle** and open `Script Lab.dlfclevel`. Keep **Preview** off so the run starts at zero.
@@ -22,6 +26,10 @@ Guide a signal across a suspended causeway. The golden Line takes four corners a
 **Restart** resets both counters. If the bars stay empty, confirm you started an approved playtest. Timeline scrubbing never runs Lua. Check **Diagnostics** for a missing reference or a script error.
 
 ## Trace the signal
+
+![SendPulse in the Script editor with Runner and Send pulse in the sidebar](/media/lua/send-pulse.png)
+
+*Select Attachments (3) to find the three relays that share SendPulse. The Runner field identifies which Line can send the pulse.*
 
 | Script | Where to look | What to follow |
 |---|---|---|

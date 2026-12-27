@@ -8,6 +8,8 @@ Try [Model Lab](/samples/Model%20Lab.dlfclevel) to inspect two copies of a hinge
 
 ![Hinged case in Model Lab](/samples/Model%20Lab.png)
 
+*The [Model Lab walkthrough](Samples/Model.md) shows which child to rotate to open a lid independently.*
+
 1. Save your level, then open **Assets → + → Import → Model (FBX)**. Drag the preview to orbit. The dimensions show level units after scaling. At **Scale** 1, one meter in the FBX becomes one level unit. For example, a 200 cm table is 2 units wide.
 2. Keep **Preserve Hierarchy** for parts you want to edit or animate separately, such as a piano lid. **Merge Static Mesh** bakes those transforms into a single mesh. If the combined mesh exceeds 128 slots, keep the hierarchy.
 3. In **Parts**, select a group, mesh or slot to highlight its geometry. Click the preview to clear the highlight. In **Settings → Materials**, choose a source material and select **Create**, **Use Existing** or **Leave Unassigned**. Locate missing images yourself or pick a texture from the level. Unassigned slots use white by default. Check **Settings → Report** for repairs and omitted data.
@@ -42,6 +44,6 @@ For a piano, set the mesh's **Body** default to Black and its **Keys** default t
 
 **Assign to All** clears overrides and uses the chosen base. **Reset All** also clears the base. A mesh swap clears the old mesh's overrides. Undo restores them. Multi-select objects sharing a mesh to edit matching slots. Use separate objects when different parts require different collision tags.
 
-Keep the generated `geometry/*.dlmesh` files with `level.json`. Changing the original OBJ does not replace the imported geometry. Import an updated source as a separate mesh. The OBJ importer skips MTL files and hierarchies. Use [Model (FBX)](#import-an-fbx-model) to keep the hierarchy.
+[Save a bundle](files.md) to keep the generated mesh data with your level. Changing the original OBJ leaves the imported geometry unchanged. Import an updated source as a separate mesh. The OBJ importer skips MTL files and hierarchies. Use [Model (FBX)](#import-an-fbx-model) to keep the hierarchy.
 
 Next, [try a normal map](materials.md) or [compare the models in Shader Lab](shader-lab.md).

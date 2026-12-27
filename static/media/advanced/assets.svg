@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 235" role="img" aria-label="One texture with two uses">
+<title>One texture with two uses</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#8cdbea"/></marker>
+  <style>text{font-family:Ubuntu,'Segoe UI',sans-serif;fill:#f4f8fb;font-size:17px}.note{font-size:15px;fill:#bbcfdd}.strong{font-weight:600;fill:#85e9f7}.card{fill:#1c3140;stroke:#447386;stroke-width:1.5}.flow{marker-end:url(#arrow);stroke:#8cdbea;stroke-width:2;fill:none}.road{stroke:#456d7a;stroke-width:56;fill:none;stroke-linecap:square}.path{stroke:#89f0ff;stroke-width:3;fill:none}.point{fill:#122431;stroke:#8feaf8;stroke-width:2}</style>
+</defs>
+<rect width="740" height="235" rx="10" fill="#101d29"/>
+
+<text x="28" y="28" class="note">SOURCE</text>
+<text x="276" y="28" class="note">ASSETS</text>
+<text x="524" y="28" class="note">OBJECTS</text>
+<rect class="card" x="26" y="100" width="164" height="64" rx="6"/><text x="42" y="126" class="strong">Texture</text><text x="42" y="148" class="note">Brick.png</text>
+<rect class="card" x="274" y="52" width="168" height="64" rx="6"/><text x="290" y="78" class="strong">Material</text><text x="290" y="100" class="note">Red Brick</text>
+<rect class="card" x="274" y="146" width="168" height="64" rx="6"/><text x="290" y="172" class="strong">Sprite</text><text x="290" y="194" class="note">Brick icon</text>
+<path class="flow" d="M190 132 H211 Q232 132 232 111 V100 Q232 84 250 84 H269"/>
+<path class="flow" d="M190 132 H211 Q232 132 232 153 V162 Q232 178 250 178 H269"/>
+<rect x="523" y="42" class="card" rx="5" width="190" height="46"/><text x="540" y="71">Wall A</text>
+<rect x="523" y="102" class="card" rx="5" width="190" height="46"/><text x="540" y="131">Wall B</text>
+<rect x="523" y="162" class="card" rx="5" width="190" height="46"/><text x="540" y="191">Icon</text>
+<path class="flow" d="M442 84 H469 Q480 84 480 74 T499 65 H518"/>
+<path class="flow" d="M442 84 H469 Q480 84 480 96 V113 Q480 125 496 125 H518"/>
+<path class="flow" d="M442 178 H470 Q480 178 489 185 H518"/>
+</svg>

@@ -3,6 +3,7 @@ import argparse
 import csv
 import re
 
+from graph_figures import figures
 from library import DATA, DOCS, GRAPH_MEDIA, read_json
 
 
@@ -19,6 +20,26 @@ assert all(len(r) == 7 and all(r.values()) for r in rows)
 groups = {}
 for key, definition in nodes.items():
     groups.setdefault(definition["category"], []).append(key)
+
+
+diagrams = figures()
+introductions = {
+    "Input": "Supply constants, parameters, texture coordinates and the level clock. Drag a declaration from Graph Properties to create a Property node.",
+    "Geometry": "Read positions, directions and normals. Match coordinate spaces before combining directions. Only Lit graphs have mesh data.",
+    "Math": "Calculate each component independently. Use Multiply for a gain, Fraction to repeat a ramp and Fourth Power to narrow a bright band.",
+    "Range": "Limit, remap and blend values. Clamp stops at the ends of a range. Remap can extrapolate beyond them.",
+    "Trigonometry": "Convert between angles and circular motion. Angles are in radians. A full turn is about 6.283185 radians.",
+    "Logic": "Turn a comparison into a numeric mask or choose between two values. Both branches of Select can still cost texture reads.",
+    "Vector": "Pack, unpack and measure vectors. Use Dot Product for alignment and Cross Product for a perpendicular direction.",
+    "Color": "Convert between RGB and numeric vectors or adjust image contrast and saturation. Opacity travels on a separate Alpha wire.",
+    "Texture": "Sample an image or read its dimensions. For a Screen Filter, distinguish the previous pass's color from the camera's opaque scene buffers.",
+    "UV": "Transform texture coordinates before sampling. Moving a sampling position to the right makes the visible pattern move left.",
+    "Procedural": "Generate a repeating pattern, mask or gradient without an image asset. Feed UV into a procedural node to vary it across a surface.",
+    "Derivative": "Measure changes between neighboring fragments for edge detection and smoothing. Derivatives run in the fragment stage and cannot be nested.",
+    "Output": "Route values to the fixed destinations of a Lit material or a Screen Filter. Leave an input unwired to use its fallback."
+}
+assert set(introductions) == set(groups)
+assert not set(diagrams).intersection(plots)
 
 
 def number(v):
@@ -148,6 +169,9 @@ def render(locale):
         return [f"<details><summary>{summary}</summary>", "", *usage, "", "```text", program, "```", "", "</details>", ""]
 
     def figure(k):
+        if not zh and k in diagrams:
+            caption, _ = diagrams[k]
+            return [f"![{caption}](/media/shader-graph/{k}.svg)", "", f"_{caption}_", ""]
         if k in plots:
             caption = t("Raw output against U with the other inputs at their defaults.",
                         "横轴为 U，纵轴为原始输出，其余输入均为默认值。")
@@ -173,7 +197,11 @@ def render(locale):
             "tilingOffset": ("Checker with tiling (2, 3).", "平铺次数为 (2, 3) 的棋盘格。")
         }
         if k not in captions:
+            if not zh:
+                raise ValueError(f"Missing node figure: {k}")
             return []
+        if k in diagrams or not (GRAPH_MEDIA / (k + ".png")).is_file():
+            raise ValueError(f"Conflicting or missing screenshot: {k}")
         caption = t(*captions[k])
         return [f"![{caption}](/media/shader-graph/{k}.png)", "", f"_{caption}_", ""]
 
@@ -226,13 +254,21 @@ def render(locale):
         return lines
 
     def all_nodes():
-        lines = [t("# Shader nodes", "# 着色器节点"), "",
-            t("[Shader Graph](../README.md) | [Types](../Types.md) | [Reading instructions](../Performance.md)", "[着色器图](../README.md) | [类型](../Types.md) | [解读指令](../Performance.md)"), "",
-            t(f"Find any of the {len(nodes)} definitions by display name or stable key. Property is created from the sidebar and Output is fixed. Filter availability is shown per row.",
+        lines = [t("# Node Library", "# 着色器节点"), "",
+            t("[Shader Reference](../README.md) | [Port types](../Types.md) | [Compiler output](../Performance.md)", "[着色器图](../README.md) | [类型](../Types.md) | [解读指令](../Performance.md)"), "",
+            t(f"Choose a category, then pick a node in the page outline. For a direct lookup, search any of the {len(nodes)} nodes by name or stable key. Graph and Stage show where the editor accepts the node.",
               f"可按显示名称或稳定键搜索全部 {len(nodes)} 种节点。属性节点从侧栏创建，输出节点固定。每行列出适用的图类型。"),"",
-            t("Node examples include the full compiler listing for one small graph. The [source graphs](/data/graph-examples.json) are indexed by the same keys. Formulas are HLSL-style pseudocode. See [numeric conventions](../Types.md) for helpers and limits.",
+            t("The figures illustrate individual operations. Expand a listing to see the actual wiring and instructions for a separate test graph. The [source graph collection](/data/graph-examples.json) uses the same keys. Node formulas use [shader-style pseudocode](../Types.md#numeric-conventions).",
               "每个示例包含一张小型图的编译结果。[示例源图](/data/graph-examples.json)可按相同键查找。公式使用 HLSL 风格伪代码，辅助函数和数值边界见[类型说明](../Types.md)。"), "",
-            " / ".join(f"[{category(cat)} ({len(keys)})]({cat}.md)" for cat, keys in groups.items()), ""]
+        ]
+        if zh:
+            lines += [" / ".join(f"[{category(cat)} ({len(keys)})]({cat}.md)" for cat, keys in groups.items()), ""]
+        else:
+            lines += ["| Category | What it does |", "|---|---|"]
+            for cat, keys in groups.items():
+                summary = introductions[cat].partition(". ")[0].rstrip(".")
+                lines.append(f"| [{category(cat)} ({len(keys)})]({cat}.md) | {summary}. |")
+            lines.append("")
         for cat, keys in groups.items():
             lines += [f"## {category(cat)}", "", t("| Node | Key | Graph | Stage |","| 节点 | 键 | 图类型 | 阶段 |"),"|---|---|---|---|"]
             for k in keys:
@@ -243,11 +279,13 @@ def render(locale):
     yield folder/"Nodes/README.md", all_nodes()
     for cat, keys in groups.items():
         lines = [f"# {category(cat)}", "",
-            t("[All nodes](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)",
+            t("[Node Library](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)",
               "[全部节点](README.md) | [端口类型与默认值](../Types.md) | [编译结果](../Performance.md)"), "",
-            t("The equations are HLSL-style pseudocode. Expand an example to see actual instructions for the entire wiring, including any conversion nodes. Results depend on connections and constants.",
+            t(introductions[cat],
               "公式使用 HLSL 风格伪代码。展开示例可查看包含转换节点在内的完整连线及实际指令。结果取决于连线与常量。"), "",
-            " / ".join(f"[{name(k)}](#{k})" for k in keys), ""]
+        ]
+        if zh:
+            lines += [" / ".join(f"[{name(k)}](#{k})" for k in keys), ""]
         for k in keys:
             lines.extend(entry(k))
         yield folder/"Nodes"/(cat+".md"), lines
@@ -258,6 +296,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="Fail on drift instead of writing.")
     args = parser.parse_args()
     files = [(GRAPH_MEDIA/(k+".svg"), plot_svg(k,v)) for k,v in plots.items()]
+    files.extend((GRAPH_MEDIA / (key+".svg"), lines) for key, (_, lines) in diagrams.items())
     for locale in DOCS:
         files.extend(render(locale))
     if args.check:
@@ -275,7 +314,7 @@ def main():
         else:
             page.parent.mkdir(parents=True, exist_ok=True)
             page.write_text(body, encoding="utf8", newline="\n")
-    print(f"{len(nodes)} nodes, {len(groups)} categories, {len(DOCS)} languages")
+    print(f"{len(nodes)} nodes, {len(groups)} categories, {len(DOCS)} languages, {len(diagrams)} supplemental diagrams")
 
 
 if __name__ == "__main__":

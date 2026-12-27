@@ -1,10 +1,8 @@
 # Trigonometry
 
-[All nodes](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
+[Node Library](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
 
-The equations are HLSL-style pseudocode. Expand an example to see actual instructions for the entire wiring, including any conversion nodes. Results depend on connections and constants.
-
-[Sine](#sine) / [Cosine](#cosine) / [Arcsine](#arcsine) / [Arccosine](#arccosine) / [Atan2](#atan2)
+Convert between angles and circular motion. Angles are in radians. A full turn is about 6.283185 radians.
 
 <a id="sine"></a>
 
@@ -185,6 +183,10 @@ Metallic = R0
 `atan2` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Returns the signed angle around the origin in radians.
+
+![Positive angles run counterclockwise from +X. Directions just above and below −X meet at a seam.](/media/shader-graph/atan2.svg)
+
+_Positive angles run counterclockwise from +X. Directions just above and below −X meet at a seam._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|

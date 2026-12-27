@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 280" role="img" aria-label="Generated road from six waypoints, top view">
+<title>Generated road from six waypoints, top view</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#8cdbea"/></marker>
+  <style>text{font-family:Ubuntu,'Segoe UI',sans-serif;fill:#f4f8fb;font-size:17px}.note{font-size:15px;fill:#bbcfdd}.strong{font-weight:600;fill:#85e9f7}.card{fill:#1c3140;stroke:#447386;stroke-width:1.5}.flow{marker-end:url(#arrow);stroke:#8cdbea;stroke-width:2;fill:none}.road{stroke:#456d7a;stroke-width:56;fill:none;stroke-linecap:square}.path{stroke:#89f0ff;stroke-width:3;fill:none}.point{fill:#122431;stroke:#8feaf8;stroke-width:2}</style>
+</defs>
+<rect width="740" height="280" rx="10" fill="#101d29"/>
+
+<path class="road" d="M58 204 H321 V60 M508 60 H674"/>
+<path class="path" d="M58 204 H321 V60 M508 60 H674"/>
+<path stroke="#ffd384" stroke-width="2" stroke-dasharray="7 5" fill="none" d="M340 60 H490"/>
+<text class="note" x="415" y="115" text-anchor="middle">Teleport</text>
+<text x="415" y="137" class="note" text-anchor="middle">No road</text>
+<path class="flow" d="M300 119 H246"/><text x="235" y="125" text-anchor="end">Corner</text>
+<path class="flow" d="M158 172 V143"/><text x="158" y="132" text-anchor="middle">One cube</text>
+<text x="536" y="211" class="strong">Top view</text>
+<path class="flow" d="M652 219 H694"/><path class="flow" d="M652 219 V177"/>
+<text class="note" x="699" y="224">X</text><text class="note" x="647" y="169">Z</text>
+<circle cx="58" cy="204" r="15" class="point"/><text x="58" y="210" text-anchor="middle">0</text>
+<circle cx="156" cy="204" r="15" class="point"/><text x="156" y="210" text-anchor="middle">1</text>
+<circle cx="321" cy="204" r="15" class="point"/><text x="321" y="210" text-anchor="middle">2</text>
+<circle cx="321" cy="60" r="15" class="point"/><text x="321" y="66" text-anchor="middle">3</text>
+<circle cx="508" cy="60" r="15" class="point"/><text x="508" y="66" text-anchor="middle">4</text>
+<circle cx="674" cy="60" r="15" class="point"/><text x="674" y="66" text-anchor="middle">5</text>
+</svg>

@@ -23,11 +23,13 @@ def check_examples(game):
     scenes = read_json(fixture / "script-scenes.json")
     requests = read_json(fixture / "mcp-requests.json")
     for lang, folder in DOCS.items():
-        if blocks(folder / "Scripting.md", "lua") != setups[lang]:
-            raise SystemExit(f"{lang} Scripting.md examples differ from the Unity script setup tests")
+        setup = "Scripting/Workshop.md" if lang == "en-US" else "Scripting.md"
+        if blocks(folder / setup, "lua") != setups[lang]:
+            raise SystemExit(f"{lang} {setup} examples differ from the Unity script setup tests")
         if blocks(folder / "Scripting/Examples.md", "lua") != scenes:
             raise SystemExit(f"{lang} Scene examples differ from the Unity runtime tests")
-        if [json.loads(s) for s in blocks(folder / "MCP/README.md", "json")] != requests:
+        mcp = ["Connection", "Tools"] if lang == "en-US" else ["README"]
+        if [json.loads(s) for name in mcp for s in blocks(folder / f"MCP/{name}.md", "json")] != requests:
             raise SystemExit(f"{lang} MCP examples differ from the Unity schema and compiler tests")
     print("Bilingual Lua and MCP examples match Unity fixtures.", flush=True)
 
@@ -75,6 +77,8 @@ def main():
         raise SystemExit("Checks require Python assertions. Disable optimized mode.")
     check_pages()
     check_samples(args.game)
+    run("first_level.py", "--check")
+    run("lua_pages.py")
     run("graph_docs.py", "--check")
     if args.game:
         game = args.game.resolve()

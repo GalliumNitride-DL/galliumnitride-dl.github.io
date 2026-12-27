@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="168" viewBox="0 0 432 168">
+<title>In this right-handed basis, the cross product of A and B points along the red normal.</title>
+<rect x="0" y="0" width="432" height="168" rx="7" fill="#111c27"/>
+<path fill="#223749" d="M43 89L174 40L388 100L150 159Z"/>
+<path d="M161 103L275 118" stroke="#6fe5ed" stroke-width="2.6"/><path d="M275 118L266.513 120.994" stroke="#6fe5ed" stroke-width="2.6"/><path d="M275 118L267.576 112.912" stroke="#6fe5ed" stroke-width="2.6"/>
+<path d="M161 103L96 139" stroke="#ffcb78" stroke-width="2.6"/><path d="M96 139L101.045 131.547" stroke="#ffcb78" stroke-width="2.6"/><path d="M96 139L104.994 138.678" stroke="#ffcb78" stroke-width="2.6"/>
+<path d="M161 103L161 22" stroke="#fa9ea5" stroke-width="2.6"/><path d="M161 22L165.076 30.0241" stroke="#fa9ea5" stroke-width="2.6"/><path d="M161 22L156.924 30.0241" stroke="#fa9ea5" stroke-width="2.6"/>
+<circle cx="161" cy="103" r="4" fill="#e7f1fa"/>
+<text x="313" y="122" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#6fe5ed">A</text>
+<text x="69" y="155" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#ffcb78">B</text>
+<text x="202" y="27" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#fa9ea5">A × B</text>
+</svg>

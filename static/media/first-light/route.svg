@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 252" role="img" aria-labelledby="title desc">
+<title id="title">First Light, from start to finish</title>
+<desc id="desc">Side elevation. Moving at four units per second takes the Line past a Diamond at 10 units, a Crown at 20, a wall at 32 and a trigger at 50. The finish is at 60 units.</desc>
+<defs>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#12283c"/><stop offset="1" stop-color="#0b1925"/></linearGradient>
+<linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffea96"/><stop offset="1" stop-color="#ff9b2c"/></linearGradient>
+</defs>
+<rect width="840" height="252" fill="url(#night)" rx="14"/>
+<g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
+<g fill="#c8dae8" font-size="17" font-weight="600">
+<text x="65" y="49">Start</text><text x="182" y="49">Diamond</text><text x="299" y="49">Crown</text><text x="439" y="49">Wall</text><text x="650" y="49">Open gate</text><text x="767" y="49">Finish</text></g>
+<path d="M65 65v44M182 65v25M299 65v24M439 65v29M650 65v15M767 65v15" stroke="#62869c" stroke-dasharray="3 4"/>
+<path d="M29 169h782v10H29Z" fill="#63849c"/><path d="M29 164h782v7H29Z" fill="#dfebf0"/>
+<path d="M51 136h28v28H51Z" fill="#fa725d"/><path d="M91 150h42m-9-9 9 9-9 9" fill="none" stroke="#80dce6" stroke-width="3"/>
+<path d="M159 113l11-12h24l11 12-23 26Z" fill="#60ecff"/><path d="M159 113h46l-23 26Z" fill="#14aaca"/><path d="M170 113l12-12 12 12-12 26Z" fill="#9cfcff"/>
+<path d="M274 100l13 14 12-17 12 17 13-14-5 34h-40Z" fill="url(#gold)"/><path d="M279 128h40" stroke="#916122" stroke-width="3"/>
+<rect x="418" y="104" width="42" height="60" rx="1" fill="#ff7562"/><path d="M460 104l9 7v53h-9Z" fill="#c44837"/>
+<path d="M622 164V90h56v74Z" fill="#60dbab" fill-opacity=".08" stroke="#71e8b8" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M720 164l47-72 47 72Z" fill="#ff7663"/><path d="M767 92v72h-47Z" fill="#c04438"/>
+<g fill="#9cdce5" font-size="17"><text x="65" y="212">Z = 0</text><text x="182" y="212">10</text><text x="299" y="212">20</text><text x="439" y="212">32</text><text x="650" y="212">50</text><text x="767" y="212">60</text></g>
+</g></svg>

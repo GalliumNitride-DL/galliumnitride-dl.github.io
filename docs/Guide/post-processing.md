@@ -11,16 +11,18 @@ Open **Level Settings → Post-processing** and **Camera Preview**. The level ca
 - **Vignette** shapes the corners. **Lens** controls distortion, scale and chromatic shift. **Screen Fade** blends the final image toward a color. Key its opacity from 0 to 1 for a fade out.
 - Deselect objects and assets to edit scene tracks. Animate effect switches and values with property nodes or keyframes. The tonemapping mode stays fixed.
 
-### Make a screen filter
+## Make a screen filter
 
-1. Choose **Assets → Create → Shader Graph → Screen Filter**. Choose **Lit** for a surface material. The graph type is fixed at creation.
+1. Choose **Assets → + → Create → Shader Graph → Screen Filter**. Choose **Lit** for a surface material. The graph type is fixed at creation.
 2. The new filter already connects **Sample Input → RGB** to **Output → Base Color**, so it passes the previous image through unchanged. Insert **One Minus** between them to invert the test pattern. For distortion, change **Screen Position** and feed it into the sample’s UV. **Input Size** gives the image dimensions and the size of one texel.
 3. In **Level Settings → Post-processing**, choose **+ Add Effect → Screen Filter**. Pick the graph in **Shader**. Set its exposed properties directly on the effect. **Reset All Properties** restores that instance’s defaults.
 4. To animate a parameter, deselect objects and add a scene animation for that filter’s float, vector or color property. Texture references stay fixed. Two effects can use the same graph with independent settings and animation. Remove or retarget parameter tracks before switching the graph.
 
-The filter outputs Base Color plus Emission. It can sample one additional texture. A missing or invalid filter passes the input through. [See the graph and filter controls](/media/reference/ScreenFilter.png).
+The filter outputs Base Color plus Emission. It can sample one additional texture. A missing or invalid filter passes the input through.
 
 ![Screen Filter graph and effect parameters](/media/reference/ScreenFilter.png)
+
+*Edit the graph to change the filter’s calculation. Edit the exposed properties in Level Settings to adjust just one copy of the filter.*
 
 ## Read depth and normals in a screen filter
 

@@ -1,10 +1,8 @@
 # Input
 
-[All nodes](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
+[Node Library](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
 
-The equations are HLSL-style pseudocode. Expand an example to see actual instructions for the entire wiring, including any conversion nodes. Results depend on connections and constants.
-
-[Float](#float) / [Vector2](#float2) / [Vector3](#float3) / [Vector4](#float4) / [Color](#color) / [HDR Color](#hdrColor) / [Property](#property) / [Level Time](#time) / [UV](#uv) / [Screen Position](#screenPosition) / [Material Inputs](#material)
+Supply constants, parameters, texture coordinates and the level clock. Drag a declaration from Graph Properties to create a Property node.
 
 <a id="float"></a>
 
@@ -13,6 +11,10 @@ The equations are HLSL-style pseudocode. Expand an example to see actual instruc
 `float` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Supplies one number to the graph.
+
+![One Float connected to Base Color drives all three channels equally.](/media/shader-graph/float.svg)
+
+_One Float connected to Base Color drives all three channels equally._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -49,6 +51,10 @@ Metallic = Zero
 `float2` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Stores two numbers, often coordinates or a range.
+
+![This tiling value doubles horizontal repetition and leaves the vertical scale alone.](/media/shader-graph/float2.svg)
+
+_This tiling value doubles horizontal repetition and leaves the vertical scale alone._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -87,6 +93,10 @@ Metallic = Zero
 
 Stores three components such as an offset or direction.
 
+![Only the Y component moves vertices. The position is measured in object space.](/media/shader-graph/float3.svg)
+
+_Only the Y component moves vertices. The position is measured in object space._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | Field | Value | `value` | Vector3 | `(0, 0, 0)` |
@@ -124,6 +134,10 @@ Metallic = Zero
 
 Stores four independent numeric lanes.
 
+![A fourth component is an independent number. Route W to Alpha explicitly to use it as opacity.](/media/shader-graph/float4.svg)
+
+_A fourth component is an independent number. Route W to Alpha explicitly to use it as opacity._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | Field | Value | `value` | Vector4 | `(0, 0, 0, 0)` |
@@ -160,6 +174,10 @@ Metallic = Zero
 `color` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Supplies RGB from the color picker.
+
+![Raising green turns pure red into orange and then yellow.](/media/shader-graph/color.svg)
+
+_Raising green turns pure red into orange and then yellow._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -200,6 +218,10 @@ BaseColor = K0
 
 Supplies RGB that can exceed one.
 
+![The red channel exceeds one. An ordinary swatch would hide the extra intensity.](/media/shader-graph/hdrColor.svg)
+
+_The red channel exceeds one. An ordinary swatch would hide the extra intensity._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | Field | Value | `value` | HDR Color | `(1, 1, 1)` |
@@ -238,6 +260,10 @@ BaseColor = K0
 `property` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Reads a declared graph property by its persistent ID.
+
+![Two materials can override one exposed Float independently. An untouched instance keeps the default.](/media/shader-graph/property.svg)
+
+_Two materials can override one exposed Float independently. An untouched instance keeps the default._
 
 Create this node by dragging a property from the sidebar.
 
@@ -280,6 +306,10 @@ Metallic = P0
 `time` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Reads the current level time in seconds.
+
+![A one-second sine cycle repeats twice as Level Time advances from 0 to 2 seconds.](/media/shader-graph/time.svg)
+
+_A one-second sine cycle repeats twice as Level Time advances from 0 to 2 seconds._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -361,6 +391,10 @@ Metallic = R0
 
 Reports the current camera's viewport coordinates, with the origin at the bottom left.
 
+![On a camera image, X increases to the right and Y increases upward. The center is (0.5, 0.5).](/media/shader-graph/screenPosition.svg)
+
+_On a camera image, X increases to the right and Y increases upward. The center is (0.5, 0.5)._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | Out | UV | `out` | Vector2 | — |
@@ -399,6 +433,10 @@ Metallic = R0
 `material` | Lit | Fragment
 
 Reads the Lit material inputs after textures and animation, before graph overrides.
+
+![Scaling the incoming Base Color preserves the original tint at half strength.](/media/shader-graph/material.svg)
+
+_Scaling the incoming Base Color preserves the original tint at half strength._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|

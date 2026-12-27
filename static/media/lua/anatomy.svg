@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="title desc">
+  <title id="title">Callback, context and an action</title>
+  <desc id="desc">An applied turn generates OnLineTurn. The context queues a jump and the event tells the action which Line to move.</desc>
+  <defs>
+    <style>text { font-family: Ubuntu, Arial, sans-serif; font-size: 18px; fill: #e8f2ff } .label { font-weight: bold } .accent { fill: #77e1ed } .detail { fill: #bfd2e4; font-size: 16px } .code { fill: #c9edf2; font: 17px Consolas, monospace } .node { fill: #192e42; stroke: #34566c; stroke-width: 1.2 } .wire { fill:none; stroke:#72ddeb; stroke-width:2; marker-end:url(#arrow) }</style>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#72ddeb"/></marker>
+  </defs>
+  <rect width="760" height="260" rx="12" fill="#0f1d2a"/>
+  <text x="38" y="40" class="code">OnLineTurn = function(ctx, e)</text>
+  <text x="38" y="70" class="code" xml:space="preserve">    ctx.actions:jump(e.line, 3)</text>
+  <text x="38" y="100" class="code">end</text>
+  <path class="wire" d="M50 48H25V131H120V151"/>
+  <path class="wire" d="M149 80V121H370V151"/>
+  <path class="wire" d="M264 80V98H630V151"/>
+  <g text-anchor="middle">
+    <rect class="node" x="16" y="160" width="208" height="78" rx="8"/>
+    <text class="accent" x="120" y="190">Callback</text><text x="120" y="215" class="detail">A turn succeeded</text>
+    <rect class="node" x="238" y="160" width="264" height="78" rx="8"/>
+    <text class="accent" x="370" y="190">Action on ctx</text><text x="370" y="215" class="detail">Queue a jump</text>
+    <rect class="node" x="516" y="160" width="228" height="78" rx="8"/>
+    <text class="accent" x="630" y="190">Event e</text><text x="630" y="215" class="detail">Which Line turned</text>
+  </g>
+</svg>

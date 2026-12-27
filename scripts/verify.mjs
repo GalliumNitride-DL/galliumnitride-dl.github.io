@@ -49,7 +49,7 @@ for(const [url,link] of refs) {
   else if(hash && !['__docusaurus_skipToContent_fallback','!'].includes(hash) &&
             pages.has(file) && !pages.get(file).has(hash))issues.push(url+' missing fragment '+link);
 }
-for(const dir of ['downloads','samples']){
+for(const dir of ['downloads','samples','tutorial']){
   for(const rel of fs.readdirSync('static/'+dir,{recursive:true})){
     const file=path.join(dir,rel.replaceAll('\\','/'));
     if(fs.statSync('static/'+file).isFile())

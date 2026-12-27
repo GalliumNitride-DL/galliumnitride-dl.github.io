@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="168" viewBox="0 0 432 168">
+<title>Inserting One Minus after Sample Input inverts the previous effect&#x27;s color.</title>
+<rect x="0" y="0" width="432" height="168" rx="7" fill="#111c27"/>
+<text x="84" y="27" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">Earlier effect</text>
+<rect x="27" y="42" width="114" height="79" rx="4" fill="#3380e6"/>
+<text x="84" y="145" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">0.2, 0.5, 0.9</text>
+<text x="216" y="27" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">Sample Input</text>
+<rect x="159" y="42" width="114" height="79" rx="4" fill="#3380e6"/>
+<text x="216" y="145" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">0.2, 0.5, 0.9</text>
+<text x="348" y="27" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">One Minus</text>
+<rect x="291" y="42" width="114" height="79" rx="4" fill="#cc801a"/>
+<text x="348" y="145" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">0.8, 0.5, 0.1</text>
+</svg>

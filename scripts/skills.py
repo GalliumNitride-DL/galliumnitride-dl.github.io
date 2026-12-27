@@ -43,7 +43,7 @@ def check_call(call, validators, where):
 
 
 def check_guide(path, validators, yes, no):
-    guide = text(path)
+    guide = text(path) if path.name == "README.md" else text(path.with_name("Connection.md")) + "\n" + text(path)
     rows = re.findall(r"^\| `(\w+)` \| (\w+) \| (.+)$", guide, re.M)
     names = [name for name, _, _ in rows]
     check(sorted(names) == sorted(validators), f"{path}: every exported tool needs one table row")
@@ -63,7 +63,7 @@ def check_guide(path, validators, yes, no):
 
 
 def check_examples(validators):
-    en = check_guide(DOCS["en-US"] / "MCP/README.md", validators, "Yes", "No")
+    en = check_guide(DOCS["en-US"] / "MCP/Tools.md", validators, "Yes", "No")
     zh = check_guide(DOCS["zh-Hans"] / "MCP/README.md", validators, "是", "否")
     check(en == zh, "MCP examples differ between locales")
     covered = {call["name"] for call in en[1:]}

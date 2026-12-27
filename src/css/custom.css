@@ -161,6 +161,15 @@ body:has(.doc-search[open]) {overflow:hidden}
 .theme-doc-markdown tr:nth-child(2n) {background-color:color-mix(in srgb,var(--soft) 38%,transparent)}
 .theme-doc-markdown thead {background:var(--soft)}
 .theme-doc-markdown img {border-radius:8px}
+.theme-doc-markdown p:has(> a:only-child > img:only-child) {line-height:0;margin-bottom:10px}
+.theme-doc-markdown p > a:only-child > img:only-child {cursor:zoom-in;max-width:100%}
+.theme-doc-markdown p:has(> a:only-child > img:only-child) + p > em:only-child {
+  display:block;font-style:normal;color:var(--muted);font-size:14px;line-height:1.55;
+  border-left:2px solid var(--line);padding-left:12px
+}
+.theme-doc-markdown p > a[href$=".dlfclevel"] {font-weight:600}
+.theme-doc-markdown p > a[href$=".dlfclevel"]::before {content:"↓";padding-right:.35em}
+.theme-doc-sidebar-menu .menu__link {overflow-wrap:anywhere}
 .theme-doc-markdown :not(pre)>code {border-color:var(--line);overflow-wrap:anywhere}
 .theme-doc-markdown details {border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:14px 16px;margin-block:14px}
 .theme-doc-markdown details summary {cursor:pointer;font-weight:600;color:var(--ifm-color-primary)}

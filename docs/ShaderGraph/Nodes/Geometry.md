@@ -1,10 +1,8 @@
 # Geometry
 
-[All nodes](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
+[Node Library](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
 
-The equations are HLSL-style pseudocode. Expand an example to see actual instructions for the entire wiring, including any conversion nodes. Results depend on connections and constants.
-
-[Object Position](#positionOS) / [Object Normal](#normalOS) / [World Position](#positionWS) / [World Normal](#normalWS) / [View Direction](#viewWS) / [Vertex Color](#vertexColor) / [Tangent](#tangent) / [Bitangent](#bitangent) / [Transform Direction](#transformDirection) / [Normal Unpack](#normalUnpack) / [Normal Strength](#normalStrength) / [Normal Blend](#normalBlend)
+Read positions, directions and normals. Match coordinate spaces before combining directions. Only Lit graphs have mesh data.
 
 <a id="positionOS"></a>
 
@@ -13,6 +11,10 @@ The equations are HLSL-style pseudocode. Expand an example to see actual instruc
 `positionOS` | Lit | Vertex
 
 Reads a vertex position in local mesh units before displacement.
+
+![Moving a mesh moves its pivot too. This vertex remains one local unit to the right.](/media/shader-graph/positionOS.svg)
+
+_Moving a mesh moves its pivot too. This vertex remains one local unit to the right._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -48,6 +50,10 @@ Fragment  0 instructions
 `normalOS` | Lit | Vertex
 
 Reads the original object-space vertex normal.
+
+![On a smooth arc, offsetting each vertex along its normal expands the outline.](/media/shader-graph/normalOS.svg)
+
+_On a smooth arc, offsetting each vertex along its normal expands the outline._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -207,6 +213,10 @@ Metallic = R0
 
 Reads the interpolated mesh color in a fragment or the original color at a vertex.
 
+![Interpolated vertex colors across a triangle. Each corner supplies one primary color.](/media/shader-graph/vertexColor.svg)
+
+_Interpolated vertex colors across a triangle. Each corner supplies one primary color._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | Out | RGB | `out` | Color | — |
@@ -245,6 +255,10 @@ BaseColor = R0
 
 Reads the world-space direction of increasing mesh U.
 
+![Follow increasing U along the tangent. The surface normal points out of the plane.](/media/shader-graph/tangent.svg)
+
+_Follow increasing U along the tangent. The surface normal points out of the plane._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | Out | Out | `out` | Vector3 | — |
@@ -282,6 +296,10 @@ Metallic = R0
 
 Reads the second axis of the surface tangent frame.
 
+![The bitangent follows the second texture axis. Its direction can flip across mirrored UVs.](/media/shader-graph/bitangent.svg)
+
+_The bitangent follows the second texture axis. Its direction can flip across mirrored UVs._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | Out | Out | `out` | Vector3 | — |
@@ -318,6 +336,10 @@ Metallic = R0
 `transformDirection` | Lit | Fragment
 
 Converts a direction between object, world and tangent frames and normalizes it.
+
+![After a 90° rotation around Z, local right points up in world space.](/media/shader-graph/transformDirection.svg)
+
+_After a 90° rotation around Z, local right points up in world space._
 
 **Modes**　`0` Object to World / `1` World to Object / `2` Tangent to World / `3` World to Tangent / `4` Object to Tangent / `5` Tangent to Object. Mode 0 is the default.
 
@@ -361,6 +383,10 @@ Metallic = R0
 `normalUnpack` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Decodes a signed normal from an RGB texture.
+
+![A flat tangent normal decodes to positive Z.](/media/shader-graph/normalUnpack.svg)
+
+_A flat tangent normal decodes to positive Z._
 
 **Modes**　`0` RGB / `1` Flip Green. Mode 0 is the default.
 
@@ -463,6 +489,10 @@ Metallic = R0
 `normalBlend` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Blends two decoded normals in the same frame.
+
+![A flat detail normal leaves a normalized base direction unchanged.](/media/shader-graph/normalBlend.svg)
+
+_A flat detail normal leaves a normalized base direction unchanged._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|

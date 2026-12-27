@@ -1,6 +1,6 @@
-# Types, defaults and execution stages
+# Data types and execution stages
 
-[Shader Graph](README.md) | [Node index](Nodes/README.md)
+[Shader Reference](README.md) | [Node Library](Nodes/README.md)
 
 When a wire fails, check the **destination**. A socket needs both a compatible value and data available at the stage where it runs. The node tables show the display name, stable key, type and fallback for each socket.
 

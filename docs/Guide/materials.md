@@ -2,6 +2,30 @@
 
 Select a material in **Assets** to edit all objects that use it. For an independent variation, select a mesh and choose **Make Unique** beside its material field first.
 
+## Build a surface
+
+Choose **Assets → + → Create → Material**. Select the new material, leave **Shader** set to Standard and try it on a [Mesh](mesh.md). Check it in **Camera Preview** under the actual lights in your level.
+
+| Input | What to adjust |
+|---|---|
+| Albedo and Texture | Use a solid base color or tint a texture. White preserves the image colors. |
+| Tiling and Offset | Repeat or shift the texture along the mesh’s UV axes. Check [Wrap](images.md#texture) if a repeated texture stretches at the edges. |
+| Metallic and Smoothness | Raise Metallic for metal-like reflections. Raise Smoothness to sharpen highlights. Use [environment reflections](lighting.md#fill-shadows) to judge the result. |
+| Emission and Emission Texture | Add light to the surface itself. Use a texture to limit the glow to selected pixels. Use [Bloom](post-processing.md) for a halo around bright areas. |
+
+![Color picker with numeric RGB channels, a hue strip and a hexadecimal value](/media/reference/ColorActions.png)
+
+*Enter an exact color or pick it visually. HDR fields such as Emission also let you adjust exposure.*
+
+## Choose the rendering mode
+
+| Mode | Use it for |
+|---|---|
+| Opaque | Solid geometry. Alpha does not reveal objects behind it. |
+| Cutout | Fences and leaves. Standard discards pixels below **Cutoff**. |
+| Fade | A surface that disappears completely, including its highlights |
+| Transparent | Glass that keeps highlights even as the base color fades |
+
 ## Try a normal map and a fade
 
 1. Select a material and assign an RGB **Normal Map**. Try **Normal Strength** at 0, 1 and 2. Animate it under **Material / Normal Strength**. If dents look raised, toggle **Flip Green**.

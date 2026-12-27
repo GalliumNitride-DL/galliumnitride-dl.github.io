@@ -1,24 +1,22 @@
-# DLFC Lua API
+# Scripting Reference
 
-[Creator guide](../README.md)
+Use Lua to react to events in a local playtest, change objects and draw on the camera image. For a first exercise, [move a cube when the Line turns](../Scripting.md). To inspect a working level, open [Script Lab](ScriptLab.md).
 
 **Alpha 0.5 / Level schema 16 / MoonSharp 2.0**
 
-Write logic for a local playtest. A script asset supplies source code and default properties. Each attachment gets a private instance. Return a table of named Lua functions. A Scene script observes the level. An Object script can also work directly with its owner. A Trigger script is an Object script restricted to Triggers.
+## Find a topic
 
-**Start with [the first project](../Scripting.md)** to wire a Trigger to a bridge, or paste one of [three complete examples](Examples.md) into a blank Scene script. **Check scripts you receive before approving them.** Validation and Preview leave Lua idle.
-
-| Look up | What you will find |
+| Section | Look here to… |
 |---|---|
-| [Callbacks and delivery order](Lifecycle.md) | All 21 callbacks, recipients, payload fields and write permissions. |
-| [Context and properties](Context.md) | `ctx`, the level clock, scene queries, player input and all 11 property types. |
-| [Object and component members](Objects.md) | Handles, transforms, Lines, cameras, lights, particle systems and animation conflicts. |
-| [Actions and HUD](Commands.md) | Queue gameplay actions, broadcast a channel and draw on the composed camera image. |
-| [Helpers and value types](Helpers.md) | Available Lua functions, math, strings, vectors, quaternions and colors. |
-| [Crown restores](Checkpoints.md) | What survives Retry, how to rewind history and how Restart differs. |
-| [Limits and diagnostics](Limits.md) | Validation, local approval, language restrictions, budgets and error recovery. |
-| [Script Lab](ScriptLab.md) | A sample level with a relay, lights, particles, HUD and a Crown rewind test. |
+| [Scripting Mechanics](Mechanics.md) | Follow a callback from an event to a visible change. |
+| [Context](Context.md) | Read the current time, scene, player input and attachment properties. |
+| [Callbacks](Lifecycle.md) | Look up callback arguments, recipients and permissions. |
+| [Objects and Members](Objects.md) | Find the fields available on a specific object and check which ones can change. |
+| [Actions and Draw](Commands.md) | Queue gameplay commands or draw an overlay. |
+| [Lua Helpers](Helpers.md) | Check available functions, math, vectors, rotations and colors. |
 
-### Find a member quickly
+Search by the identifier from your code, including its capitalization when you copy it back into Lua. A **?** after a type means the result may be `nil`. After an argument name it marks an optional argument. **R** means read-only and **RW** means writable in a callback that permits changes.
 
-Search within a page using the exact English identifier. For example, follow [`OnLineTurn`](Lifecycle.md) to count successful turns, [`ctx.actions:requestTurn`](Commands.md) to request a turn, or [`obj.line.nextWay`](Objects.md) to change the next direction. A request and a completed turn are separate events.
+## Before running a script
+
+Review the source and attachments before granting permission. **Validate** checks syntax. **Playtest** asks for approval before running scripts. The editor's Preview leaves scripts idle. The [execution limits](Limits.md) give a script a budget but cannot prevent every freeze or crash.

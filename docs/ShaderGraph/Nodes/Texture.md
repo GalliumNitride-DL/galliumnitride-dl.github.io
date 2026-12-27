@@ -1,10 +1,8 @@
 # Texture
 
-[All nodes](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
+[Node Library](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
 
-The equations are HLSL-style pseudocode. Expand an example to see actual instructions for the entire wiring, including any conversion nodes. Results depend on connections and constants.
-
-[Sample Texture 2D](#sampleTexture) / [Texture Size](#textureSize) / [Scene Depth](#sceneDepth) / [Scene Normal](#sceneNormal) / [Scene Position](#scenePosition) / [Screen Texel Size](#screenTexelSize) / [Sample Input](#sampleInput) / [Input Size](#inputSize)
+Sample an image or read its dimensions. For a Screen Filter, distinguish the previous pass's color from the camera's opaque scene buffers.
 
 <a id="sampleTexture"></a>
 
@@ -13,6 +11,10 @@ The equations are HLSL-style pseudocode. Expand an example to see actual instruc
 `sampleTexture` | Lit / Screen Filter | Fragment
 
 Samples a Texture 2D property at mip level zero.
+
+![Bilinear sampling halfway between all four texel centers gives the average of their values.](/media/shader-graph/sampleTexture.svg)
+
+_Bilinear sampling halfway between all four texel centers gives the average of their values._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -59,6 +61,10 @@ BaseColor = R0
 `textureSize` | Lit / Screen Filter | Fragment
 
 Returns image dimensions and their reciprocals.
+
+![A texture four pixels wide and two high has texel steps of 0.25 and 0.5.](/media/shader-graph/textureSize.svg)
+
+_A texture four pixels wide and two high has texel steps of 0.25 and 0.5._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -198,6 +204,10 @@ BaseColor = R0
 
 Reconstructs a world point from camera depth and projection.
 
+![A visible surface sample and its depth identify a point on the camera ray in world space.](/media/shader-graph/scenePosition.svg)
+
+_A visible surface sample and its depth identify a point on the camera ray in world space._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | In | UV | `uv` | Vector2 | Screen Position |
@@ -240,6 +250,10 @@ BaseColor = R0
 
 Returns the screen input's pixel step in normalized coordinates.
 
+![One pixel right on this eight-column screen adds 0.125 to X and zero to Y.](/media/shader-graph/screenTexelSize.svg)
+
+_One pixel right on this eight-column screen adds 0.125 to X and zero to Y._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | Out | Out | `out` | Vector2 | — |
@@ -280,6 +294,10 @@ BaseColor = R0
 `sampleInput` | Screen Filter | Fragment
 
 Reads the image entering this effect in the post-processing stack.
+
+![Inserting One Minus after Sample Input inverts the previous effect's color.](/media/shader-graph/sampleInput.svg)
+
+_Inserting One Minus after Sample Input inverts the previous effect's color._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -323,6 +341,10 @@ BaseColor = R0
 `inputSize` | Screen Filter | Fragment
 
 Reports the width and height of the previous pass and their reciprocals.
+
+![An image eight pixels wide and four high has an aspect ratio of two and a texel height of 0.25.](/media/shader-graph/inputSize.svg)
+
+_An image eight pixels wide and four high has an aspect ratio of two and a texel height of 0.25._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|

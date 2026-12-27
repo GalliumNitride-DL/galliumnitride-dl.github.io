@@ -1,10 +1,8 @@
 # Range
 
-[All nodes](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
+[Node Library](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
 
-The equations are HLSL-style pseudocode. Expand an example to see actual instructions for the entire wiring, including any conversion nodes. Results depend on connections and constants.
-
-[Minimum](#minimum) / [Maximum](#maximum) / [Clamp](#clamp) / [Saturate](#saturate) / [Lerp](#lerp) / [Step](#step) / [Smoothstep](#smoothstep) / [Remap](#remap)
+Limit, remap and blend values. Clamp stops at the ends of a range. Remap can extrapolate beyond them.
 
 <a id="minimum"></a>
 
@@ -13,6 +11,10 @@ The equations are HLSL-style pseudocode. Expand an example to see actual instruc
 `minimum` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Takes the smaller value in each lane.
+
+![Values above 0.5 flatten at the ceiling. Lower values pass through.](/media/shader-graph/minimum.svg)
+
+_Values above 0.5 flatten at the ceiling. Lower values pass through._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -56,6 +58,10 @@ Metallic = R0
 
 Takes the larger value in each lane.
 
+![Values below 0.5 rise to the floor. Higher values pass through.](/media/shader-graph/maximum.svg)
+
+_Values below 0.5 rise to the floor. Higher values pass through._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | In | A | `a` | Dynamic | `0` |
@@ -97,6 +103,10 @@ Metallic = R0
 `clamp` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Limits values between two endpoints, sorting reversed bounds.
+
+![The ramp stays between 0.2 and 0.8. Only the middle changes.](/media/shader-graph/clamp.svg)
+
+_The ramp stays between 0.2 and 0.8. Only the middle changes._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -181,6 +191,10 @@ Metallic = R0
 `lerp` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Mixes A and B with a scalar or matching numeric mask.
+
+![Mixing the two endpoints at T = 0.5 gives equal red and blue values.](/media/shader-graph/lerp.svg)
+
+_Mixing the two endpoints at T = 0.5 gives equal red and blue values._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|

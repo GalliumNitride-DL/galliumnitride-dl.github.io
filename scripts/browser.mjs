@@ -13,7 +13,7 @@ fs.mkdirSync('.work/shots', {recursive:true});
 const errors = [];
 try {
   const page = await browser.newPage({baseURL:root, viewport:{width:1440,height:940}});
-  page.setDefaultTimeout(7000);
+  page.setDefaultTimeout(15000);
   page.on('pageerror', e=>errors.push(e.message));
   page.on('response', r=>{ if(r.status()>=400) errors.push(r.status()+' '+r.url()); });
   async function visit(url,name,width=1440,height=940) {
@@ -40,13 +40,24 @@ try {
   await page.locator('.query-results a').first().waitFor();
   await input.press('Enter');
   await page.waitForURL('**/zh-Hans/shader-graph/nodes/texture/#sceneDepth');
+  await visit('/guide/beginner/','lessons');
+  const nav = page.locator('.navbar__items--left a.navbar__link, .navbar__items:not(.navbar__items--right) > a.navbar__link');
+  assert.deepEqual(await nav.allTextContents(),['Manual','Shader Reference','Scripting Reference','MCP']);
+  await page.locator('article a[href$="/guide/start/"]').first().click();
+  await page.waitForURL('**/guide/start/');
   await visit('/guide/start/','guide');
+  await visit('/guide/beginner/pyramid/','pyramid');
+  const lessonDownload = page.waitForEvent('download');
+  await page.locator('article a[href$="04-first-light.dlfclevel"]').click();
+  assert.equal((await lessonDownload).suggestedFilename(),'04-first-light.dlfclevel');
+  await visit('/guide/line/','line');
+  await page.locator('article img[src$="road.png"]').first().waitFor({state:'attached'});
   await page.keyboard.press('Control+k');
   await input.fill('OnRespawn');
   await page.locator('.query-results a').first().waitFor();
   await input.press('Enter');
-  await page.waitForURL('**/scripting/lifecycle/#ref-OnRespawn');
-  await page.locator('#ref-OnRespawn').waitFor({state:'attached'});
+  await page.waitForURL('**/scripting/callbacks/on-respawn/');
+  await page.getByRole('heading',{name:'OnRespawn',exact:true,level:1}).waitFor();
   await page.keyboard.press('Control+k');
   await input.fill('transform.localPosition');
   await page.locator('.query-results a').first().waitFor();
@@ -73,7 +84,16 @@ try {
   await page.locator('.navbar-sidebar .menu__link').first().waitFor();
   await visit('/zh-Hans/guide/start/','zh-mobile',390,844);
   await visit('/scripting/lifecycle/','lua-mobile',390,844);
+  await visit('/guide/beginner/','manual-mobile',390,844);
+  await visit('/guide/beginner/pyramid/','gate-mobile',390,844);
+  await visit('/scripting/callbacks/on-respawn/','callback');
+  await visit('/guide/samples/','labs');
+  await visit('/mcp/workflow/','workflow');
+  await visit('/shader-graph/nodes/','library');
   await visit('/shader-graph/nodes/range/#remap','remap',1366,800);
+  await page.locator('.theme-doc-sidebar-menu').getByText('Node Library',{exact:true}).waitFor();
+  assert.equal(await page.locator('.theme-doc-sidebar-menu a[href*="#remap"]').count(),0);
+  await page.locator('.table-of-contents a[href="#remap"]').first().waitFor();
   assert.deepEqual(errors,[]);
   console.log('Navigation, local search, compiler listings, sample downloads and narrow layouts passed.');
 } finally {await browser.close()}

@@ -1,10 +1,8 @@
 # Color
 
-[All nodes](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
+[Node Library](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
 
-The equations are HLSL-style pseudocode. Expand an example to see actual instructions for the entire wiring, including any conversion nodes. Results depend on connections and constants.
-
-[Vector to Color](#asColor) / [Color to Vector](#asVector) / [Grayscale](#grayscale) / [Saturation](#saturation) / [Contrast](#contrast)
+Convert between RGB and numeric vectors or adjust image contrast and saturation. Opacity travels on a separate Alpha wire.
 
 <a id="asColor"></a>
 
@@ -13,6 +11,10 @@ The equations are HLSL-style pseudocode. Expand an example to see actual instruc
 `asColor` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Reinterprets a Vector3 as RGB without changing its components.
+
+![A numeric triple becomes an RGB value. All three numbers stay the same.](/media/shader-graph/asColor.svg)
+
+_A numeric triple becomes an RGB value. All three numbers stay the same._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -50,6 +52,10 @@ BaseColor = NormalWS
 `asVector` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Makes color channels available to numeric vector operations.
+
+![Each channel becomes a component available for vector operations.](/media/shader-graph/asVector.svg)
+
+_Each channel becomes a component available for vector operations._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -89,6 +95,10 @@ Metallic = R0
 `grayscale` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Converts RGB to one weighted brightness value.
+
+![For equally intense primary colors, green contributes the most to grayscale.](/media/shader-graph/grayscale.svg)
+
+_For equally intense primary colors, green contributes the most to grayscale._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -130,6 +140,10 @@ Metallic = R0
 `saturation` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Mixes weighted grayscale and the source color.
+
+![The same orange moves from its weighted gray to full color.](/media/shader-graph/saturation.svg)
+
+_The same orange moves from its weighted gray to full color._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -174,6 +188,10 @@ BaseColor = R0
 `contrast` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Scales the distance of each channel from midgray.
+
+![At zero contrast every channel is 0.5. Increasing contrast restores the channel differences.](/media/shader-graph/contrast.svg)
+
+_At zero contrast every channel is 0.5. Increasing contrast restores the channel differences._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|

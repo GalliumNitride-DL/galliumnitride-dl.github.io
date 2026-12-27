@@ -1,10 +1,8 @@
 # Derivative
 
-[All nodes](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
+[Node Library](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
 
-The equations are HLSL-style pseudocode. Expand an example to see actual instructions for the entire wiring, including any conversion nodes. Results depend on connections and constants.
-
-[DDX](#ddx) / [DDY](#ddy) / [Fwidth](#fwidth)
+Measure changes between neighboring fragments for edge detection and smoothing. Derivatives run in the fragment stage and cannot be nested.
 
 <a id="ddx"></a>
 
@@ -13,6 +11,10 @@ The equations are HLSL-style pseudocode. Expand an example to see actual instruc
 `ddx` | Lit / Screen Filter | Fragment
 
 Estimates signed change between neighboring fragments along screen X.
+
+![Across this pixel pair the input increases by 0.3. DDX measures the difference along screen X.](/media/shader-graph/ddx.svg)
+
+_Across this pixel pair the input increases by 0.3. DDX measures the difference along screen X._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -52,6 +54,10 @@ Metallic = R0
 `ddy` | Lit / Screen Filter | Fragment
 
 Estimates signed change between neighboring fragments along screen Y.
+
+![For the marked pair the change is 0.1 along Y. Its sign depends on the input gradient and screen convention.](/media/shader-graph/ddy.svg)
+
+_For the marked pair the change is 0.1 along Y. Its sign depends on the input gradient and screen convention._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|

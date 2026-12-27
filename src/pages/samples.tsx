@@ -7,7 +7,7 @@ export default function Samples() {
   const cn = useChinese();
   const title = cn?'示例关卡':'Sample levels';
   const intro = cn?'下载关卡包，在编辑器中选择「文件 → 打开关卡包」。修改前请先另存副本。':
-    'Download a bundle and open it with File → Open Bundle in DLFC 0.5. Use Save As to experiment on your own copy.';
+    'Download a bundle and open it with File → Open Bundle in DLFC 0.5. Choose Save as Bundle and give your copy a new name before editing.';
   return <Layout title={title} description={intro}>
     <main className="samples-page frame"><div className="eyebrow"><span className="eyeline"/>DLFC UGC <span className="alpha">ALPHA 0.5</span></div>
       <h1>{title}</h1><p>{intro}</p>

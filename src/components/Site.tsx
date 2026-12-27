@@ -26,8 +26,8 @@ export function Icon({name, size=20}:{name:keyof typeof lines,size?:number}) {
 }
 const labs = [
   ['Shader Lab', 'Shader Lab.png','/guide/shader-lab/', 'Blend two normal maps, light a glass shell, and filter the scene by depth.', '混合两层法线贴图，制作玻璃外壳，再按场景深度调色。'],
-  ['Particle Lab', 'Particle Lab.png','/guide/particles/', 'Explore bursts, collisions, and a force field across three particle displays.', '通过三组粒子展示，探索爆发、碰撞和力场。'],
-  ['Model Lab', 'Model Lab Scene.png','/guide/models/', 'Inspect a single FBX model in two poses with shared materials.', '查看同一 FBX 模型如何复用材质，并为两组实例设置不同姿态。'],
+  ['Particle Lab', 'Particle Lab.png','/guide/samples/particle/', 'Explore bursts, collisions, and a force field across three particle displays.', '通过三组粒子展示，探索爆发、碰撞和力场。'],
+  ['Model Lab', 'Model Lab Scene.png','/guide/samples/model/', 'Inspect a single FBX model in two poses with shared materials.', '查看同一 FBX 模型如何复用材质，并为两组实例设置不同姿态。'],
   ['Script Lab','', '/scripting/script-lab/', 'Follow three signals to a moving bridge and rewind to a Crown.', '跟踪三次信号如何升起桥梁，再回到皇冠存档点。'],
 ];
 export function Gallery({compact=false}:{compact?:boolean}) {
@@ -52,6 +52,6 @@ export function Foot() {
   return <footer className="foot"><div className="frame">
     <span>DLFC UGC <b>/</b> Alpha 0.5</span>
     <Link to="/guide/files/">{cn?'保存与兼容性':'Saving and compatibility'}</Link>
-    <Link to="/automation/">{cn?'智能体技能':'Agent skills'}</Link>
+    <Link to="/mcp/skills/">{cn?'智能体技能':'Agent skills'}</Link>
   </div></footer>;
 }

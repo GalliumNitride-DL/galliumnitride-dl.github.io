@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="256" viewBox="0 0 700 256">
+  <title>Mix the current effect image with its inverse</title>
+  <desc>Sample Input RGB supplies A and a One Minus branch for B. Amount controls T. Lerp feeds Base Color.</desc>
+  <rect width="700" height="256" rx="8" fill="#111c27"/>
+  <g stroke="#415c73" fill="#192b3b">
+    <rect x="22" y="25" width="140" height="68" rx="5"/>
+    <rect x="219" y="95" width="125" height="68" rx="5"/>
+    <rect x="219" y="178" width="125" height="60" rx="5"/>
+    <rect x="405" y="25" width="101" height="154" rx="5"/>
+    <rect x="562" y="25" width="116" height="68" rx="5"/>
+  </g>
+  <path stroke="#415c73" d="M22 56H162 M219 126H344 M219 208H344 M405 56H506 M562 56H678"/>
+  <g fill="#e9f6ff" font-family="Ubuntu, Segoe UI, sans-serif" font-size="16">
+    <g font-weight="bold"><text x="32" y="47">Sample Input</text><text x="229" y="117">One Minus</text><text x="229" y="199">Amount</text><text x="416" y="47">Lerp</text><text x="574" y="47">Output</text></g>
+    <text x="115" y="81">RGB</text>
+    <text x="232" y="151">In</text><text x="304" y="151">Out</text>
+    <text x="304" y="229">Out</text>
+    <text x="417" y="81">A</text><text x="417" y="122">B</text><text x="417" y="162">T</text><text x="464" y="81">Out</text>
+    <text x="574" y="81">Base Color</text>
+  </g>
+  <g fill="none" stroke-width="2.4">
+    <path stroke="#f4bf74" d="M162 75H405 M162 75C200 75 178 145 219 145 M344 145C376 145 369 116 405 116 M506 75H562"/>
+    <path stroke="#64dfec" d="M344 223C390 223 364 156 405 156"/>
+  </g>
+  <g fill="#f4bf74">
+    <rect x="157" y="70" width="10" height="10"/><rect x="214" y="140" width="10" height="10"/><rect x="339" y="140" width="10" height="10"/>
+    <rect x="400" y="70" width="10" height="10"/><rect x="400" y="111" width="10" height="10"/><rect x="501" y="70" width="10" height="10"/><rect x="557" y="70" width="10" height="10"/>
+  </g>
+  <g fill="#64dfec"><circle cx="344" cy="223" r="5"/><circle cx="405" cy="156" r="5"/></g>
+</svg>

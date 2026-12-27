@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="168" viewBox="0 0 432 168">
+<title>Positive angles run counterclockwise from +X. Directions just above and below −X meet at a seam.</title>
+<rect x="0" y="0" width="432" height="168" rx="7" fill="#111c27"/>
+<path d="M105 84L327 84" stroke="#40576b" stroke-width="1.3"/>
+<path d="M216 25L216 143" stroke="#40576b" stroke-width="1.3"/>
+<path d="M216 84L120 62" stroke="#6fe5ed" stroke-width="2.6"/><path d="M120 62L128.732 59.8194" stroke="#6fe5ed" stroke-width="2.6"/><path d="M120 62L126.911 67.7654" stroke="#6fe5ed" stroke-width="2.6"/>
+<path d="M216 84L120 106" stroke="#ffcb78" stroke-width="2.6"/><path d="M120 106L126.911 100.235" stroke="#ffcb78" stroke-width="2.6"/><path d="M120 106L128.732 108.181" stroke="#ffcb78" stroke-width="2.6"/>
+<text x="85" y="57" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#6fe5ed">+2.92</text>
+<text x="85" y="114" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#ffcb78">−2.92</text>
+<text x="344" y="89" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">0</text>
+<text x="216" y="19" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">π/2</text>
+<text x="216" y="157" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">−π/2</text>
+</svg>

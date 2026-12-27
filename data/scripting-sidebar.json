@@ -1,0 +1,121 @@
+[
+  "scripting",
+  {
+    "type": "category",
+    "label": "Scripting Mechanics",
+    "link": {
+      "type": "doc",
+      "id": "scripting-mechanics"
+    },
+    "items": [
+      "scripting-basics",
+      "scripting-order",
+      "scripting-access",
+      "scripting-performance",
+      "scripting-attachments",
+      "scripting-examples",
+      "scripting-workshop",
+      "scripting-limits"
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Context",
+    "link": {
+      "type": "doc",
+      "id": "scripting-context"
+    },
+    "items": [
+      "scripting-context-attachment",
+      "scripting-context-level",
+      "scripting-context-player",
+      "scripting-context-properties"
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Callbacks",
+    "link": {
+      "type": "doc",
+      "id": "scripting-lifecycle"
+    },
+    "items": [
+      "scripting-callbacks-on-load",
+      "scripting-callbacks-on-restart",
+      "scripting-callbacks-on-player-action",
+      "scripting-callbacks-on-game-start",
+      "scripting-callbacks-on-line-turn",
+      "scripting-callbacks-on-enter-ground",
+      "scripting-callbacks-on-exit-ground",
+      "scripting-callbacks-on-teleport",
+      "scripting-callbacks-on-line-die",
+      "scripting-callbacks-on-trigger",
+      "scripting-callbacks-on-broadcast",
+      "scripting-callbacks-on-diamond-pick",
+      "scripting-callbacks-on-checkpoint-pick",
+      "scripting-callbacks-on-checkpoint-changed",
+      "scripting-callbacks-on-respawn",
+      "scripting-callbacks-on-continue",
+      "scripting-callbacks-on-pause-changed",
+      "scripting-callbacks-on-finish",
+      "scripting-callbacks-update",
+      "scripting-callbacks-on-render",
+      "scripting-callbacks-on-unload",
+      "scripting-checkpoints"
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Objects and Members",
+    "link": {
+      "type": "doc",
+      "id": "scripting-objects"
+    },
+    "items": [
+      "scripting-members-common",
+      "scripting-members-empty",
+      "scripting-members-mesh",
+      "scripting-members-sprite",
+      "scripting-members-text",
+      "scripting-members-light",
+      "scripting-members-water",
+      "scripting-members-particle-system",
+      "scripting-members-particle-force-field",
+      "scripting-members-line",
+      "scripting-members-trigger",
+      "scripting-members-crown",
+      "scripting-members-crown-icon",
+      "scripting-members-diamond",
+      "scripting-members-follow-camera",
+      "scripting-members-keyframe-camera"
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Actions and Draw",
+    "link": {
+      "type": "doc",
+      "id": "scripting-commands"
+    },
+    "items": [
+      "scripting-commands-actions",
+      "scripting-commands-draw"
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Lua Helpers",
+    "link": {
+      "type": "doc",
+      "id": "scripting-helpers"
+    },
+    "items": [
+      "scripting-values-basic",
+      "scripting-values-string",
+      "scripting-values-math",
+      "scripting-values-vector3",
+      "scripting-values-quaternion",
+      "scripting-values-color"
+    ]
+  }
+]

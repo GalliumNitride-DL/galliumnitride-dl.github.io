@@ -1,10 +1,10 @@
-# Context and script properties
+# Context
 
-[Lua API](README.md) / [Creator guide](../README.md)
+Use [Attachment and time](Context/Attachment.md) to identify who is running. Check [Level and scene](Context/Level.md) for state queries, [Player input](Context/Player.md) for recent actions or [Script properties](Context/Properties.md) for your own fields.
 
 DLFC calls your functions with `ctx`. Read current values inside the callback. Use `ctx.log(value)` with a period, and `ctx.scene:find(id)`, `ctx.actions:…` and `ctx.draw:…` with a colon. The colon supplies the receiver as the first argument.
 
-## Context
+## Context members
 
 All context entries are read-only. A returned object can expose writable members. A trailing `?` means the value may be `nil`.
 
@@ -53,4 +53,4 @@ Each attachment uses its override or inherits the asset default. Successful assi
 
 A required reference must be assigned. A nonempty reference must resolve even if optional. Channel names are case-sensitive and limited to 256 UTF-16 units. Empty or whitespace-only channels do not connect. A required channel must be nonblank. The broadcast rename command updates declared fields only.
 
-[Object members](Objects.md) / [Value constructors](Helpers.md) / [Attachment workflow](../Scripting.md)
+[Object members](Objects.md) / [Value constructors](Helpers.md) / [Attachment workflow](Attachments.md)

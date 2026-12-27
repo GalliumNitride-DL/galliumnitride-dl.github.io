@@ -22,6 +22,27 @@ function route(file) {
   if (file === 'MCP/README.md') return 'automation';
   return file.replace(/\/README\.md$|\.md$/,'').replace(/([a-z])([A-Z])/g,'$1-$2').toLowerCase();
 }
+// The old opening lesson teaches a different project. Keep those translations on disk
+// for the translator and present one coherent First Light sequence in the meantime.
+const pendingRevision = new Set(['README.md', 'Guide/start.md', 'Scripting.md']);
+const englishFallback = f => pendingRevision.has(f) || read(zh+'/'+f).includes('<!-- use-English -->');
+// Temporary English pages can link to sections on pages that are already translated.
+// Keep deep links in the reader's locale until these placeholders have their own links.
+const translatedHeadings = new Map(Object.entries({
+  'move-the-camera-independently':'让相机独立运动',
+  'read-depth-and-normals-in-a-screen-filter':'在屏幕滤镜中读取深度和法线',
+  'see-farther-in-the-viewport':'调整视图可见距离',
+  'before-sending-a-level':'分享前的检查',
+  'playback-and-limits':'播放和限制',
+  'record-edits':'录制修改',
+  'give-a-mesh-several-materials':'为同一个网格分配多种材质',
+  'make-a-burst-of-sparks':'制作火花',
+  'tangents-and-undo':'切线与撤销',
+  'check-a-crown-rewind':'检查皇冠复活',
+  'preview-timing':'预览时间轴',
+  'your-first-agent-workflow':'示例',
+  'count-successful-turns-across-retries':'统计复活后仍有效的转向'
+}));
 const files = list('docs');
 const ids = new Map(files.map(f=> [f, route(f).replaceAll('/','-')]));
 if (new Set(ids.values()).size !== files.length) throw Error('Duplicate page ID');
@@ -41,13 +62,13 @@ for (const [lang, dir] of [['en', 'docs'], ['zh-Hans',zh]]) {
     }
     const sidebarPath = 'i18n/'+lang+'/docusaurus-plugin-content-docs/current.json';
     const sidebarMessages = JSON.parse(read(sidebarPath));
-    const nodeNames = JSON.parse(read('data/locales/'+lang+'.json'));
-    const catalog = JSON.parse(read('data/graph-catalog.json'));
-    for (const node of catalog.nodes) if (nodeNames['graph.node.'+node.kind]) sidebarMessages['sidebar.shaderGraph.link.'+node.name] = {message:nodeNames['graph.node.'+node.kind]};
+    // Node headings are in the page outline. Only category pages belong in the sidebar.
     write(stage+'/'+sidebarPath, JSON.stringify(sidebarMessages, null, 2)+'\n');
   }
   for (const f of files) {
-    const raw = read(dir+'/'+f);
+    const translated = read(dir+'/'+f);
+    const fallback = lang !== 'en' && englishFallback(f);
+    const raw = fallback ? read('docs/'+f).replace(/^(# .+)$/m, '$1\n\n> 本页正在翻译中，暂时显示英文内容。') : translated;
     const id = ids.get(f), url = '/'+route(f)+'/';
     const title = plain(raw.match(/^# (.+)$/m)?.[1] ?? '');
     if (!title) throw Error('Missing title in '+f);
@@ -76,7 +97,7 @@ for (const [lang, dir] of [['en', 'docs'], ['zh-Hans',zh]]) {
       // Index named rows separately so a lookup lands on the declaration, even in a long table.
       const row = f==='Guide/properties.md'
         ? line.match(/^\| [^|]+ \| `([^`]+)` \|/)
-        : /^(Scripting\/(Commands|Context|Lifecycle|Objects|Helpers)|MCP\/README)\.md$/.test(f)
+        : /^(Scripting\/(Commands|Context|Lifecycle|Objects|Helpers)|MCP\/(README|Tools))\.md$/.test(f)
           ? line.match(/^\| `([^`]+)` \|/) : null;
       if(row) {
         const symbol=row[1].split('(')[0].trim();
@@ -87,6 +108,9 @@ for (const [lang, dir] of [['en', 'docs'], ['zh-Hans',zh]]) {
           line=line.replace(/^\| /,'| <a id="'+anchor+'"></a>');
         }
       }
+      // Let a reader inspect small UI labels at the original resolution, also on touch.
+      const image = line.match(/^!\[.*?\]\((\/[^)]+\.(?:png|jpg|svg))\)$/i);
+      if (image) line = '[' + line + '](' + image[1] + ')';
       return line.replace(/\]\(([^)\n]+)\)/g,(match, link)=>{
         if (/^(?:#|[a-z]+:)/i.test(link)) return match;
         const [file, hash] = link.split('#');
@@ -98,7 +122,9 @@ for (const [lang, dir] of [['en', 'docs'], ['zh-Hans',zh]]) {
         const relative = path.posix.normalize(path.posix.join(path.posix.dirname(f),decodeURIComponent(file)));
         const to = ids.get(relative);
         if (!to) throw Error('Unknown relative target '+link+' in '+f);
-        return '](./'+to+'.md'+(hash?'#'+hash:'')+')';
+        const anchor = fallback && hash && !englishFallback(relative)
+          ? translatedHeadings.get(hash) ?? hash : hash;
+        return '](./'+to+'.md'+(anchor?'#'+anchor:'')+')';
       });
     }).join('\n');
     const summary = raw.split(/\n\n+/).map(s=>s.trim()).find(s=>s.length>45 && /^[\p{L}]/u.test(s) && !s.includes('\n'));

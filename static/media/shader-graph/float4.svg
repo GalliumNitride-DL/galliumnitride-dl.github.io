@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="168" viewBox="0 0 432 168">
+<title>A fourth component is an independent number. Route W to Alpha explicitly to use it as opacity.</title>
+<rect x="0" y="0" width="432" height="168" rx="7" fill="#111c27"/>
+<text x="92" y="24" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">Vector4</text>
+<text x="340" y="24" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">After Split</text>
+<rect x="22" y="38.5" width="140" height="24" rx="4" fill="#203244"/>
+<rect x="270" y="38.5" width="140" height="24" rx="4" fill="#203244"/>
+<text x="92" y="55.5" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#fa9ea5">X = 1</text>
+<text x="340" y="55.5" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#fa9ea5">Red</text>
+<path d="M172 50.5L260 50.5" stroke="#fa9ea5" stroke-width="2.6"/><path d="M260 50.5L251.976 54.576" stroke="#fa9ea5" stroke-width="2.6"/><path d="M260 50.5L251.976 46.424" stroke="#fa9ea5" stroke-width="2.6"/>
+<rect x="22" y="67.5" width="140" height="24" rx="4" fill="#203244"/>
+<rect x="270" y="67.5" width="140" height="24" rx="4" fill="#203244"/>
+<text x="92" y="84.5" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#6fe5ed">Y = 0.5</text>
+<text x="340" y="84.5" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#6fe5ed">Green</text>
+<path d="M172 79.5L260 79.5" stroke="#6fe5ed" stroke-width="2.6"/><path d="M260 79.5L251.976 83.576" stroke="#6fe5ed" stroke-width="2.6"/><path d="M260 79.5L251.976 75.424" stroke="#6fe5ed" stroke-width="2.6"/>
+<rect x="22" y="96.5" width="140" height="24" rx="4" fill="#203244"/>
+<rect x="270" y="96.5" width="140" height="24" rx="4" fill="#203244"/>
+<text x="92" y="113.5" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#ffcb78">Z = 0</text>
+<text x="340" y="113.5" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#ffcb78">Blue</text>
+<path d="M172 108.5L260 108.5" stroke="#ffcb78" stroke-width="2.6"/><path d="M260 108.5L251.976 112.576" stroke="#ffcb78" stroke-width="2.6"/><path d="M260 108.5L251.976 104.424" stroke="#ffcb78" stroke-width="2.6"/>
+<rect x="22" y="125.5" width="140" height="24" rx="4" fill="#203244"/>
+<rect x="270" y="125.5" width="140" height="24" rx="4" fill="#203244"/>
+<text x="92" y="142.5" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">W = 0.7</text>
+<text x="340" y="142.5" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">Alpha</text>
+<path d="M172 137.5L260 137.5" stroke="#e7f1fa" stroke-width="2.6"/><path d="M260 137.5L251.976 141.576" stroke="#e7f1fa" stroke-width="2.6"/><path d="M260 137.5L251.976 133.424" stroke="#e7f1fa" stroke-width="2.6"/>
+<path d="M14 42L14 146" stroke="#ffcb78" stroke-width="2"/>
+<path d="M14 42L19 42" stroke="#ffcb78" stroke-width="2"/>
+<path d="M14 146L19 146" stroke="#ffcb78" stroke-width="2"/>
+</svg>

@@ -1,10 +1,8 @@
 # Procedural
 
-[All nodes](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
+[Node Library](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
 
-The equations are HLSL-style pseudocode. Expand an example to see actual instructions for the entire wiring, including any conversion nodes. Results depend on connections and constants.
-
-[Wave 01](#wave01) / [Gradient](#gradient) / [Checkerboard](#checkerboard) / [Hash](#hash) / [Value Noise](#noise)
+Generate a repeating pattern, mask or gradient without an image asset. Feed UV into a procedural node to vary it across a surface.
 
 <a id="wave01"></a>
 

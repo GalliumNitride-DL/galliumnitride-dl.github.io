@@ -1,12 +1,26 @@
-# Shader nodes
+# Node Library
 
-[Shader Graph](../README.md) | [Types](../Types.md) | [Reading instructions](../Performance.md)
+[Shader Reference](../README.md) | [Port types](../Types.md) | [Compiler output](../Performance.md)
 
-Find any of the 92 definitions by display name or stable key. Property is created from the sidebar and Output is fixed. Filter availability is shown per row.
+Choose a category, then pick a node in the page outline. For a direct lookup, search any of the 92 nodes by name or stable key. Graph and Stage show where the editor accepts the node.
 
-Node examples include the full compiler listing for one small graph. The [source graphs](/data/graph-examples.json) are indexed by the same keys. Formulas are HLSL-style pseudocode. See [numeric conventions](../Types.md) for helpers and limits.
+The figures illustrate individual operations. Expand a listing to see the actual wiring and instructions for a separate test graph. The [source graph collection](/data/graph-examples.json) uses the same keys. Node formulas use [shader-style pseudocode](../Types.md#numeric-conventions).
 
-[Input (11)](Input.md) / [Geometry (12)](Geometry.md) / [Math (20)](Math.md) / [Range (8)](Range.md) / [Trigonometry (5)](Trigonometry.md) / [Logic (2)](Logic.md) / [Vector (7)](Vector.md) / [Color (5)](Color.md) / [Texture (8)](Texture.md) / [UV (5)](UV.md) / [Procedural (5)](Procedural.md) / [Derivative (3)](Derivative.md) / [Output (1)](Output.md)
+| Category | What it does |
+|---|---|
+| [Input (11)](Input.md) | Supply constants, parameters, texture coordinates and the level clock. |
+| [Geometry (12)](Geometry.md) | Read positions, directions and normals. |
+| [Math (20)](Math.md) | Calculate each component independently. |
+| [Range (8)](Range.md) | Limit, remap and blend values. |
+| [Trigonometry (5)](Trigonometry.md) | Convert between angles and circular motion. |
+| [Logic (2)](Logic.md) | Turn a comparison into a numeric mask or choose between two values. |
+| [Vector (7)](Vector.md) | Pack, unpack and measure vectors. |
+| [Color (5)](Color.md) | Convert between RGB and numeric vectors or adjust image contrast and saturation. |
+| [Texture (8)](Texture.md) | Sample an image or read its dimensions. |
+| [UV (5)](UV.md) | Transform texture coordinates before sampling. |
+| [Procedural (5)](Procedural.md) | Generate a repeating pattern, mask or gradient without an image asset. |
+| [Derivative (3)](Derivative.md) | Measure changes between neighboring fragments for edge detection and smoothing. |
+| [Output (1)](Output.md) | Route values to the fixed destinations of a Lit material or a Screen Filter. |
 
 ## Input
 

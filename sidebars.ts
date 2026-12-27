@@ -1,10 +1,40 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+import advanced from './data/advanced-sidebar.json';
+import scripting from './data/scripting-sidebar.json';
 import catalog from './data/graph-catalog.json';
 
-const nodeCategories = ['Input', 'Geometry', 'Math', 'Range', 'Trigonometry', 'Logic', 'Vector', 'Color', 'Texture', 'UV', 'Procedural', 'Derivative', 'Output'];
-const nodeSections = nodeCategories.map((category) => ({type: 'category' as const, label: category, link: {type: 'doc' as const, id: `shader-graph-nodes-${category.toLowerCase()}`}, items: catalog.nodes.filter((node) => node.category.toLowerCase() === category.toLowerCase()).map((node) => ({type: 'link' as const, label: node.name, href: `/shader-graph/nodes/${category.toLowerCase()}/#${node.kind}`}))}));
-const creator = [{type: 'category' as const, label: 'Start here', collapsed: false, items: ['guide', 'guide-start']}, {type: 'category' as const, label: 'Reference', items: ['guide-objects', 'guide-interface', 'guide-editor', 'guide-touch', 'guide-files', 'guide-models', 'guide-materials', 'guide-water', 'guide-particles', 'guide-post-processing', 'guide-shader-lab', 'guide-keyframes', 'guide-curves', 'guide-checkpoints', 'guide-properties']}];
-const shaderGraph = ['shader-graph', 'shader-graph-examples', 'shader-graph-types', 'shader-graph-performance', 'shader-graph-nodes', ...nodeSections];
-const scripting = ['scripting', 'scripting-first-script', 'scripting-examples', 'scripting-script-lab', 'scripting-lifecycle', 'scripting-context', 'scripting-objects', 'scripting-commands', 'scripting-helpers', 'scripting-checkpoints', 'scripting-limits'];
-const sidebars: SidebarsConfig = {creator, shaderGraph, scripting, automation: ['automation']};
+// A category title opens its own overview. The arrow only expands the branch.
+type Items = Exclude<SidebarsConfig[string], Record<string,unknown>>;
+const section = (label:string, id:string, items:Items, collapsed=true) => ({
+  type:'category' as const, label, link:{type:'doc' as const, id}, items, collapsed,
+});
+const categories = ['Input','Geometry','Math','Range','Trigonometry','Logic','Vector','Color',
+  'Texture','UV','Procedural','Derivative','Output'];
+const known = new Set(catalog.nodes.map(n=>n.category.toLowerCase()));
+if (categories.length!==known.size || categories.some(c=>!known.has(c.toLowerCase())))
+  throw Error('Update the Node Library categories to match the exported catalog.');
+
+const sidebars: SidebarsConfig = {
+  creator: [
+    'guide',
+    section('Get Started','guide-beginner',[
+      'guide-beginner-about','guide-start','guide-beginner-objects',
+      'guide-beginner-animation','guide-beginner-pyramid','guide-beginner-next',
+    ],false),
+    section('Advanced Topics','guide-advanced',advanced as Items),
+    section('Sample Levels','guide-samples',[
+      'guide-samples-model','guide-samples-particle','guide-shader-lab','scripting-script-lab',
+    ]),
+  ],
+  shaderGraph: [
+    'shader-graph', 'shader-graph-types', 'shader-graph-performance',
+    section('Node Library','shader-graph-nodes',
+      categories.map(category=>'shader-graph-nodes-'+category.toLowerCase()),false),
+  ],
+  scripting: scripting as Items,
+  automation: [
+    'automation',
+    section('Agent Workflows','mcp-workflow',['mcp-connection','mcp-skills','mcp-tools'],false),
+  ],
+};
 export default sidebars;

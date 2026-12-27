@@ -1,10 +1,8 @@
 # Vector
 
-[All nodes](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
+[Node Library](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
 
-The equations are HLSL-style pseudocode. Expand an example to see actual instructions for the entire wiring, including any conversion nodes. Results depend on connections and constants.
-
-[Split](#split) / [Combine](#combine) / [Dot Product](#dot) / [Cross Product](#cross) / [Length](#length) / [Distance](#distance) / [Normalize](#normalize)
+Pack, unpack and measure vectors. Use Dot Product for alignment and Cross Product for a perpendicular direction.
 
 <a id="split"></a>
 
@@ -13,6 +11,10 @@ The equations are HLSL-style pseudocode. Expand an example to see actual instruc
 `split` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Reads individual lanes as scalars.
+
+![Split a packed vector into individually addressable values.](/media/shader-graph/split.svg)
+
+_Split a packed vector into individually addressable values._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -54,6 +56,10 @@ Metallic = R0
 `combine` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Packs individual scalars into a vector or RGB color.
+
+![The RGB output takes X, Y and Z. W contributes only to XYZW.](/media/shader-graph/combine.svg)
+
+_The RGB output takes X, Y and Z. W contributes only to XYZW._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -103,6 +109,10 @@ Metallic = R0
 
 Sums pairwise products into a scalar.
 
+![For unit directions, the dot product falls from 1 to −1 as the angle opens.](/media/shader-graph/dot.svg)
+
+_For unit directions, the dot product falls from 1 to −1 as the angle opens._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | In | A | `a` | Numeric vector or scalar¹ | Wire required |
@@ -144,6 +154,10 @@ Metallic = R0
 `cross` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Returns a perpendicular Vector3 with magnitude proportional to the spanned area.
+
+![In this right-handed basis, the cross product of A and B points along the red normal.](/media/shader-graph/cross.svg)
+
+_In this right-handed basis, the cross product of A and B points along the red normal._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -187,6 +201,10 @@ Metallic = R0
 
 Measures the magnitude of a numeric vector.
 
+![The length of (3, 4) is 5.](/media/shader-graph/length.svg)
+
+_The length of (3, 4) is 5._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | In | In | `a` | Numeric vector | Wire required |
@@ -224,6 +242,10 @@ Metallic = R0
 `distance` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Measures straight-line distance between two numeric vectors.
+
+![The points differ by 3 horizontally and 4 vertically. Their distance is 5.](/media/shader-graph/distance.svg)
+
+_The points differ by 3 horizontally and 4 vertically. Their distance is 5._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -266,6 +288,10 @@ Metallic = R0
 `normalize` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Preserves direction while setting a nonzero vector's length to one.
+
+![The gold arrow is (0.6, 0.8). Its length is 1 and its direction matches (3, 4).](/media/shader-graph/normalize.svg)
+
+_The gold arrow is (0.6, 0.8). Its length is 1 and its direction matches (3, 4)._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|

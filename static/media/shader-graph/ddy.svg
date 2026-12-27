@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="168" viewBox="0 0 432 168">
+<title>For the marked pair the change is 0.1 along Y. Its sign depends on the input gradient and screen convention.</title>
+<rect x="0" y="0" width="432" height="168" rx="7" fill="#111c27"/>
+<rect x="53" y="18" width="63" height="63" rx="4" fill="#6fe5ed"/>
+<text x="84" y="54" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#111c27">0.2</text>
+<rect x="53" y="86" width="63" height="63" rx="4" fill="#6fe5ed"/>
+<text x="84" y="122" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#111c27">0.3</text>
+<rect x="121" y="18" width="63" height="63" rx="4" fill="#385169"/>
+<text x="152" y="54" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">0.5</text>
+<rect x="121" y="86" width="63" height="63" rx="4" fill="#385169"/>
+<text x="152" y="122" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">0.6</text>
+<text x="301" y="46" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">Across Y</text>
+<text x="301" y="86" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">0.3 − 0.2</text>
+<text x="301" y="121" text-anchor="middle" font-size="18" font-family="Segoe UI, Arial, sans-serif" fill="#6fe5ed">0.1</text>
+</svg>

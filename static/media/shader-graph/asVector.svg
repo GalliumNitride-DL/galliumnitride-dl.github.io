@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="168" viewBox="0 0 432 168">
+<title>Each channel becomes a component available for vector operations.</title>
+<rect x="0" y="0" width="432" height="168" rx="7" fill="#111c27"/>
+<text x="92" y="24" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">Color</text>
+<text x="340" y="24" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">Vector3</text>
+<rect x="22" y="53" width="140" height="24" rx="4" fill="#203244"/>
+<rect x="270" y="53" width="140" height="24" rx="4" fill="#203244"/>
+<text x="92" y="70" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#fa9ea5">R = 0.2</text>
+<text x="340" y="70" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#fa9ea5">X = 0.2</text>
+<path d="M172 65L260 65" stroke="#fa9ea5" stroke-width="2.6"/><path d="M260 65L251.976 69.076" stroke="#fa9ea5" stroke-width="2.6"/><path d="M260 65L251.976 60.924" stroke="#fa9ea5" stroke-width="2.6"/>
+<rect x="22" y="82" width="140" height="24" rx="4" fill="#203244"/>
+<rect x="270" y="82" width="140" height="24" rx="4" fill="#203244"/>
+<text x="92" y="99" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#6fe5ed">G = 0.4</text>
+<text x="340" y="99" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#6fe5ed">Y = 0.4</text>
+<path d="M172 94L260 94" stroke="#6fe5ed" stroke-width="2.6"/><path d="M260 94L251.976 98.076" stroke="#6fe5ed" stroke-width="2.6"/><path d="M260 94L251.976 89.924" stroke="#6fe5ed" stroke-width="2.6"/>
+<rect x="22" y="111" width="140" height="24" rx="4" fill="#203244"/>
+<rect x="270" y="111" width="140" height="24" rx="4" fill="#203244"/>
+<text x="92" y="128" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#ffcb78">B = 0.6</text>
+<text x="340" y="128" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#ffcb78">Z = 0.6</text>
+<path d="M172 123L260 123" stroke="#ffcb78" stroke-width="2.6"/><path d="M260 123L251.976 127.076" stroke="#ffcb78" stroke-width="2.6"/><path d="M260 123L251.976 118.924" stroke="#ffcb78" stroke-width="2.6"/>
+</svg>

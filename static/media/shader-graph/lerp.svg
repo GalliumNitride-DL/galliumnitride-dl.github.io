@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="168" viewBox="0 0 432 168">
+<title>Mixing the two endpoints at T = 0.5 gives equal red and blue values.</title>
+<rect x="0" y="0" width="432" height="168" rx="7" fill="#111c27"/>
+<text x="84" y="27" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">T = 0</text>
+<rect x="27" y="42" width="114" height="79" rx="4" fill="#ff0000"/>
+<text x="84" y="145" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">A</text>
+<text x="216" y="27" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">T = 0.5</text>
+<rect x="159" y="42" width="114" height="79" rx="4" fill="#800080"/>
+<text x="216" y="145" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">Halfway</text>
+<text x="348" y="27" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">T = 1</text>
+<rect x="291" y="42" width="114" height="79" rx="4" fill="#0000ff"/>
+<text x="348" y="145" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">B</text>
+</svg>

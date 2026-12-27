@@ -1,6 +1,6 @@
-# Lua helpers and value types
+# Lua Helpers
 
-[Lua API](README.md) / [Creator guide](../README.md)
+Browse [basic helpers](Values/Basic.md), [strings](Values/String.md), [math](Values/Math.md), [Vector3](Values/Vector3.md), [Quaternion](Values/Quaternion.md) and [Color](Values/Color.md), or search all functions below.
 
 This is the complete built-in helper set for the 0.5 playtest environment. Use periods when calling library functions. `?` marks an optional argument or nullable result. Numeric inputs must be finite. Vector, color, quaternion and interpolator arguments use single-precision components in the range ±1,000,000.
 

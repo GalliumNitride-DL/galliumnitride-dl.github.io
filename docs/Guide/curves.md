@@ -10,6 +10,8 @@ Click the miniature plot to open the editor. Double-click or double-tap to inser
 
 ![Curve editor and tangent controls](/media/reference/CurveActions.png)
 
+*Use the plot to shape the transition, then enter exact coordinates for the selected point.*
+
 ## Tangents and undo
 
 - Roll the wheel over the plot to zoom vertically around the pointer. Pinch on touchscreens. Drag the background to pan vertically. **Fit** restores the full view, including overshoot.

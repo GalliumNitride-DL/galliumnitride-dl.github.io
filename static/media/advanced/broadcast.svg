@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 267" role="img" aria-label="Broadcast and completion on two triggers">
+<title>Broadcast and completion on two triggers</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#8cdbea"/></marker>
+  <style>text{font-family:Ubuntu,'Segoe UI',sans-serif;fill:#f4f8fb;font-size:17px}.note{font-size:15px;fill:#bbcfdd}.strong{font-weight:600;fill:#85e9f7}.card{fill:#1c3140;stroke:#447386;stroke-width:1.5}.flow{marker-end:url(#arrow);stroke:#8cdbea;stroke-width:2;fill:none}.road{stroke:#456d7a;stroke-width:56;fill:none;stroke-linecap:square}.path{stroke:#89f0ff;stroke-width:3;fill:none}.point{fill:#122431;stroke:#8feaf8;stroke-width:2}</style>
+</defs>
+<rect width="740" height="267" rx="10" fill="#101d29"/>
+
+<rect class="card" x="24" y="63" width="172" height="64" rx="6"/><text x="40" y="89" class="strong">Trigger 1</text><text x="40" y="111" class="note">Enter</text>
+<rect class="card" x="263" y="63" width="195" height="64" rx="6"/><text x="279" y="89" class="strong">Broadcast</text><text x="279" y="111" class="note">Open</text>
+<rect class="card" x="524" y="20" width="190" height="64" rx="6"/><text x="540" y="46" class="strong">Left half</text><text x="540" y="68" class="note">Move to X = −4</text>
+<rect class="card" x="524" y="106" width="190" height="64" rx="6"/><text x="540" y="132" class="strong">Right half</text><text x="540" y="154" class="note">Move to X = +4</text>
+<path class="flow" d="M196 95 H258"/>
+<path class="flow" d="M458 95 H477 Q490 95 490 82 V65 Q490 52 503 52 H519"/>
+<path class="flow" d="M458 95 H477 Q490 95 490 108 V125 Q490 138 503 138 H519"/>
+<path d="M28 177 H450" stroke="#517180" stroke-dasharray="4 5"/>
+<rect class="card" x="24" y="191" width="172" height="64" rx="6"/><text x="40" y="217" class="strong">Trigger 2</text><text x="40" y="239" class="note">Enter</text>
+<rect class="card" x="263" y="191" width="195" height="64" rx="6"/><text x="279" y="217" class="strong">Level Complete</text><text x="279" y="239" class="note">Finish the run</text>
+<path class="flow" d="M196 223 H258"/>
+<text x="525" y="218" class="note">After the gate</text>
+<text x="525" y="240" class="note">on the same route</text>
+</svg>

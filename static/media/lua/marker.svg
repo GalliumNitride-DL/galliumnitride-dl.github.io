@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="title desc">
+  <title id="title">Raise the marker</title>
+  <desc id="desc">The gold cube begins at its starting height, rises one unit per turn and returns to its original height when the player respawns.</desc>
+  <defs>
+    <style>text { font-family: Ubuntu, Arial, sans-serif; font-size: 18px; fill: #e8f2ff } .label { font-weight: bold } .accent { fill: #77e1ed } .detail { fill: #bfd2e4; font-size: 16px } .code { fill: #c9edf2; font: 17px Consolas, monospace } .node { fill: #192e42; stroke: #34566c; stroke-width: 1.2 } .wire { fill:none; stroke:#72ddeb; stroke-width:2; marker-end:url(#arrow) }</style>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#72ddeb"/></marker>
+  </defs>
+  <rect width="760" height="220" rx="12" fill="#0f1d2a"/>
+  <defs>
+    <g id="block">
+      <path d="M0 0 -19 -10 0 -20 19 -10Z" fill="#ffdf96"/>
+      <path d="M0 0 -19 -10 -19 12 0 22Z" fill="#fcb450"/>
+      <path d="M0 0 19 -10 19 12 0 22Z" fill="#d98435"/>
+    </g>
+  </defs>
+  <path stroke="#325164" d="M190 24V196M380 24V196M570 24V196"/>
+  <g text-anchor="middle">
+    <g transform="translate(95,0)">
+      <text y="33" class="label">Start</text>
+      <path d="M-64 149H64" stroke="#46677f" stroke-width="2"/>
+
+      <use href="#block" y="126"/>
+      <text class="accent" y="185">Initial Y</text>
+    </g>
+    <g transform="translate(285,0)">
+      <text y="33" class="label">First turn</text>
+      <path d="M-64 149H64" stroke="#46677f" stroke-width="2"/>
+      <use href="#block" y="126" opacity=".15"/><path d="M-36 140V104" class="wire"/>
+      <use href="#block" y="98"/>
+      <text class="accent" y="185">Y + 1</text>
+    </g>
+    <g transform="translate(475,0)">
+      <text y="33" class="label">Second turn</text>
+      <path d="M-64 149H64" stroke="#46677f" stroke-width="2"/>
+      <use href="#block" y="126" opacity=".15"/><path d="M-36 140V76" class="wire"/>
+      <use href="#block" y="70"/>
+      <text class="accent" y="185">Y + 2</text>
+    </g>
+    <g transform="translate(665,0)">
+      <text y="33" class="label">Respawn</text>
+      <path d="M-64 149H64" stroke="#46677f" stroke-width="2"/>
+      <use href="#block" y="70" opacity=".15"/><path class="wire" d="M-36 62V132"/>
+      <use href="#block" y="126"/>
+      <text class="accent" y="185">Initial Y</text>
+    </g>
+  </g>
+</svg>

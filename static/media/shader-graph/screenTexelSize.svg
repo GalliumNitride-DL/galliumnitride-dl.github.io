@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="168" viewBox="0 0 432 168">
+<title>One pixel right on this eight-column screen adds 0.125 to X and zero to Y.</title>
+<rect x="0" y="0" width="432" height="168" rx="7" fill="#111c27"/>
+<rect x="18" y="30" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="18" y="58" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="18" y="86" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="18" y="114" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="46" y="30" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="46" y="58" width="26" height="26" rx="1" fill="#6fe5ed"/>
+<rect x="46" y="86" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="46" y="114" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="74" y="30" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="74" y="58" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="74" y="86" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="74" y="114" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="102" y="30" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="102" y="58" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="102" y="86" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="102" y="114" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="130" y="30" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="130" y="58" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="130" y="86" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="130" y="114" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="158" y="30" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="158" y="58" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="158" y="86" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="158" y="114" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="186" y="30" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="186" y="58" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="186" y="86" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="186" y="114" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="214" y="30" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="214" y="58" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="214" y="86" width="26" height="26" rx="1" fill="#30475b"/>
+<rect x="214" y="114" width="26" height="26" rx="1" fill="#30475b"/>
+<path d="M61 71L89 71" stroke="#ffcb78" stroke-width="2.6"/><path d="M89 71L80.9759 75.076" stroke="#ffcb78" stroke-width="2.6"/><path d="M89 71L80.9759 66.924" stroke="#ffcb78" stroke-width="2.6"/>
+<text x="329" y="47" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">Screen</text>
+<text x="329" y="72" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">8 × 4</text>
+<text x="329" y="108" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">Texel size</text>
+<text x="329" y="131" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#6fe5ed">(1/8, 1/4)</text>
+</svg>

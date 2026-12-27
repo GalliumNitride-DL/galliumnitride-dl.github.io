@@ -4,6 +4,8 @@ Open [Shader Lab](/samples/Shader%20Lab.dlfclevel), choose **Camera Preview → 
 
 ![Copper relief, glass and ribbons in the Shader Lab gallery](/samples/Shader%20Lab.png)
 
+*From left to right, compare detail normals on metal, a transparent shell and animated ribbons.*
+
 ## Compare the three exhibits
 
 Press **Play** to start the stars. Select **Celestial hall → Starlight** to inspect the prewarmed box emitter, paired size curves, color gradient, and four-frame glint texture. Scrubbing alone does not advance particles.
@@ -18,4 +20,8 @@ Press **Play** to start the stars. Select **Celestial hall → Starlight** to in
 
 In **Level Settings → Post-processing**, toggle **Depth veil** to compare the distant columns. Enable **Contour scan** to outline depth changes, or **Normal survey** to see world normals. The last two start off. At full strength, Normal survey replaces the earlier effects. The glass and ribbons disappear in that view because only opaque surfaces contribute to the camera’s depth and normals.
 
-Rebuild individual effects with the [four shader recipes](../ShaderGraph/Examples.md), or learn how [camera coverage](post-processing.md) affects depth reads.
+![Normal survey in the Shader Graph editor with Overlay exposed beside the preview](/media/graph-guide/normal-survey.png)
+
+*Open 06 Normal survey in Assets. Follow the wires from Scene Normal to the output, then adjust Overlay to mix the colors with the incoming image.*
+
+Rebuild individual effects with the [shader walkthroughs](../ShaderGraph/Examples.md), or learn how [camera coverage](post-processing.md) affects depth reads.

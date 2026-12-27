@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="168" viewBox="0 0 432 168">
+<title>On a smooth arc, offsetting each vertex along its normal expands the outline.</title>
+<rect x="0" y="0" width="432" height="168" rx="7" fill="#111c27"/>
+<path d="M98 140 A118 118 0 0 1 334 140" stroke="#b5ccdc" stroke-width="2" fill="none"/>
+<path d="M334 140L355 140" stroke="#6fe5ed" stroke-width="2.6"/><path d="M355 140L346.976 144.076" stroke="#6fe5ed" stroke-width="2.6"/><path d="M355 140L346.976 135.924" stroke="#6fe5ed" stroke-width="2.6"/>
+<path d="M325.018 94.8434L344.419 86.807" stroke="#6fe5ed" stroke-width="2.6"/><path d="M344.419 86.807L338.566 93.6434" stroke="#6fe5ed" stroke-width="2.6"/><path d="M344.419 86.807L335.446 86.112" stroke="#6fe5ed" stroke-width="2.6"/>
+<path d="M299.439 56.5614L314.288 41.7122" stroke="#6fe5ed" stroke-width="2.6"/><path d="M314.288 41.7122L311.496 50.2682" stroke="#6fe5ed" stroke-width="2.6"/><path d="M314.288 41.7122L305.732 44.5039" stroke="#6fe5ed" stroke-width="2.6"/>
+<path d="M261.157 30.9822L269.193 11.5807" stroke="#6fe5ed" stroke-width="2.6"/><path d="M269.193 11.5807L269.888 20.5539" stroke="#6fe5ed" stroke-width="2.6"/><path d="M269.193 11.5807L262.357 17.4343" stroke="#6fe5ed" stroke-width="2.6"/>
+<path d="M170.843 30.9822L162.807 11.5807" stroke="#6fe5ed" stroke-width="2.6"/><path d="M162.807 11.5807L169.643 17.4343" stroke="#6fe5ed" stroke-width="2.6"/><path d="M162.807 11.5807L162.112 20.5539" stroke="#6fe5ed" stroke-width="2.6"/>
+<path d="M132.561 56.5614L117.712 41.7122" stroke="#6fe5ed" stroke-width="2.6"/><path d="M117.712 41.7122L126.268 44.5039" stroke="#6fe5ed" stroke-width="2.6"/><path d="M117.712 41.7122L120.504 50.2682" stroke="#6fe5ed" stroke-width="2.6"/>
+<path d="M106.982 94.8434L87.5807 86.807" stroke="#6fe5ed" stroke-width="2.6"/><path d="M87.5807 86.807L96.5539 86.112" stroke="#6fe5ed" stroke-width="2.6"/><path d="M87.5807 86.807L93.4343 93.6434" stroke="#6fe5ed" stroke-width="2.6"/>
+<path d="M98 140L77 140" stroke="#6fe5ed" stroke-width="2.6"/><path d="M77 140L85.0241 135.924" stroke="#6fe5ed" stroke-width="2.6"/><path d="M77 140L85.0241 144.076" stroke="#6fe5ed" stroke-width="2.6"/>
+<text x="216" y="103" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">Original surface</text>
+</svg>

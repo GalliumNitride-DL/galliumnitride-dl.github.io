@@ -1,10 +1,8 @@
 # Logic
 
-[All nodes](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
+[Node Library](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
 
-The equations are HLSL-style pseudocode. Expand an example to see actual instructions for the entire wiring, including any conversion nodes. Results depend on connections and constants.
-
-[Compare](#compare) / [Select](#select)
+Turn a comparison into a numeric mask or choose between two values. Both branches of Select can still cost texture reads.
 
 <a id="compare"></a>
 
@@ -13,6 +11,10 @@ The equations are HLSL-style pseudocode. Expand an example to see actual instruc
 `compare` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Tests the chosen relation component by component and returns numeric masks.
+
+![In Greater or Equal mode, a value exactly at 0.5 produces one.](/media/shader-graph/compare.svg)
+
+_In Greater or Equal mode, a value exactly at 0.5 produces one._
 
 **Modes**　`0` Equal / `1` Not Equal / `2` Less / `3` Less or Equal / `4` Greater / `5` Greater or Equal. Mode 0 is the default.
 
@@ -57,6 +59,10 @@ Metallic = R0
 `select` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Chooses between two values using a numeric condition.
+
+![With True set to 8 and False set to 2, a negative condition also chooses 8.](/media/shader-graph/select.svg)
+
+_With True set to 8 and False set to 2, a negative condition also chooses 8._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|

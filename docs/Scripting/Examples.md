@@ -1,7 +1,5 @@
 # Three scripts to try
 
-[Lua API](README.md) / [Creator guide](../README.md)
-
 These are complete **Scene** scripts. Each runs on its own without custom properties. Create a blank Scene script in **Assets**, replace its source with one block, and attach it in **Level Settings → Scripts**. **Validate** checks syntax. Review the source before approving a local Playtest. Scrubbing Preview does not run Lua.
 
 ## Check the load sequence
@@ -60,4 +58,4 @@ return {
 
 Start at `Turns 0`. With one Line, turn twice before an **On Pickup** Crown and once after. Jump back to see `Turns 2`. Continue leaves the count unchanged. This counts successful turns from all Lines and origins, capped at 32 to bound the cost of restoring the history. For a single player-controlled Line, guard the append with `e.origin == "Player"` and a comparison against an assigned Line ID.
 
-Try the built-in **Open Bridge** example for a [Trigger and Broadcast Output](../Scripting.md), or compare [what survives a retry](Checkpoints.md).
+Try the built-in **Open Bridge** example for a [Trigger and Broadcast Output](Attachments.md), or compare [what survives a retry](Checkpoints.md).

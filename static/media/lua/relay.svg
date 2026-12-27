@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-labelledby="title desc">
+  <title id="title">The Script Lab signal</title>
+  <desc id="desc">Pulse one, pulse two, Halfway Crown and pulse three lead to the moving bridge.</desc>
+  <defs>
+    <style>text { font-family: Ubuntu, Arial, sans-serif; font-size: 18px; fill: #e8f2ff } .label { font-weight: bold } .accent { fill: #77e1ed } .detail { fill: #bfd2e4; font-size: 16px } .code { fill: #c9edf2; font: 17px Consolas, monospace } .node { fill: #192e42; stroke: #34566c; stroke-width: 1.2 } .wire { fill:none; stroke:#72ddeb; stroke-width:2; marker-end:url(#arrow) }</style>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#72ddeb"/></marker>
+  </defs>
+  <rect width="760" height="200" rx="12" fill="#0f1d2a"/>
+  <path d="M74 96H680" stroke="#26465b" stroke-width="31"/><path d="M74 96H676" stroke="#72ddeb" stroke-width="3" class="wire"/>
+  <g text-anchor="middle">
+    <g transform="translate(75,96)">
+      <circle r="28" fill="#194354" stroke="#72ddeb" stroke-width="3"/>
+      <text y="6" class="label">1</text><text y="-50" class="accent">Relay 1</text>
+      <text y="59" class="detail">1 pulse</text></g><g transform="translate(223,96)">
+      <circle r="28" fill="#194354" stroke="#72ddeb" stroke-width="3"/>
+      <text y="6" class="label">2</text><text y="-50" class="accent">Relay 2</text>
+      <text y="59" class="detail">2 pulses</text></g><g transform="translate(512,96)">
+      <circle r="28" fill="#194354" stroke="#72ddeb" stroke-width="3"/>
+      <text y="6" class="label">3</text><text y="-50" class="accent">Relay 3</text>
+      <text y="59" class="detail">3 pulses</text></g>
+    <path d="M337 77L355 91 371 68 387 91 405 77 397 118H345Z" fill="#efac45" stroke="#ffd076" stroke-width="2"/>
+    <text x="371" y="46">Halfway Crown</text><text x="371" y="155" class="detail">2 pulses saved</text>
+    <path d="M650 59h69v13h-69z" fill="#6edbe8"/><path d="M650 126h69v13h-69z" fill="#3b5366"/>
+    <path class="wire" d="M687 118V79"/>
+    <text x="685" y="46" class="accent">Bridge</text><text x="685" y="166" class="detail">Lift</text>
+  </g>
+</svg>

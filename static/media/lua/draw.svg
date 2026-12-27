@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title desc">
+  <title id="title">Normalized drawing coordinates</title>
+  <desc id="desc">A rectangle starts a quarter of the way across and down the image. Width and height are each one half of the image.</desc>
+  <defs>
+    <style>text { font-family: Ubuntu, Arial, sans-serif; font-size: 18px; fill: #e8f2ff } .label { font-weight: bold } .accent { fill: #77e1ed } .detail { fill: #bfd2e4; font-size: 16px } .code { fill: #c9edf2; font: 17px Consolas, monospace } .node { fill: #192e42; stroke: #34566c; stroke-width: 1.2 } .wire { fill:none; stroke:#72ddeb; stroke-width:2; marker-end:url(#arrow) }</style>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#72ddeb"/></marker>
+  </defs>
+  <rect width="720" height="320" rx="12" fill="#0f1d2a"/>
+  <rect class="node" x="130" y="36" width="460" height="248"/>
+  <path d="M130 36H597" class="wire"/>
+  <path d="M130 36V289" class="wire"/>
+  <path d="M245 36V278 M475 36V278 M130 98H590 M130 222H590" stroke="#537d96" stroke-dasharray="5 4"/>
+  <rect x="245" y="98" width="230" height="124" fill="#1a5160" stroke="#74e0eb" stroke-width="2"/>
+  <circle cx="245" cy="98" r="5" fill="#ffd076"/>
+  <text x="236" y="82" text-anchor="end" class="detail">(0.25, 0.25)</text>
+  <text x="360" y="155" text-anchor="middle">Width 0.5</text>
+  <text x="360" y="182" text-anchor="middle">Height 0.5</text>
+  <text x="117" y="41" text-anchor="end">(0, 0)</text>
+  <text x="606" y="291">(1, 1)</text>
+  <text x="360" y="25" text-anchor="middle" class="accent">X</text>
+  <text x="109" y="165" class="accent">Y</text>
+</svg>

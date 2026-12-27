@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="168" viewBox="0 0 432 168">
+<title>On a camera image, X increases to the right and Y increases upward. The center is (0.5, 0.5).</title>
+<rect x="0" y="0" width="432" height="168" rx="7" fill="#111c27"/>
+<rect x="97" y="24" width="238" height="119" rx="4" fill="#203244"/>
+<path d="M216 24L216 143" stroke="#40576b" stroke-width="1.3" stroke-dasharray="3 4"/>
+<path d="M97 83L335 83" stroke="#40576b" stroke-width="1.3" stroke-dasharray="3 4"/>
+<path d="M97 143L335 143" stroke="#6fe5ed" stroke-width="2.6"/><path d="M335 143L326.976 147.076" stroke="#6fe5ed" stroke-width="2.6"/><path d="M335 143L326.976 138.924" stroke="#6fe5ed" stroke-width="2.6"/>
+<path d="M97 143L97 24" stroke="#6fe5ed" stroke-width="2.6"/><path d="M97 24L101.076 32.0241" stroke="#6fe5ed" stroke-width="2.6"/><path d="M97 24L92.924 32.0241" stroke="#6fe5ed" stroke-width="2.6"/>
+<circle cx="216" cy="83" r="4" fill="#ffcb78"/>
+<text x="216" y="68" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#e7f1fa">(0.5, 0.5)</text>
+<text x="67" y="149" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">(0, 0)</text>
+<text x="365" y="28" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#b5ccdc">(1, 1)</text>
+</svg>

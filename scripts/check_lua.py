@@ -67,9 +67,10 @@ def collect():
             description = re.sub(r" See \[[^\]]+\]\([^)]+\.md\)\.$", "", description)
             index[key][symbol] = {"signature": signature, "type": contract, "description": description.replace("`", "")}
     for locale, folder in DOCS.items():
-        intro = read(folder / "Scripting.md")
-        missing = [name for name in index["callbacks"] if name not in intro]
-        check(not missing, f"{locale}: Missing callback names from Scripting.md: {missing}")
+        intro = read(folder / ("Scripting/Workshop.md" if locale == "en-US" else "Scripting.md"))
+        callbacks = read(folder / "Scripting/Lifecycle.md")
+        missing = [name for name in index["callbacks"] if name not in callbacks]
+        check(not missing, f"{locale}: Missing callback names from Lifecycle.md: {missing}")
         check(len(LUA.findall(intro)) >= 3, f"{locale}: expected at least three introductory scripts")
     return index
 

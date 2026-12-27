@@ -1,12 +1,12 @@
-# Read the compiler output
+# Compiler output and limits
 
-[Shader Graph](README.md) | [Node index](Nodes/README.md)
+[Shader Reference](README.md) | [Node Library](Nodes/README.md)
 
 Open **Instructions** with the intended preview material selected. Opaque skips work that only contributes to Alpha. Switch to Fade or Transparent before comparing the cost of a glass shader.
 
 ## One node, two ways to read it
 
-Wire **UV → U** to **[Remap](Nodes/Range.md#remap) → In** and connect **Out** to **Output → Metallic**. The default ranges map 0…1 to −1…1. For a point where U = 0.75 the raw result is 0.5. We use Metallic to inspect a scalar. To see the entire signed range, inspect the plot on the node page.
+Wire **UV → U** to **[Remap](Nodes/Range.md#remap) → In** and connect **Out** to **Output → Metallic**. The default ranges map 0…1 to −1…1. For a point where U = 0.75 the raw result is 0.5. We use Metallic to inspect a scalar. To see the entire signed range, inspect the plot in the node entry.
 
 ```hlsl
 result = to.x + safeDiv(U - from.x, from.y - from.x) * (to.y - to.x)
@@ -29,7 +29,7 @@ Metallic = R0
 
 Try replacing U with a **Float** set to 0.75. Constant inputs let the compiler compute the result in advance. Try an exposed Float instead. Its value can vary by instance without varying across a triangle.
 
-On each node page, expand the listing to see the complete example, including adapters and its output. Find the stable node key in the [source graphs and compiler results](/data/graph-examples.json). In the editor, hover over a short mnemonic for the full opcode. **Copy Instructions** includes raw words and source IDs.
+Under each node, expand the listing to see the complete example, including adapters and its output. Find the stable node key in the [source graphs and compiler results](/data/graph-examples.json). In the editor, hover over a short mnemonic for the full opcode. **Copy Instructions** includes raw words and source IDs.
 
 ## Where time goes
 

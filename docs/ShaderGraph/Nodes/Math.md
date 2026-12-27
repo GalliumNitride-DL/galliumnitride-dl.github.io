@@ -1,10 +1,8 @@
 # Math
 
-[All nodes](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
+[Node Library](README.md) | [Port types and defaults](../Types.md) | [Compiler listings](../Performance.md)
 
-The equations are HLSL-style pseudocode. Expand an example to see actual instructions for the entire wiring, including any conversion nodes. Results depend on connections and constants.
-
-[Add](#add) / [Subtract](#subtract) / [Multiply](#multiply) / [Divide](#divide) / [One Minus](#oneMinus) / [Negate](#negate) / [Absolute](#absolute) / [Sign](#sign) / [Power](#power) / [Fourth Power](#fourthPower) / [Square Root](#squareRoot) / [Reciprocal](#reciprocal) / [Exponential (Base 2)](#exp2) / [Logarithm (Base 2)](#log2) / [Floor](#floor) / [Ceiling](#ceiling) / [Round](#round) / [Truncate](#truncate) / [Fraction](#fraction) / [Remainder](#remainder)
+Calculate each component independently. Use Multiply for a gain, Fraction to repeat a ramp and Fourth Power to narrow a bright band.
 
 <a id="add"></a>
 
@@ -13,6 +11,10 @@ The equations are HLSL-style pseudocode. Expand an example to see actual instruc
 `add` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Adds matching components.
+
+![Adding 0.25 shifts the entire ramp upward.](/media/shader-graph/add.svg)
+
+_Adding 0.25 shifts the entire ramp upward._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -56,6 +58,10 @@ Metallic = R0
 
 Measures a signed difference.
 
+![Subtracting 0.5 centers the ramp. The right half stays positive.](/media/shader-graph/subtract.svg)
+
+_Subtracting 0.5 centers the ramp. The right half stays positive._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | In | A | `a` | Dynamic | `0` |
@@ -98,6 +104,10 @@ Metallic = R0
 
 Multiplies component by component.
 
+![At a gain of two, a mask reaches one halfway across the ramp.](/media/shader-graph/multiply.svg)
+
+_At a gain of two, a mask reaches one halfway across the ramp._
+
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
 | In | A | `a` | Dynamic | `0` |
@@ -139,6 +149,10 @@ Metallic = R0
 `divide` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Divides each lane, returning zero for a zero divisor.
+
+![Dividing eye depth by 10 makes a distance of 10 units equal to one.](/media/shader-graph/divide.svg)
+
+_Dividing eye depth by 10 makes a distance of 10 units equal to one._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -224,6 +238,10 @@ Metallic = R0
 `negate` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Reverses the sign of each lane.
+
+![Negation reverses the sign on both sides of zero.](/media/shader-graph/negate.svg)
+
+_Negation reverses the sign on both sides of zero._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -479,6 +497,10 @@ Metallic = R0
 `reciprocal` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Returns the reciprocal of each component.
+
+![The reciprocal changes sign across zero. At exactly zero DLFC returns zero.](/media/shader-graph/reciprocal.svg)
+
+_The reciprocal changes sign across zero. At exactly zero DLFC returns zero._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|
@@ -819,6 +841,10 @@ Metallic = R0
 `remainder` | Lit / Screen Filter | Vertex (Lit) or fragment
 
 Returns a remainder with the dividend's sign.
+
+![Remainder keeps the sign of A. Each complete unit starts a new ramp.](/media/shader-graph/remainder.svg)
+
+_Remainder keeps the sign of A. Each complete unit starts a new ramp._
 
 | Role | Port | Key | Type | Unconnected input |
 |---|---|---|---|---|

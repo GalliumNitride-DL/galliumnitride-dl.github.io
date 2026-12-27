@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 197" role="img" aria-label="Gradient rails with independent color and opacity stops">
+<title>Gradient rails with independent color and opacity stops</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#8cdbea"/></marker>
+  <style>text{font-family:Ubuntu,'Segoe UI',sans-serif;fill:#f4f8fb;font-size:17px}.note{font-size:15px;fill:#bbcfdd}.strong{font-weight:600;fill:#85e9f7}.card{fill:#1c3140;stroke:#447386;stroke-width:1.5}.flow{marker-end:url(#arrow);stroke:#8cdbea;stroke-width:2;fill:none}.road{stroke:#456d7a;stroke-width:56;fill:none;stroke-linecap:square}.path{stroke:#89f0ff;stroke-width:3;fill:none}.point{fill:#122431;stroke:#8feaf8;stroke-width:2}</style>
+</defs>
+<rect width="740" height="197" rx="10" fill="#101d29"/>
+
+<defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#23384a"/><path fill="#3e5669" d="M0 0h8v8H0zM8 8h8v8H8z"/></pattern>
+  <linearGradient id="sparks"><stop stop-color="#fff"/><stop offset=".45" stop-color="#ffa636"/><stop offset=".7" stop-color="#ff5530" stop-opacity=".64"/><stop offset="1" stop-color="#ed3232" stop-opacity="0"/></linearGradient>
+</defs>
+<text x="28" y="52" class="strong">Opacity</text><text x="28" y="156" class="strong">Color</text>
+<rect x="157" y="73" width="526" height="49" fill="url(#grid)"/><rect x="157" y="73" width="526" height="49" fill="url(#sparks)"/>
+<path fill="#fff" stroke="#8ba9bb" d="M148 46 h18 v13 l-9 10 -9 -10Z M385 46 h18 v13 l-9 10 -9 -10Z"/>
+<path fill="#111921" stroke="#8ba9bb" d="M674 46 h18 v13 l-9 10 -9 -10Z"/>
+<path fill="#fff" stroke="#8ba9bb" d="M148 149 h18 v-13 l-9 -10 -9 10Z"/><text text-anchor="middle" class="note" x="157" y="34">100%</text><text text-anchor="middle" class="note" x="157" y="175">White</text>
+<path fill="#ffa636" stroke="#8ba9bb" d="M385 149 h18 v-13 l-9 -10 -9 10Z"/><text text-anchor="middle" class="note" x="394" y="34">100%</text><text text-anchor="middle" class="note" x="394" y="175">Orange</text>
+<path fill="#ed3232" stroke="#8ba9bb" d="M674 149 h18 v-13 l-9 -10 -9 10Z"/><text text-anchor="middle" class="note" x="683" y="34">0%</text><text text-anchor="middle" class="note" x="683" y="175">Red</text>
+</svg>
