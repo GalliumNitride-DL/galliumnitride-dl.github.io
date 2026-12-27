@@ -43,6 +43,8 @@ For browser checks, first serve the production build on port 4173, then run `npm
 
 ## Publication
 
-This branch is a local preview. Building never deploys. A GitHub Pages deployment should publish the generated `build/` directory only. Keep the previous site on the public branch until the new site and Pages workflow are reviewed. A standard static HTML file can still be served from the old branch during that review.
+[The creator guide](https://galliumnitride-dl.github.io/) is hosted on GitHub Pages. Each push to `main` runs [Publish creator guide](.github/workflows/pages.yml). The workflow installs the Node and Python dependencies, runs `npm run check` and publishes only the verified `build/` directory. A local build stays on your computer.
+
+Keep **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**. To retry the current version, choose **Actions → Publish creator guide → Run workflow** and select `main`. Check the build and deployment jobs in the [workflow history](https://github.com/GalliumNitride-DL/galliumnitride-dl.github.io/actions/workflows/pages.yml).
 
 The site uses locally served Ubuntu fonts. The font license, copyright and trademark notices are included in [static/fonts](static/fonts). Chinese text uses the device's installed CJK fonts.
