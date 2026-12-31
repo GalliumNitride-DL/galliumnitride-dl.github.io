@@ -1,13 +1,17 @@
 # Manual
 
-Build a level, play it and share it as a single `.dlfclevel` file. This manual covers DLFC Level Editor **0.5**.
+Welcome to DLFC Level Editor Manual!
 
-| Section | What you’ll find |
+This manual targets DLFC Level Editor Alpha version 0.5.
+
+| Section | Description |
 |---|---|
-| [Get Started](Guide/Beginner/README.md) | Make your first level from scratch. Each lesson builds on the last. |
-| [Advanced Topics](Guide/advanced.md) | Look up an editor control, learn an object’s settings or build a more involved effect. |
-| [Sample Levels](Guide/Samples/README.md) | Open a working level and change one thing at a time to see how it works. |
+| [Get Started](Guide/Beginner/README.md) | Familiarize yourself with the editor's interface and basic functionality. |
+| [Advanced Topics](Guide/advanced.md) | Documentation covering each and every aspect of the editor. |
+| [Sample Levels](Guide/Samples/README.md) | Example scenes created by AI Agents to demonstrate various features. |
 
-New to the editor? Start with [About DLFC Level Editor](Guide/Beginner/About.md). If you already know your way around, jump to [Your First Level](Guide/start.md).
+If you are a newcomer, we recommend starting with [Get Started](Guide/Beginner/README.md) and then explore other sections following your interests.
 
-For individual shader nodes, Lua calls or agent tools, use **Shader Reference**, **Scripting Reference** or **MCP** at the top of this site.
+The [Shader Reference](xxx) provides a reference for shader graphs and all the nodes available in the editor. The [Scripting Reference](xxx) explains scripting mechanics and contains the full API reference for the Lua scripting language used in DLFC Level Editor.
+
+If you are working with an AI Agent, you can refer to [MCP](xxx) for information on how to let the AI Agent control the editor.

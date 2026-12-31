@@ -1,96 +1,134 @@
-# Editor interface
-
-The same level can look quite different in the Viewport and in Camera Preview. Moving the editor camera changes your view of the scene. Moving a camera object changes the shot in the level.
-
-![The default editor workspace with the toolbar, Hierarchy, Viewport, Inspector and Timeline labeled A through E.](/media/reference/editor/EditorWorkspaceAnnotated.png)
-
-*The Inspector on the right belongs to the Sun selected in the Hierarchy on the left.*
-
-## Windows
-
-Choose **Window** to bring a window to the front or reopen a closed tab. The checkmark means the window is open, even if another tab covers it.
-
-| Window | Contents |
-|---|---|
-| Hierarchy (B) | Objects in the level, arranged under their parents. **Search** filters the tree. See [Selection and History](selection.md). |
-| Viewport (C) | The editable scene, selection outlines, handles, and guides such as Trigger boundaries. |
-| Inspector (D) | Properties of the selected [objects](objects.md) or [asset](assets.md). Fields shared by several selected objects can be edited together. |
-| Timeline (E) | Level time, music waveform and timed tracks. See [Preview timing](editor.md#preview-timing). |
-| Camera Preview | The combined image from enabled level cameras. **Aspect Ratio** fits a 16:9, 4:3 or 21:9 image inside the window. **Free Aspect** uses the available area. A message appears if there is no enabled camera. |
-| Assets | The level’s [assets](assets.md), including built-in resources. |
-| Animation | [Tracks and nodes](animation.md) for the current object, material or scene. |
-| Keyframes | Properties and keys in the [current clip](keyframes.md). Its ruler measures time within that clip. |
-| Level Settings | [Music, environment, lighting, effects, scripts and level checks](settings.md). |
-| History | [Undo and redo](selection.md#return-to-an-earlier-edit) across multiple changes. |
-| Broadcasts | Named channels, their senders and receivers, and [activity during the latest run](triggers.md#trace-a-broadcast). |
-| Shader Graph | The [graph canvas and sidebar](../ShaderGraph/Examples.md) for materials and screen filters. |
-| Script | The [Lua source, properties and diagnostics](../Scripting.md) of the selected script. |
+# Editor interface (Desktop)
 
 ## Arrange the workspace
 
-Drag a tab onto a tab strip to group windows. Drop it along an edge to split the area. The preview shows where it will land. Drag the divider to resize the two adjacent areas. Once one reaches its minimum size, the next area can take up the difference.
+You can drag, drop, resize and float the windows to suit your workflow. Except for the Viewport, which stays docked all the time.
 
-**Window → Pane Window** switches a panel between a floating window inside the editor and a docked tab. Drag the title to move a floating window and its edges or corners to resize it. The Viewport stays docked. **×** closes a tab without deleting its contents. **Window → Reset Layout** restores the default arrangement.
+**Window → Pane Window** switches a panel between a floating window inside the editor and a docked tab. **Window → Reset Layout** restores the default arrangement.
 
 On a phone or tablet, see [Touch controls](touch.md) for the equivalent drawers and full-screen editors.
 
-## Toolbar (A)
+## Toolbar
+
+[Toolbar Screenshot with Move, Rotate, Scale marked A, Global/Local marked B, Center/Pivot marked C, Playtest marked D, Play/Pause marked E, Stop/Step marked F, Playback speed marked G, Time and progress marked H, Preview marked I, Fog marked J]
 
 | Control | Effect |
 |---|---|
-| Move, Rotate, Scale | Changes the [handle](editor.md#transform-objects) on the selection. Shortcuts are **W**, **E** and **R**. |
-| Global / Local | Uses the scene axes or the active object’s axes for movement and rotation. |
-| Center / Pivot | Places the handle at the selection’s bounds center or the active object’s origin. |
-| Playtest | Enters or exits [gameplay](controls.md). The ordinary playback controls are unavailable during the run. |
-| Play / Pause | Starts or pauses Timeline playback at the current time. **Space** does the same outside Playtest when a text field isn’t using the key. |
-| Stop, Step | Stop returns to zero. Step advances one level frame (1/60 second). |
-| Playback speed | **0.5×**, **1×** or **2×** changes playback speed and music pitch for preview and testing. Authored times stay the same. |
-| Time and progress | Shows the current time in seconds and progress along the track. |
-| Preview | Applies animation and waypoint data at the playhead. See [editor modes](controls.md). |
-| Fog | Shows or hides fog in the editing view. The level keeps its [fog settings](settings.md#environment). |
+| **(A) Move, Rotate, Scale** | Changes the [handle](editor.md#transform-objects) on the selection in the viewport. Keyboard shortcuts are **W**, **E** and **R**. |
+| **(B) Global / Local Switch** | Uses the axes in global coordinates or the active object’s local-space axes for movement and rotation. |
+| **(C) Center / Pivot Switch** | Places the handle at the selection’s bounds center or the active object’s origin (transform position). |
+| **(D) Playtest** | Enters or exits [Playtest](controls.md). |
+| **(E) Play / Pause** | Starts or pauses Timeline playback (Unavailable in Playtest). **Space** is the keyboard shortcut. |
+| **(F) Stop, Step** | Stop stops the current playback and rewinds to the beginning. Step advances the playback by 1/60 second. |
+| **(G) Playback speed** | Changes playback speed for preview and Playtest. |
+| **(H) Time and progress** | Shows the current time in seconds and progress relative to the music clip. |
+| **(I) Preview** | Toggles the preview mode. See [editor modes](controls.md). |
+| **(J) Fog** | Shows or hides fog in the Viewport window. The level keeps its [fog settings](settings.md#environment). |
 
-The bottom status bar shows the level name and selection count. An asterisk beside the name indicates unsaved changes.
+## Windows
+
+<!--> Rearrange them in Alphabetical order </!-->
+
+We briefly introduce the windows here. See the linked pages for details.
+
+### Hierarchy
+
+The tree-view of objects in the level. Click a row to select that object. Double-click to frame it in the Viewport.
+
+You can use Ctrl+click or Shift+click to select multiple objects.
+
+### Viewport
+
+The 3D scene view where you select and manipulate objects. The Viewport shows the view from an invisible editor camera, which has nothing to do with the level cameras.
+
+You can navigate the Viewport with the related controls [link].
+
+### Inspector
+
+The Inspector shows the properties of the selected object(s) or asset. 
+
+Choose **Window** to bring a window to the front or reopen a closed tab. The checkmark means the window is open, even if another tab covers it.
+
+### Timeline
+
+The Timeline shows the current level simulation time, the music waveform and the Game Start tracks for the selected object (if any). You can scrub the playhead to evaluate the animation at a specific time.
+
+### Camera Preview
+
+Shows the combined image from enabled level cameras. Also serves as the view for controlling the Line during a Playtest.
+
+### Assets
+
+The Asset Browser shows the level’s assets, including built-in resources. See [link] for details.
+
+### Animation
+
+The Animation window shows Animation tracks and nodes for the current object, material or scene. See [link] for details.
+
+### Keyframes
+
+Keyframe-based animation editor for properties and keys of the current Keyframe animation node. See [link].
+
+### Level Settings
+
+Contains the level’s music, environment, lighting, effects and level scripts. See [link].
+
+### History
+
+Maintains the undo-redo stack since the level was opened.
+
+### Broadcasts
+
+Visualization of the level’s broadcast channels, their senders and receivers, and activity during the latest playtest. See [link].
+
+### Shader Graph
+
+Graph editor for custom shaders and screen filters. See [link].
+
+### Script
+
+Simple script editor for Lua source, properties and output diagnostics of the selected script. See [link].
 
 ## Preferences
 
-Preferences belong to your editor. Someone opening your level uses their own preferences. **Reset to Defaults** resets the current settings page. **Close** returns to the workspace.
+These are editor-wide settings that affect the interface.
 
 ### General
 
 | Field | Effect |
 |---|---|
-| Language | Changes the interface language. Object names, file names and identifiers remain as you entered them. |
-| Editor Camera Far Clip | Farthest visible distance in the Viewport in world units. Default 1,000, range 1–100,000. Each level camera has its own clip settings. |
-| Camera Smoothing (s) | Smooths editor camera movement such as framing a selection. Range 0–0.5 seconds, default 0.18. Zero makes the change immediate. |
-| Gizmo Size (%) | Scales the transform handles and their hit areas together. Range 75–200%, default 100%. Touch adds extra room for your finger. |
+| Language | Changes the interface language. |
+| Editor Camera Far Clip | Farthest visible distance in the Viewport (the editor camera) in world units. Default 1,000, range 1–100,000. |
+| Camera Smoothing (s) | Controls the smoothing applied to editor camera movement such as framing a selection, in seconds. |
+| Gizmo Size (%) | Scales the transform handles and their hit areas together. Default 100%, range 75–200%. |
 | Move Snap | Movement increment in world units while holding **Ctrl**. Default 0.25, range 0.001–10,000. |
 | Rotate Snap (°) | Rotation increment in degrees. Default 15, range 0.01–360. |
 | Scale Snap | Increment in local scale. Default 0.1, range 0.001–100. |
 
-The three snap settings appear in the desktop workspace.
+The three snap settings are only available in the desktop interface.
 
 ### Appearance
 
 | Field | Effect |
 |---|---|
-| UI Scale | **Auto** fits the interface to the screen. Fixed choices are 85%, 100%, 115%, 130% and 150%. The available space can limit the effective scale. |
-| Workspace | **Desktop** uses docked tabs. **Touch** uses floating controls and drawers. You can try either layout on a desktop. |
-| Color Theme | **Slate** or **Neutral Dark** changes the editor palette. |
-| Pane Opacity (%) | Background opacity of the panels. Range 50–100%, default 95%. |
+| UI Scale | Scales the user interface. |
+| Workspace | Switch between Desktop and Touch layouts. Use at your own risk. |
+| Color Theme | Changes the editor palette. |
+| Pane Opacity (%) | Background opacity of the panels. |
 
 ### Asset Browser
 
 | Field | Effect |
 |---|---|
-| Default View | Opens the browser as a **Grid** of thumbnails or a **List** with a row per asset. |
-| Thumbnail Size | Sets the thumbnail size to 48, 64, 96 or 128 pixels. The default is 64. |
+| Default View | Opens the browser as a Grid of thumbnails or a List of assets. |
+| Thumbnail Size | Sets the thumbnail size of the assets. |
 
 ### MCP
 
 | Control | Effect |
 |---|---|
-| Port | Local port for an [agent connection](../MCP/Connection.md). Default 47119, range 1024–65535. Stop the server before changing it. |
-| Start Server / Stop Server | Opens or closes the local connection. The status shows the endpoint and request count, or the reason startup failed. |
-| Copy Client Configuration | Copies the active server address in client configuration format. Available while the server is running. |
+| Port | Local port for the [MCP client connection](../MCP/Connection.md). Default is 47119. Stop the server before changing it. |
+| Start Server / Stop Server | Opens or closes the local connection. |
+| Copy Client Configuration | Copies the active server address in client configuration format. |
 
-Only run the server when you intend to let a local client work with the open level.
+See [link] for details on connecting your agent to DLFC Level Editor via the MCP protocol.

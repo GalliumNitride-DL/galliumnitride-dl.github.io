@@ -22,7 +22,7 @@ The default layout for the [editor interface](interface.md) is shown below.
 
 | Field | X | Y | Z |
 |---|---:|---:|---:|
-| Position | 0 | -0.1 | 0 |
+| Position | 0 | -1 | 0 |
 | Rotation | 0 | 0 | 0 |
 | Scale | 75 | 1 | 75 |
 

@@ -1,8 +1,9 @@
 # Advanced Topics
 
-This part of the Manual explains the editor's controls. You can look up a field here without reading the pages in order. If a field seems to be missing, check what you have selected and which mode you're using. For example, a **Follow Camera** has a **Follow Line** field. A **Keyframe Camera** has no Line to follow.
+This part of the Manual explains the editor's feature sets and systems. You don't need to read them in order.
 
-If you're opening the editor for the first time, [Get Started](Beginner/README.md) introduces these controls as we make a level together.
+> If a field seems to be missing, check what you have selected and which mode you're using. For example, a **Follow Camera** has a **Follow Line** field. A **Keyframe Camera** has no Line to follow.
+
 
 ## Where is the control?
 

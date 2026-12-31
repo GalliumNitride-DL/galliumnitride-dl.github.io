@@ -1,91 +1,54 @@
 # Selection and History
 
-The objects you select determine what appears in the Inspector. Within the Inspector you can select a single field, a vector or an entry in a list. This second selection tells the editor what you want to edit or copy.
+Within the DLFC Level Editor, object and field selection works intertwined. We are working hard to make selection and undo as intuitive as possible.
 
-## Select and arrange objects
+> Generally, a field selection overtakes an object selection. This means if a field is selected, the keyboard shortcuts, etc will act on the field instead of the object.
 
-| Control | Effect |
-|---|---|
-| Click an object in the Viewport | Selects it. Repeated clicks in the same spot cycle through overlapping objects. Click empty space to clear the selection. |
-| Ctrl-click / Shift-click | Ctrl toggles an object in the selection. Shift extends a range in the Hierarchy or adds an object in the Viewport. |
-| **Edit → Select All** / **Ctrl+A** | Selects the objects in the level when the scene has focus. A text editor or keyframe sheet uses its own selection. |
-| **Edit → Deselect All** | Clears the target. Open **Animation** with nothing selected to edit scene tracks. |
-| **Search** / **Ctrl+F** | Filters the Hierarchy. Filtering can hide a selected object while its properties remain in the Inspector. Clear the search to rearrange objects. |
-| Hierarchy chevron | Shows or hides children. A dimmed name indicates a disabled object. |
-| Drag an object’s name | Drop on the highlighted parent to reparent it, on an insertion line to reorder it, or in empty space to make it a root object. See [Transforms](transforms.md). |
-| Double-click an object’s name | Frames it in the Viewport. |
 
-Selecting several objects shows their common editable properties. A mixed value means the objects disagree. Editing that field applies your new value across the selection. Changing just **X** leaves each object’s **Y** and **Z** alone.
+## Inspector Fields and Selection
 
-## Inspector fields
+[Figure indicating every single field type in the Inspector]
 
-| Field | How to read or change it |
-|---|---|
-| Label | Click to select a value without toggling it or starting text input. Right-click for available commands. |
-| Text or number | Click the value to type. A unit in the caption applies to that field. See [number controls](editor.md#adjust-a-number) for dragging and snapping. |
-| Vector | The main label selects the whole vector. An axis label selects just that component. |
-| Checkbox | Checked means on. A disabled checkbox can indicate a value controlled by another setting. |
-| Dropdown | Choose one of the predefined options. Other fields can appear or disappear with the choice. |
-| Color swatch and hex value | Two ways to edit the same color. Click the swatch for the picker or edit the code directly. |
-| Reference | Points to an object or asset in this level. The name locates it and the ring opens the picker. |
-| Diamond beside a property | Indicates animation. While [recording](keyframes.md#record-edits), the icon can add a property or key, or select an existing key. |
-| Curve or gradient | Opens the [curve editor](curves.md) or [particle gradient controls](particles.md). |
-| Expandable entry | The title selects and opens or closes the entry. Drag the dotted handle where reordering is allowed. The trash icon removes that entry. |
+[Figure indicating animation diamond, and disabled when Preview is on]
 
-## Color picker
+In the Inspector, all fields typically have a label and a value. For animated fields, a diamond appears to the right of the label.
 
-| Control | Meaning |
-|---|---|
-| Color square | Left to right sets saturation. Bottom to top sets brightness. The upper right gives the brightest fully saturated color for the current hue. |
-| Hue | Selects the underlying hue. If the color looks gray, move right in the square to increase saturation. |
-| R, G, B | Red, green and blue channels. Ordinary color values range from 0 to 1. HDR fields can exceed 1. |
-| Alpha strip / A | Shown on fields that accept alpha. 0 is transparent and 1 is opaque. The material’s [rendering mode](materials.md) determines how it uses alpha. |
-| HEX | Accepts three or six hexadecimal color digits, or eight with alpha last. The leading `#` is optional. An invalid entry reverts to the current color. |
-| Exposure (EV) | Appears on HDR colors. Each additional EV doubles the color intensity. The control accepts −16 to 16. Alpha is independent of exposure. The hex code alone cannot represent HDR intensity. |
+Fields animated by a Game Start animation track are disabled while Preview is on.
 
-Click outside the picker or use **×** to finish. While the picker is open, **Ctrl+Z** undoes individual adjustments. After closing it, one Undo returns to the color from before you opened it.
+[Figure indicating selection highlight (e.g. normal vector3 field, animated vector3 field, selected vector3 field, vector3 field with one component selected)]
 
-## Assign or locate a reference
+Clicking on the label or field highlights the field and selects it. With a field selected (and typically not editing), Ctrl+C copies the typed field value to the internal clipboard of the editor. You can use the right-click menu to see the type of value that will be copied.
 
-A reference points to an object or asset elsewhere in the same level. Changing the Material field on one wall changes which material it uses. Editing the material itself can change every wall using it.
+> If there is no highlighted / selected field, Ctrl+C copies the selected object(s) instead.
 
-| Control | Effect |
-|---|---|
-| Name or thumbnail | Briefly marks the referenced item in a visible Hierarchy or Assets window. The touch workspace opens the relevant drawer. |
-| Ring button | Opens a picker containing compatible choices. **Search** narrows the results by name, type or parent path. Combine terms with spaces. |
-| Result and preview | Select a candidate to inspect it. **Choose** assigns it. **Cancel** or **×** keeps the existing reference. |
-| None | Available for optional references. Read the accompanying text. A camera’s **None (first line)** still allows it to follow a Line. |
-| Drag from Assets or a Hierarchy icon | Desktop only. Drop when the field shows a cyan outline. Press **Esc** to cancel. Dragging the Hierarchy name rearranges the tree instead. |
-| Show in Hierarchy / Show in Assets | Locates the assigned item from a populated field’s context menu. |
-| Clear Reference | Removes an optional assignment without deleting its target. |
+> Note:
+> - When editing a numeric or string field, copy-paste keyboard shortcuts Ctrl+C and Ctrl+V are handled by the operating system and do not go through the editor.
+> - Only fields of the same type can be pasted into each other. For example, you cannot paste a float into a Vector3 field. However, you can paste the float into a single component of a Vector3 field, which is treated as a float.
 
 ### Find References
 
-On desktop, right-click an object, asset or populated reference field and choose **Find References**. Search by owner or field. Select a result to inspect its owner or double-click an object to frame it.
+[Screenshot of a reference picker]
 
-Results show direct assignments. To trace a texture to a wall, find the materials using the texture, then check which objects reference those materials. Inferred defaults and names inside Lua source are excluded.
+On desktop, right-click an object, asset or populated reference field and choose **Find References**. This brings up a reference tracker window showing all objects and assets that *directly* reference the selected item.
 
-## Reuse a value or object
+## Object Copy / Paste Commands
+
+These take effect when an object instead of a field is selected.
 
 | Command | Effect |
 |---|---|
 | **Edit → Cut** / **Ctrl+X** | Copies the selected objects and removes them from the scene. |
-| **Edit → Copy Object** / **Ctrl+C** | Copies the Hierarchy selection. With a field or entry focused, use its context menu to see the type that will be copied. |
-| **Edit → Paste Object** / **Ctrl+V** | Places a copied object. A field accepts a compatible typed value. Copying a field, node, track, key selection or script attachment replaces the previous copy. |
-| **Edit → Duplicate** / **Ctrl+D** | Creates a copy. Move it and duplicate again to repeat the translation. With a group, move all the copies together. Rotation, scaling, an unrelated edit, Undo or a new selection ends this sequence. |
-| **Edit → Delete** / **Delete** | Removes the selected objects when the scene has focus. The trash icon on a list entry removes only that entry. |
+| **Edit → Copy Object** / **Ctrl+C** | Copies the Hierarchy selection. |
+| **Edit → Paste Object** / **Ctrl+V** | Places a copied object. |
+| **Edit → Duplicate** / **Ctrl+D** | Creates a copy. |
+| **Edit → Delete** / **Delete** | Removes the selected object(s). |
 
-To copy a vector, use its main label. To copy one number, use its axis label. Typed references keep pointing to the same asset or object. Use the appropriate editor’s commands for [tracks and nodes](animation.md#reuse-an-animation), [keys](keyframes.md) or [scripts](../Scripting.md).
+These commands under **Edit** only act on objects and not on fields, even when a field is selected (yeah this sucks, but it's how it is for now).
 
-## Return to an earlier edit
+## Undo
 
-**Ctrl+Z** undoes the last change and **Ctrl+Y** redoes it. **Window → History** lists the most recent actions first.
+**Ctrl+Z** and **Ctrl+Y** are the undo and redo keyboard shortcuts.
 
-| History control | Meaning |
-|---|---|
-| Undo / Redo | Moves one edit backward or forward. The counts show how many steps are available in each direction. |
-| Action row | Select the last change you want to keep. Select a newer row to reapply changes. Making a new edit at an earlier point discards the redo branch. |
-| Initial State | Returns to the start of this history. |
-| Saved | Marks the most recently saved position in the history. |
+**Window → History** shows the undo stack since the opening of the level (disabled in Playtest). You can batch undo or redo by selecting the entries.
 
-Close a reference picker or importer before using global shortcuts. A [curve picker](curves.md#tangents-and-undo) has its own history while open. Stop Playtest to navigate level history.
+The color picker / gradient picker / curve editor maintain their own undo stacks independently of the main editor undo stack. When you close the picker, its undo stack is cleared and the change to the field is committed as a single action to the main editor undo stack.

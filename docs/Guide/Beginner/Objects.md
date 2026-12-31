@@ -33,6 +33,8 @@ Up to now, everything we have created has been plain white. We can give the obje
 
 ![The wall material Inspector](/media/first-light/wall-material.png)
 
+> An **Asset** is a resource that can be used in the level. The Line, obstacle and camera we've created are **objects** of the scene, and some of them use assets such as materials.
+
 ## Place the Collectibles
 
 Diamonds and Crowns are important collectibles in Dancing Line. You can create them in the DLFC Level Editor via **Create → Diamond** and **Create → Crown**.

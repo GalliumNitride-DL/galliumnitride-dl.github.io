@@ -4,7 +4,7 @@ Animations are what give life to your level. You can create all kinds of animati
 
 Here we will start with the simplest kind: animating with predefined animation nodes.
 
-## Move the wall
+## Animate the wall
 
 Inside the DLFC Level Editor, each object holds a collection of **animation tracks**. Each track represents a sequence of changes to the object over time. Each track
 consists of **animation nodes** that describe a single change to the object.
