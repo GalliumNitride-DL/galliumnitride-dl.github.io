@@ -1,4 +1,5 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
+import {useActiveVersion} from '@docusaurus/plugin-content-docs/client';
 import Link from '@docusaurus/Link';
 import {Icon, useChinese} from '../../components/Site';
 
@@ -23,6 +24,14 @@ function score(row:Entry,query:string) {
 
 export default function SearchBar() {
   const cn=useChinese();
+  const version=useActiveVersion(undefined);
+  const archive=version && version.name!=='current' ? version.name : '';
+  const source=(archive?'/editions/'+archive:'')+'/search/'+(cn?'zh-Hans':'en')+'.json';
+  // A version or language switch invalidates the cached rows and any pending fetch.
+  return <EditionSearch key={source} cn={cn} source={source} prefix={archive?'/'+archive:''}/>;
+}
+
+function EditionSearch({cn,source,prefix}:{cn:boolean;source:string;prefix:string}) {
   const [rows,setRows]=useState<Entry[]>();
   const [failed,setFailed]=useState(false);
   const [q,setQ]=useState('');
@@ -35,7 +44,7 @@ export default function SearchBar() {
     setQ(''); setIndex(0); setFailed(false);
     dialog.current?.showModal();
     box.current?.focus();
-    if(!rows) fetch('/search/'+(cn?'zh-Hans':'en')+'.json')
+    if(!rows) fetch(source)
       .then(r=>{if(!r.ok) throw Error('Search unavailable'); return r.json();})
       .then(setRows).catch(()=>setFailed(true));
   };
@@ -86,9 +95,9 @@ export default function SearchBar() {
       </div>
       <div className="query-results" role="listbox" aria-label={label} id="docs-results">
         {!results.length && <div className="query-tip">{hint}</div>}
-        {results.map((r,i)=><Link role="option" id={'result-'+i} key={r.url} aria-selected={i===index} to={r.url}
+        {results.map((r,i)=><Link role="option" id={'result-'+i} key={r.url} aria-selected={i===index} to={prefix+r.url}
           onClick={()=>dialog.current?.close()} onMouseMove={()=>setIndex(i)}>
-          <span>{r.title}</span><small>{r.page===r.title?r.url.split('/')[1]:r.page}</small>
+          <span>{r.title}</span><small>{r.page===r.title?(r.url.split('/')[1]||r.page):r.page}</small>
         </Link>)}
       </div>
     </dialog>

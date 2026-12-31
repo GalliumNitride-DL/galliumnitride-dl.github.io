@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "start": "npm run prepare:docs && docusaurus start --no-open",
-    "build": "npm run prepare:docs && docusaurus build",
+    "build": "node scripts/build.mjs",
+    "build:review": "node scripts/build.mjs --review",
+    "docs:snapshot": "node scripts/snapshot.mjs",
     "serve": "docusaurus serve --no-open",
     "prepare:docs": "node scripts/prepare.mjs",
     "typecheck": "tsc --noEmit",

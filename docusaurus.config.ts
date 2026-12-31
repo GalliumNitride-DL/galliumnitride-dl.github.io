@@ -1,6 +1,9 @@
 import type {Config} from '@docusaurus/types';
 import type {Options, ThemeConfig} from '@docusaurus/preset-classic';
+import pkg from './package.json';
 import {themes} from 'prism-react-renderer';
+
+const current = pkg.version.split('.').slice(0, 2).join('.');
 
 const config: Config = {
   title: 'DLFC Docs', tagline: 'Creator guides and references for DLFC UGC',
@@ -16,7 +19,7 @@ const config: Config = {
   presets: [['classic', {
     docs: {
       path: '.generated/docs', routeBasePath: '/', sidebarPath: './sidebars.ts',
-      lastVersion: 'current', versions: {current: {label: '0.5', banner: 'none'}},
+      lastVersion: 'current', versions: {current: {label: current, banner: 'none', path: '/'}},
       showLastUpdateAuthor: false, showLastUpdateTime: false,
     },
     blog: false, theme: {customCss: './src/css/custom.css'},
@@ -33,6 +36,7 @@ const config: Config = {
         {type: 'docSidebar', sidebarId: 'scripting', label: 'Scripting Reference', position: 'left'},
         {type: 'docSidebar', sidebarId: 'automation', label: 'MCP', position: 'left'},
         {type: 'search', position: 'right'},
+        {type: 'docsVersionDropdown', position: 'right', className: 'edition-switch'},
         {type: 'localeDropdown', position: 'right'},
       ],
     },
