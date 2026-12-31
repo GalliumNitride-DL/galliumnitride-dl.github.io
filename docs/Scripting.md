@@ -1,8 +1,17 @@
 # Scripting
 
-A **Script** asset contains Lua code and a list of properties. An **attachment** tells the editor where to run that code and what values to give it. You can attach the same script to several objects. Each attachment has its own values and its own copy of the script's local variables.
+You can use [Triggers](Guide/triggers.md) to send a broadcast when the Line enters an area. But what if you only want to send it the third time the Line enters? You need some way to remember how many times this has happened.
 
-Scripts run in an approved local **Playtest**. Opening the level, scrubbing the Timeline or turning on **Preview** leaves the code idle.
+**Scripts** let you write your own logic in Lua. A script can remember a value between events, respond to a turn, modify an object or draw on the camera image. See the [Scripting Reference](Scripting/README.md) for the functions and properties available to you.
+
+There are two places where you'll come across scripts in the editor.
+
+- A **Script** in Assets contains the Lua code and the definitions of the properties you want to expose.
+- A script **attachment** in the Inspector or Level Settings tells the editor where to run it and what values to give those properties.
+
+You can attach the same script to several objects. They share the code, but each attachment has its own property values and its own copy of the script's local variables. In the example above, each Trigger can keep its own count.
+
+> Scripts run in an approved local **Playtest**. Opening a level, scrubbing the Timeline or turning on **Preview** leaves the code idle.
 
 ## Script asset
 
@@ -15,15 +24,28 @@ Scripts run in an approved local **Playtest**. Opening the level, scrubbing the 
 | Edit Script | Opens the code and property definitions shared by all attachments. |
 | Properties and Attachments | Counts the fields defined on the asset and the instances using it in this level. An asset with no attachments won't run. |
 
+### Target
+
+The object a script is attached to is called its **owner**. **Target** determines which owners you can choose.
+
 | Target | Where to attach it | What it receives |
 |---|---|---|
 | Scene | **Level Settings → Scripts** | Events across the level, including successful turns of any Line. There is no owner. |
 | Object | **Inspector → Scripts** on an object | The owner is available as `ctx.owner`. Object-specific events depend on the owner's part in the event. |
 | Trigger | **Inspector → Scripts** on a Trigger | An object script restricted to Triggers. Its owner is the Trigger. |
 
-Changing Target leaves the source as you wrote it. Check any use of `ctx.owner` when switching to Scene. Assigning a Line reference to a property lets the script read that Line. It doesn't subscribe the owner to the Line's turns. See [who receives each callback](Scripting/Lifecycle.md).
+Changing **Target** leaves the source as you wrote it. Check any use of `ctx.owner` when switching to Scene.
+
+> Assigning a Line reference to a property lets the script read that Line. It doesn't make the script an attachment of the Line. See [who receives each callback](Scripting/Lifecycle.md).
 
 ## Script window
+
+<!-- Screenshot
+ID: script-editor-window
+Subject: Script window with Turn Meter open
+Show: The source editor, Attachments button, expanded Runner property, and Diagnostics button.
+Annotations: A — Source, B — Attachments, C — Script Properties, D — Diagnostics
+-->
 
 | Control | Function |
 |---|---|
@@ -35,11 +57,19 @@ Changing Target leaves the source as you wrote it. Check any use of `ctx.owner` 
 | Attachments | Lists the places that use this asset. Choose an entry to locate the corresponding attachment. The button is unavailable when the count is zero. |
 | Diagnostics | Opens the list of setup issues, syntax errors and messages from the current or most recent run. |
 
-The code is part of the level. Save the level to keep it. **Tab** inserts four spaces. **Ctrl+Z** undoes a burst of typing in this script. A pause, line break or paste starts a new step. **Ctrl+Y** or **Ctrl+Shift+Z** redoes it. If the next step in history belongs to another edit, use the main **Edit** menu. Playtest locks source editing, undo and redo.
+### Editing the source
+
+The code is part of the level. Save the level to keep it. **Tab** inserts four spaces.
+
+While editing a script, **Ctrl+Z** undoes a burst of typing in that script. A pause, line break or paste starts a new step. **Ctrl+Y** or **Ctrl+Shift+Z** redoes it. If the next step in History belongs to another edit, use the main **Edit** menu.
+
+> You can't edit the source, undo or redo during a Playtest.
 
 ## Script Properties
 
 Use **Script Properties → +** to choose a field type. Expand the row to edit its definition. The same field then appears on every attachment of this asset.
+
+For example, you might call a field **Number of visits** in the Inspector and use `visits` in Lua. In this case the **Label** is `Number of visits`, the **Key** is `visits` and the expression you use to read it is `ctx.props.visits`.
 
 | Field | Function |
 |---|---|
@@ -65,15 +95,29 @@ Use **Script Properties → +** to choose a field type. Expand the row to edit i
 | Broadcast Input | Subscribes this attachment to **OnBroadcast** for a matching channel name. |
 | Broadcast Output | Declares a channel this attachment can send to. |
 
-An optional reference can be empty. A reference that points to a missing object still needs fixing. Broadcast names are case-sensitive. An empty name makes no connection. Renaming a channel updates declared fields. Check names written directly in the code yourself.
+> An optional reference can be empty. A reference that points to a missing object still needs fixing.
+
+Broadcast names are case-sensitive. An empty name makes no connection. Renaming a channel updates declared fields. Check names written directly in the code yourself.
+
+### Reordering and deleting properties
 
 Drag the grip or use **Move Up** and **Move Down** to reorder the fields. To delete a field, first reset its overrides on any attachments that use them. **Delete Property** removes its definition. Check the script for any remaining uses of the key. See [Script properties](Scripting/Context/Properties.md) for access from Lua.
 
 ## Scripts on an object or the scene
 
-**+ Add Script** lists existing assets compatible with this owner. Expand an attachment to see **Enabled** and the fields defined by the script. Changing one of these fields overrides its default on this attachment. Other attachments keep their own values.
+**+ Add Script** lists existing assets that you can attach here. Expand an attachment to see **Enabled** and the properties defined in the Script window.
 
-**Enabled** controls whether this attachment runs. Hiding its owner with the object's own Enabled field can leave a script running. The drawing callback **OnRender** skips hidden owners.
+If you change one of these values here, it becomes an **override**. This attachment now uses the value you gave it, even if you change the default in the Script window later. All other attachments still use the default or their own overrides.
+
+<!-- Screenshot
+ID: script-attachment-overrides
+Subject: Script attachment in the Inspector
+Show: A Trigger's Open Bridge attachment with a changed property value, with the right-click menu showing the corresponding Reset command.
+-->
+
+> To stop an attachment from running, uncheck **Enabled** on the attachment itself. Hiding the object can leave its scripts running. The drawing callback **OnRender** skips hidden owners.
+
+### Execution order
 
 The editor delivers an event to eligible Scene scripts first, then to eligible objects in Hierarchy order, parents before children. On the same owner the list runs from top to bottom. Drag the grip to change that order. See [Order of execution](Scripting/Order.md).
 
@@ -99,11 +143,17 @@ Deleting the asset in **Assets** removes all its attachments after confirmation.
 
 ## Playtest and diagnostics
 
-**Level Checks** looks at the setup. **Validate** parses the selected source. Neither can tell you whether a callback will use the right object at the right time.
+**Level Checks** and **Validate** check different things. A script may pass both checks and still produce an error when it runs.
 
-Before choosing **Run Scripts**, review the code and its attachments. Approval applies to the open level and the reviewed setup. Changes to the scripts or their attachments can require approval again. Switching levels clears approval. A new Playtest clears the previous runtime log. Current setup issues can still appear.
+| Where to look | What you can check |
+|---|---|
+| Level Checks | Whether the attachments are set up correctly, including required references. |
+| Validate | Whether the selected source is valid Lua syntax. This doesn't run the code. |
+| Diagnostics | Setup issues, syntax errors and messages from Playtest. Select an entry to locate its field, attachment or source line when available. |
 
-Select a diagnostic to locate its field, attachment or source line when available. A script can pass validation and still fail at startup or during an event. The [Scripting Reference](Scripting/README.md) lists the available callbacks and members. [Validation and limits](Scripting/Limits.md) covers errors and execution budgets.
+> Before choosing **Run Scripts**, review the code and its attachments. Approval applies to the open level and the reviewed setup. Changes to scripts or their attachments can require approval again. Switching levels clears approval.
+
+A new Playtest clears the previous runtime log. Current setup issues can still appear. See [Validation and limits](Scripting/Limits.md) for errors and execution budgets.
 
 ## What happens after a turn or a respawn?
 

@@ -24,6 +24,10 @@ Use [Get Started](docs/Guide/Beginner/README.md) to hear the guide's voice. Use 
 - Give readers the right amount of detail. Explain why **Preview** can take control of a transform. Assume they know how to click a tab. Introduce a picker once and link to its controls when the details matter.
 - Prefer a direct statement to a slogan, a contrast or a string of commands. Use short paragraphs and complete sentences. Reserve numbered lists for operations whose order matters.
 
+In [The Ending Pyramid](docs/Guide/Beginner/Pyramid.md), we already have a level, but there's no way to finish it. That's enough reason to introduce a Trigger. Keep the reader's own level in view and allow them to make their own choices. A sentence such as “Give it a name” is fine when the choice really is theirs. If a name needs to match a broadcast, say so.
+
+A reference page can have the same voice. [Selection and History](docs/Guide/selection.md) starts by asking what **Ctrl+C** copies when you've clicked a Mesh's Position. Give the answer right away. Readers looking up a control shouldn't have to perform an exercise to find out how it works.
+
 ## Writing a field reference
 
 Start with what the object or system controls and where to find it. Use the editor's section titles as headings. A reader should be able to scan down the page in the same order as the Inspector.
@@ -51,6 +55,21 @@ That example explains a distinction. A series of steps for building an elevator 
 - Use a quotation for a short aside, alternative or exception. Keep prerequisites and consequences of destructive actions in the main text.
 - Write and review the text first. Add a real screenshot when it helps locate a control or interpret the result. Place it beside the relevant description. Use a close crop for a small module, the full window for navigation. Give the image meaningful alt text and a caption explaining what to notice. A picture must never be the only record of a required value.
 - Check each example against its screenshot, especially time, units, axis signs, checkboxes and identifiers. Check the result at the stated speed. Keep examples self-contained and make clear which settings the reader can change.
+
+## Planning screenshots
+
+Put each note on its own between paragraphs, immediately after the text it illustrates. Use a short, unique ID in each language. The subject names the feature. Describe what to select and what the reader should notice. Add annotations only when a label or arrow would help.
+
+```md
+<!-- Screenshot
+ID: example-material-users
+Subject: Objects using the same material
+Show: Select a material shared by two walls and show both references in the results.
+Annotations: Mark the material name and the two object names.
+-->
+```
+
+Run `npm run build:review` to see the notes in context. The checklist at `.work/screenshots.md` lists each source file and ID. The public build leaves the notes out. When a figure is ready, replace the whole comment with the image and caption. Keep any instructions a reader needs in the text.
 
 ## Review before publishing
 

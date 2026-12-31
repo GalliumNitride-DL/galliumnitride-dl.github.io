@@ -1,17 +1,30 @@
 # Creating Custom Shaders and Screen Filters
 
-A **Shader Graph** is an asset. Each node provides a value or performs an operation. A wire carries the result to another node. Follow the wires to **Output** to see which part of the picture the graph changes.
+The **Shader** field on a material determines how the editor draws the surface. For most objects you can simply use **Standard** and adjust the [material inputs](../Guide/materials.md).
 
-Choose **Assets → + → Create → Shader Graph**. The type you choose here determines where you can use the graph and which nodes and outputs are available. It stays fixed.
+What if you want the color of a wall to depend on how far away you are, or if you'd like the surface itself to move? You can specify how to calculate these values in a **Shader Graph**.
+
+A Shader Graph is an asset. You can create one under **Assets → + → Create → Shader Graph**. There are two types of graphs. Choose the type when you create the asset, since you can't change it later.
 
 | Type | Where to assign it | What an unmodified graph does |
 |---|---|---|
 | Lit | **Shader** in a [material](../Guide/materials.md). **New Graph** on a Standard material creates and assigns one for you. | Draws the surface using its material inputs. Supports Opaque, Fade and Transparent. |
 | Screen Filter | **Shader** on a **Screen Filter** in [Level Settings → Post-processing](../Guide/post-processing.md). | Passes the previous image through. Every occurrence in the stack has its own settings. |
 
-Use **Edit Graph** in the Inspector or on the effect to open the graph. An edit to the graph changes every material or effect using it. To change just one instance, look for its **Graph Properties** first.
+Use **Edit Graph** in the Inspector or on the effect to open the graph. Editing it changes every material or effect that uses it.
+
+> If you only want to change a value on one material, check its [Graph Properties](#graph-properties) first. You may be able to do this without editing the graph at all.
 
 ## Shader Graph window
+
+Each box on the canvas is a **node**. A node can supply a value, perform a calculation or read information from the scene. The connections between them are called **wires**. You can see what a graph does by following the wires back from its **Output** node.
+
+<!-- Screenshot
+ID: shader-graph-window
+Subject: Shader Graph window with a Lit graph open
+Show: A Checkerboard node connected to Base Color on Output, with a checker pattern visible on the preview plane.
+Annotations: A — Input port, B — Output port, C — Wire, D — Preview, E — Graph Properties
+-->
 
 | Toolbar control | Function |
 |---|---|
@@ -40,9 +53,17 @@ In Playtest, you can inspect the graph. Stop the run to edit it.
 
 Select a node to see its inputs and outputs in the sidebar. **Mode** appears on nodes that offer a choice of operations. The [Node Library](Nodes/README.md) lists the modes, ports, editable values and defaults for each node.
 
-A connected input shows its source. Disconnecting it restores the value that input uses without a wire. **Required** means the input needs a connection. Some nodes supply a value automatically, such as **Level Time** for a clock or **UV0** for the mesh's first set of texture coordinates.
+A connected input displays the node and port supplying its value. What happens if you disconnect it?
 
-A single number can feed a vector or color input. The editor repeats it across the components. For example, **Checkerboard** gives either 0 or 1. Connected to **Base Color**, it gives black or white. To change the arrangement of the squares, change the coordinates going into **UV**.
+- If there's an editable value on the input, that value takes effect again.
+- Some inputs use a default such as **Level Time** or **UV0** (the mesh's first set of texture coordinates).
+- **Required** means the input needs a connection.
+
+### Port types
+
+A single number can be connected to a vector or color input. The editor repeats the number for each component. For example, a **Checkerboard** node gives either 0 or 1. Connected to **Base Color**, it gives (0, 0, 0) or (1, 1, 1), i.e. black or white.
+
+To change the arrangement of the squares, change the coordinates going into **UV**.
 
 | Original UV | Rotate | Polar Coordinates |
 |---|---|---|
@@ -50,11 +71,16 @@ A single number can feed a vector or color input. The editor repeats it across t
 
 *The same checker at three sets of coordinates. These illustrations use dark blue for zero and cyan for one. The gold line marks the bottom edge.*
 
-Two ports can carry the same number of components and still be incompatible. A color and a direction have different meanings. A value calculated on the screen also arrives too late to move a vertex. See [Data types and execution stages](Types.md).
+> Even if two ports have the same number of components, a color and a direction have different meanings. Also, a value calculated on the screen arrives too late to move a vertex. See [Data types and execution stages](Types.md) if the editor rejects a connection.
 
 ## Lit output
 
-The **Vertex** section changes the shape you see. **Fragment** controls the appearance of the surface. **Inherit** leaves that input to the material. Connecting a wire supplies the final value for that input. To use the material's value in your calculation, read it with **Material Inputs**.
+The **Output** node of a Lit graph has two sections.
+
+- **Vertex** changes the positions of the vertices of the mesh.
+- **Fragment** determines how the surface looks at each point.
+
+An unconnected input marked **Inherit** uses the corresponding value supplied by the material. Once you connect a wire, the graph supplies that value instead. You can still read the original value from **Material Inputs** and use it in your calculation.
 
 | Field | Function |
 |---|---|
@@ -66,11 +92,17 @@ The **Vertex** section changes the shape you see. **Fragment** controls the appe
 | Alpha | Opacity in **Fade** or **Transparent**. Fade also fades highlights. Transparent can keep them. Opaque ignores this input. |
 | Normal (Tangent Space) | Surface direction in tangent space. A normal map changes the lighting on the surface while its silhouette stays the same. See the [texture nodes](Nodes/Texture.md) for sampling and unpacking. |
 
-With **Output** or the empty canvas selected, **Surface → Max Offset** sets the maximum absolute displacement on each local axis. It must be at least 0. A value of 0 prevents displacement. The renderer also uses this value to decide how far the mesh can extend beyond its original bounds. Offset never moves the collider, the Line's route or the object's Transform.
+### Max Offset
+
+Select **Output** or click an empty spot on the canvas to see **Surface → Max Offset**. This is the maximum distance the graph can move a vertex along each local axis. The renderer uses the same value to decide how far the mesh can extend beyond its original bounds. The minimum is 0, which prevents all displacement.
+
+> If you use Vertex Offset to move a road, the Line will still travel on the original ground. Displacing vertices leaves the collider and the object's Transform where they were.
 
 ## Screen Filter output
 
-**Sample Input** reads the picture at this point in the stack. Moving the filter past another effect changes which picture it reads. **Base Color** supplies the new RGB image. **Emission** is added to it. An unconnected Base Color keeps the incoming image.
+A **Screen Filter** operates on the image from the previous effect in the [post-processing stack](../Guide/post-processing.md). If it's the first effect, it receives the camera image. Moving the filter up or down the list can therefore change the result even if the graph stays exactly the same.
+
+**Sample Input** reads this incoming picture. **Base Color** supplies the new RGB image. **Emission** is added to it. Leaving Base Color unconnected keeps the incoming image.
 
 ![Screen Filter graph with its starter wire and a selected effect in Level Settings](/media/reference/ScreenFilter.png)
 
@@ -97,7 +129,15 @@ The Screen Filter preview uses a test picture. Use **Camera Preview** to see the
 
 ## Graph Properties
 
-A property is a named input that can feed several nodes. **Graph Properties → +** defines one. **Convert to Property** turns an eligible constant into a property. Drag the property onto the canvas or choose **Add Property Node** to use it in a calculation. Defining the property alone won't change the picture.
+You can use the same graph on several materials and still give each material a different color, texture or other value. To do so, declare a **property** in the graph and check **Exposed**. Each material can then override the property's default. The same applies to individual Screen Filter effects.
+
+**Graph Properties → +** adds a property. You can also use **Convert to Property** on an eligible constant. Drag a property onto the canvas, or choose **Add Property Node**, to use it in a calculation. You can refer to a property in several places.
+
+<!-- Screenshot
+ID: shader-graph-exposed-property
+Subject: A graph property and its material override
+Show: The same Float property expanded in Graph Properties and in the material Inspector with a different value. Keep Exposed and Limit Range visible.
+-->
 
 | Field | Function |
 |---|---|
@@ -114,7 +154,11 @@ Drag the grip to change the field order. The property's menu includes **Find Ref
 
 *One graph can produce different strengths of the same filter. Here Amount feeds Lerp. At 0 you see the original image. At 1 you see its inverse.*
 
+> Adding a property alone won't change the appearance of the object. Check that a wire from its property node eventually reaches an input on **Output**.
+
 ## Instructions
+
+The editor compiles a graph into instructions that calculate the values you connected to **Output**. This happens automatically whenever you change the graph.
 
 The status bar reports **Compiling**, **Compiled** or **Error**. Open **Instructions** to inspect the compiled program. **Copy Instructions** includes the raw instructions even when their sections are folded.
 

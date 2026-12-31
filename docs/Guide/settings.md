@@ -2,7 +2,9 @@
 
 When you select an object, you can change its properties in the Inspector. Where do you change the properties of the level itself?
 
-Open **Window → Level Settings**. On a touchscreen, tap the sliders in the upper left. Unlike your Preferences, these settings are saved with the level.
+Open **Window → Level Settings**. If you're using the Touch workspace, tap the sliders in the upper left.
+
+> **Level Settings** are saved with the level. **Preferences** belong to your copy of the editor. For example, everyone who opens your level will hear the same music, but they can each choose their own UI scale.
 
 | Section | What you can change or inspect |
 |---|---|
@@ -19,7 +21,15 @@ Open **Window → Level Settings**. On a touchscreen, tap the sliders in the upp
 
 ## Music
 
-A level can have one music track. Save the level before importing music. You can use an MP3, Ogg Vorbis (`.ogg`) or WAV file from 2 seconds to 5 minutes long, up to 12 MiB.
+You can assign one music track to your level. [Save the level](files.md) before importing music.
+
+The editor accepts MP3, Ogg Vorbis (`.ogg`) and WAV files. The track must be between 2 seconds and 5 minutes long, and the file can be up to 12 MiB.
+
+<!-- Screenshot
+ID: level-music-track
+Subject: Music and Timeline
+Show: A level with a music track assigned. Include the track name, Replace and Clear buttons and the corresponding waveform in the Timeline.
+-->
 
 | Control | Function |
 |---|---|
@@ -28,23 +38,43 @@ A level can have one music track. Save the level before importing music. You can
 | Replace | Appears in place of **Import** when a track is assigned. Replaces the current file and waveform. |
 | Clear | Removes the music and its waveform from the level. |
 
-Keep your original music file. **Replace** and **Clear** remove the old copy from the level. Neither retimes your waypoints or animations. If you replace a track with a version that has an extra second of silence at the beginning, your turns will now be a second early.
+Keep your original music file. **Replace** and **Clear** remove the old copy from the level.
 
-The level can continue after the music ends. Use the [Level Complete](triggers.md#action-reference) action to finish a run.
+> The times of your waypoints and animations stay the same when you replace the music. For example, if the new track has an extra second of silence at the beginning, all the turns you've recorded will now be a second early.
+
+The level can continue after the music ends. Use the [Level Complete](triggers.md#action-reference) action to finish the level.
 
 ## Environment
 
+### Gravity
+
 **Gravity** is the downward acceleration in level units per second squared, from 0 to 100. The default is 9.81. With the same initial jump speed, a larger value makes the Line land sooner.
 
-**Fog** enables fog for the level and displays the fields below. If you just want to see through the fog while editing, turn off **Fog** on the toolbar. The level will still have fog in Playtest.
+### Fog
+
+There are two **Fog** switches in the editor.
+
+- **Level Settings → Environment → Fog** enables fog in the level. Turn it on to display the fields below.
+- **Fog** in the toolbar controls whether you see the fog in the Viewport while editing. You can turn it off to see distant objects more clearly without affecting Playtest.
+
+The farther an object is from the camera, the more it blends into the fog. **Mode** determines how quickly this happens.
 
 | Field | Function |
 |---|---|
-| Mode | **Linear** uses a start and end distance. **Exponential** and **Exponential Squared** use density. At the same density, Exponential Squared generally leaves the foreground clearer and obscures distant objects more quickly. |
+| Mode | **Linear** uses a start and an end distance. **Exponential** and **Exponential Squared** use density. |
 | Color | The color distant surfaces blend into. |
 | Start distance | In Linear mode, the distance from the camera where fog starts to appear. |
 | End distance | In Linear mode, the distance where fog reaches full strength. Keep it greater than **Start distance**. Both distances are in level units, up to 100,000. |
 | Density | In either exponential mode, how quickly the fog thickens with distance. The range is 0 to 1. At 0 there is no visible fog. |
+
+At the same density, **Exponential Squared** generally leaves the foreground clearer than **Exponential** and obscures distant objects more quickly.
+
+<!-- Screenshot
+ID: level-fog-modes
+Subject: Fog modes
+Show: A row of objects receding from the same camera in the three modes. Use identical density in both exponential modes.
+Annotations: A — Linear, B — Exponential, C — Exponential Squared
+-->
 
 ## Scripts
 
@@ -52,8 +82,10 @@ The level can continue after the music ends. Use the [Level Complete](triggers.m
 
 Expand an attachment to see **Enabled** and the properties that script defines. The values you enter here apply to this attachment. **Reset Overrides** in its context menu restores the script's defaults. Drag the grip to reorder attachments. The trash button removes the attachment and leaves the script in Assets.
 
-## Animate a level setting
+## Animating level settings {#animate-a-level-setting}
 
-Choose **Edit → Deselect All** and open **Animation**. The target should read **Scene**. Scene tracks can animate gravity, fog distances, colors, lighting strengths and individual effects. You still choose the fog mode and ambient light mode in Level Settings.
+If you open the Animation window with an object selected, you'll see that object's animation tracks. To animate the level itself, choose **Edit → Deselect All**. The target in Animation should now read **Scene**.
+
+You can animate gravity, fog distances, colors, lighting strengths and individual post-processing effects. The fog mode and ambient light mode stay fixed.
 
 See the [animation property reference](properties.md) for the available fields. Use [Preview](editor.md#preview-timing) to inspect a change at a particular time.

@@ -1,6 +1,8 @@
 # Shader Reference
 
-A shader graph computes values for a surface or a camera image. Connect the outputs of nodes to the inputs of one fixed **Output** node. DLFC compiles the graph to instructions that its shader interpreter runs at draw time.
+In the [Manual](Examples.md), we use a shader graph to change the appearance of a material or apply an effect to the camera image. Either way, the graph has a single **Output** node. What you connect to its inputs determines what you see.
+
+This section explains what each node does and how you can connect it to other nodes. You'll also find the instructions the editor generates for a typical use of each node.
 
 | Question | Reference |
 |---|---|
@@ -8,7 +10,7 @@ A shader graph computes values for a surface or a camera image. Connect the outp
 | Why won't these ports connect? | [Data types and execution stages](Types.md) covers conversions, defaults and stage restrictions. |
 | What does a graph cost? | [Compiler output and limits](Performance.md) explains the Instructions view, budgets and failure modes. |
 
-New to graphs? [Look up the graph editor and its settings](Examples.md) in the Manual. To inspect finished graphs, open [Shader Lab](../Guide/shader-lab.md).
+You can open [Shader Lab](../Guide/shader-lab.md) to inspect some finished graphs.
 
 ## Choose a target
 

@@ -20,7 +20,7 @@ Then we create the second half of the pyramid. Instead of repeating the steps ab
 
 ## Open Pyramid with a Trigger
 
-In the previous section we [animated the wall](Animation.md#move-the-wall) with the **Game Start** track, which runs as soon as the level starts. Now we will use a **Broadcast** track to wait for a signal before starting the animation. The signal is sent by a **Trigger** and we call it a **Broadcast**.
+In the previous section we [animated the wall](Animation.md#animate-the-wall) with the **Game Start** track, which runs as soon as the level starts. Now we will use a **Broadcast** track to wait for a signal before starting the animation. The signal is sent by a **Trigger** and we call it a **Broadcast**.
 
 When creating the Broadcast track, we assign it a **Broadcast ID** to listen for. We give it a name, such as `open`. When a Trigger sends a Broadcast with the ID `open`, the Broadcast track will start running its animation nodes.
 

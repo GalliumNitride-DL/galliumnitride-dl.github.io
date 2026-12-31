@@ -1,6 +1,17 @@
 # Easing and curves
 
-**Interpolation** on a node and **Outgoing** on a key determine how a value travels from its start to its destination. Duration determines *when* it arrives. The shape determines how much of the change has happened along the way.
+Suppose we want to raise a wall by 10 units in 2 seconds. How far should the wall have moved after the first second?
+
+If the wall is moving at a constant speed, the answer is 5 units. But we might want it to start slowly and accelerate as it rises. In this case it should have moved less than 5 units.
+
+This is what **Interpolation** on an [animation node](animation.md) controls. In the [Keyframes window](keyframes.md) the equivalent setting is called **Outgoing**. It determines the change between the selected key and the next key on the same property.
+
+<!-- Screenshot
+ID: animation-interpolation
+Subject: Interpolation controls
+Show: The Ease dropdown with curve thumbnails and the same field switched to Curve.
+Annotations: A — Ease, B — Curve
+-->
 
 | Control | Meaning |
 |---|---|
@@ -21,15 +32,21 @@
 | Back | Travels briefly outside the ordinary range. **In Back** moves away from the destination first. **Out Back** goes past it before returning. **In Out Back** does both. |
 | Smooth Step | A smooth start and finish with zero slope at both ends. |
 
-A property can have its own limits. If the value reaches a limit, you may see a flat part of the motion even though the curve continues past it.
+> A property can have limits of its own. If the value reaches a limit, you may see a flat part of the motion even though the curve continues past it.
 
-## Shape timing with a curve
+## The curve editor {#shape-timing-with-a-curve}
 
-Click the small plot to open the curve editor. For animation, the horizontal axis is the fraction of elapsed time. The vertical axis is the fraction of the change. The dotted lines mark 0 and 1. A point at (0.5, 0.25) means one quarter of the change has happened halfway through.
+Click the small plot in a Curve field to open the curve editor.
 
 ![Curve editor with point and tangent controls.](/media/reference/CurveActions.png)
 
-*The plot selects a point. The fields underneath let you enter its exact coordinates.*
+*The horizontal axis represents time and the vertical axis represents progress through the animation. Use the fields below the plot to enter the exact coordinates of the selected point.*
+
+For an animation, both axes are relative. On the horizontal axis, 0 is the beginning and 1 is the end. On the vertical axis, 0 is the initial value and 1 is the destination. The two dotted lines indicate these values.
+
+In the example above, a point at (0.5, 0.25) means the wall has risen 2.5 units after 1 second. Changing the Duration to 4 seconds would make it reach this point after 2 seconds instead.
+
+### Controls
 
 | Control | Effect |
 |---|---|
@@ -45,13 +62,15 @@ Click the small plot to open the curve editor. For animation, the horizontal axi
 | Trash | Deletes the selected interior point. **Delete** or **Backspace** does the same. Both endpoints must remain. |
 | × | Closes the picker and keeps your edits. |
 
+### Endpoints
+
 On an **animation node**, the last value is fixed at 1. Changing the first value can make the animation jump as it starts. On a **keyframe transition**, the first and last values are fixed at 0 and 1 so the curve passes through both keys.
 
-A [particle curve](particles.md) can represent a quantity or multiplier. Check its axis labels and the module’s units. A particle’s age, speed and distance are different inputs even when the plots look alike.
+> A [particle curve](particles.md) can represent a quantity or multiplier. Check the axis labels and the module’s units. A particle’s age, speed and distance are different inputs even when the plots look alike.
 
 ## Tangents and undo
 
-A tangent sets the slope at a point. A horizontal tangent means the value is momentarily changing at zero speed.
+The tangent determines how steep the curve is at a point. The steeper the curve, the faster the value changes. A horizontal tangent means the value is momentarily changing at zero speed.
 
 | Mode | Effect |
 |---|---|
@@ -61,8 +80,19 @@ A tangent sets the slope at a point. A horizontal tangent means the value is mom
 | Free | Lets you drag the handles. Linked handles share a slope. Break the link to edit the incoming and outgoing slopes separately. |
 | Step | Holds this point’s value until the following point. |
 
-With a single continuous key selected, open its **Outgoing** curve. **Match Incoming** on the first point copies the ending slope of the preceding transition. **Match Outgoing** on the last point copies the starting slope of the next transition. A missing or held neighbor gives a flat tangent. Matching copies the slope once. The two curves remain independent.
+### Matching adjacent keyframes
 
-The slopes are measured on the 0–1 axes. Identical slopes can still give different speeds in the level if the two transitions cover different distances or take different amounts of time.
+Select a single key on a continuous property and open its **Outgoing** curve. You can match the slope at either end to the neighboring transition.
 
-While the picker is open, **Ctrl+Z** undoes one adjustment. **Ctrl+Y** or **Ctrl+Shift+Z** redoes it. One drag counts as one edit. Fit, zoom and pan leave the history alone. Click outside, press **Esc** or use **×** to finish. The remaining edits become one entry in [History](selection.md#return-to-an-earlier-edit).
+| Point selected | Command | Slope to copy |
+|---|---|---|
+| First | **Match Incoming** | The ending slope of the preceding transition. |
+| Last | **Match Outgoing** | The starting slope of the next transition. |
+
+A missing or held neighbor gives a flat tangent. Matching copies the slope once. Editing one curve later leaves the other alone.
+
+> The slopes are measured on the 0–1 axes. Identical slopes can still give different speeds in the level if the two transitions cover different distances or take different amounts of time.
+
+### Undo
+
+While the picker is open, **Ctrl+Z** undoes one adjustment. **Ctrl+Y** or **Ctrl+Shift+Z** redoes it. One drag counts as one edit. Fit, zoom and pan leave the history alone. Click outside, press **Esc** or use **×** to finish. The remaining edits become one entry in [History](selection.md#undo).

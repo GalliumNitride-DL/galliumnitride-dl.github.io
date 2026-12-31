@@ -1,18 +1,24 @@
 # Animation properties
 
-Select an object or material, open **Animation**, and add a property node. To key several properties on one clock, add a **Keyframe** node and choose **+ Add Property**. Deselect objects and assets to animate the scene.
+These tables list the properties you can animate in DLFC Level Editor 0.5.
+
+Which properties appear in the editor depends on what you have selected. For instance, a Mesh has a Position property you can animate. A Line has a Position field in the Inspector too, but its path during a run is determined by gameplay.
+
+The **Control** column gives the name to look for under **Add Node** in the [Animation window](animation.md) or **+ Add Property** in the [Keyframes window](keyframes.md). Deselect objects and assets to see the properties of the scene itself.
 
 - **Float and vector** nodes can use an absolute target or a delta. Vector channels animate all components together.
 - **Boolean** nodes switch instantly. Boolean keys hold their value until the next key.
 - **Color** keys and nodes use absolute values. Only Albedo and particle Start Color include alpha. HDR colors can go above 1.
 
-Use the **Control** column to find a field in the editor. **Property path** is its identifier for [MCP](../MCP/Tools.md). The `animation` tool’s `read` operation lists the properties, limits and interpolation modes for the selected target.
+> A field can still be available for animation when the corresponding feature is turned off. For instance, changing Shadow Strength only becomes visible when the Light casts shadows.
 
-These are the built-in properties in 0.5. A field can still be available for animation when its effect is turned off. For instance, changing Shadow Strength only becomes visible when the Light casts shadows. Asset references stay fixed. You can animate the referenced material itself.
+**Property path** is the identifier used by [MCP](../MCP/Tools.md). The `animation` tool’s `read` operation lists the properties, limits and interpolation modes for the selected target. If you're using the editor directly, you can ignore this column.
 
 ## Objects
 
-A [Line](line.md) gets its position and heading from gameplay or recorded waypoints. It can animate Enabled, but none of its three Transform channels. A Follow Camera allows Rotation only, which controls the orbit around the target. Disabling an object hides it while tracks can still receive broadcasts.
+The three Transform properties are in local space. A [Line](line.md) follows gameplay or recorded waypoints, so only Enabled can be animated on it. Of the three Transform properties, a Follow Camera supports only Rotation. This controls the camera's orbit.
+
+> Disabling an object hides it. Its animation tracks can still receive broadcasts.
 
 | Control | Property path | Type | What the animation changes |
 |---|---|---|---|
@@ -65,7 +71,7 @@ Color controls RGB. Use Opacity for transparency. A wave keeps moving while you 
 
 ## Materials
 
-Select the [material](materials.md) in Assets. All objects using it share its animation. A Lit graph can replace individual material inputs. Check which outputs the graph drives if an animated input has no visible effect. See [Graph Properties](#graph-properties) for custom controls.
+Select the [material](materials.md) in Assets. The reference on the object stays fixed. All objects using the material share its animation. A Lit graph can replace individual material inputs. Check which outputs the graph drives if an animated input has no visible effect. See [Graph Properties](#graph-properties) for custom controls.
 
 | Control | Property path | Type | What the animation changes |
 |---|---|---|---|
@@ -123,7 +129,7 @@ Each [effect](post-processing.md) has its own **Enabled** field. For Tone Mappin
 
 ## Graph Properties
 
-Only **Exposed** graph properties can be animated on a material or Screen Filter. Texture references stay fixed. A property can remain unwired, in which case animating its value has no visible effect.
+Only **Exposed** graph properties can be animated on a material or Screen Filter. Texture references stay fixed. A property can be exposed even if it isn't connected to anything. If changing the value has no visible effect, check which input it feeds in the [Shader Graph](../ShaderGraph/Examples.md).
 
 | Target | Path |
 |---|---|

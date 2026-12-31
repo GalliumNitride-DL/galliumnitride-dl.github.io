@@ -1,6 +1,8 @@
 # Triggers, Trigger Actions and Broadcasts
 
-A **Trigger** is an invisible volume. When a Line enters it, turns in it or leaves it, the Trigger runs a list of **Actions**. An action can do something directly, like turning the Line, or send a message to any number of animation tracks. We call the message a **broadcast**.
+A **Trigger** lets you specify what should happen when a Line reaches a particular place in the level. In [The Ending Pyramid](Beginner/Pyramid.md#open-pyramid-with-a-trigger), we used one Trigger to open the pyramid and another to finish the level.
+
+There are two parts to a Trigger. **Activation** determines when it fires. The **Actions** list determines what happens each time it fires. A single Trigger can perform several actions, including sending a message to one or more animation tracks. We call this message a **broadcast**.
 
 ## Trigger settings {#choose-when-to-fire}
 
@@ -18,7 +20,7 @@ Select the Trigger to see its outline in the Viewport. The volume is centered on
 
 The minimum size along each axis and the minimum radius are 0.01. Allow some room along the direction of travel. A fast Line can cross a very thin Trigger between two physics updates.
 
-**Repeatable** doesn't make a Trigger fire continuously. For **Enter** to fire again, the same Line has to leave and come back, or another Line has to enter. A **Turn** Trigger can fire several times without the Line leaving. Returning to a [Crown](checkpoints.md#check-a-crown-rewind) before a one-use Trigger fired makes it available again.
+> **Repeatable** doesn’t make a Trigger fire continuously. For **Enter** to fire again, the same Line has to leave and come back, or another Line has to enter. A **Turn** Trigger can fire several times without the Line leaving. Returning to a [Crown](checkpoints.md#check-a-crown-rewind) before a one-use Trigger fired makes it available again.
 
 ![The green Trigger in front of the ending pyramid, with its Broadcast action in the Inspector](/media/first-light/gate.png)
 
@@ -26,13 +28,25 @@ The minimum size along each axis and the minimum radius are 0.01. Allow some roo
 
 ## Actions {#action-reference}
 
-Use **+ Add Trigger Action** to search for an action. Expand its row to edit it, drag the grip to move it or use the trash button to remove it. Order matters. If you want the Line to turn in a new direction right away, put **Set Line Next Way** *before* **Line Turn**.
+The Trigger performs its actions from top to bottom. For example, to turn the Line toward a new direction, put **Set Line Next Way** *before* **Line Turn**. Reverse their order and the Line will turn in the old direction first.
+
+<!-- Screenshot
+ID: triggers-action-order
+Subject: Two actions on the same Trigger
+Show: Set Line Next Way followed by Line Turn. Expand both entries, showing the Direction field and the target Line.
+-->
+
+Use **+ Add Trigger Action** to search for an action. Expand its row to edit it, drag the grip to move it or use the trash button to remove it.
 
 Right-click an action for **Copy Action**, **Paste Action Before** and **Paste Action After**. Right-click the **Actions** header to **Append Action** or copy and paste the whole list. Pasting a list replaces the existing actions. You can edit several Triggers together if they have the same action types in the same order.
 
 ### Line actions
 
-When you see **Line**, **None (the triggering line)** means the Line that activated the Trigger. You can choose another Line to act on instead. Any Line can still activate the Trigger. If a named Line has been deleted, the action is skipped.
+If your level has more than one Line, the Line that activates a Trigger and the Line affected by an action can be different.
+
+The **Line** field on an action determines which Line it affects. **None (the triggering line)** uses the Line that activated the Trigger. If you assign a specific Line and later delete it, the action is skipped.
+
+> Choosing a Line on the action still allows *any* Line to activate the Trigger.
 
 | Action | Settings and behavior |
 |---|---|
@@ -58,13 +72,15 @@ For each of the following actions, choose the object to affect in **Particle Sys
 
 ### Broadcast and level actions
 
+A **Broadcast** can start any number of tracks. The last two actions below end the run for the entire level.
+
 | Action | Settings and behavior |
 |---|---|
 | **Broadcast** | Enter the channel name in **Broadcast**. The **Line** field identifies the Line associated with the message. All matching tracks receive it. |
 | **Level Complete** | Ends the run successfully for the whole level, regardless of which **Line** you choose. |
 | **Level Fail** | Kills the specified **Line** and ends the run even if **Over When Die** is off. **Cause** records **Obstacle**, **Water**, **Air** or **Custom**. This also disables the usual **Respawn** shortcut. |
 
-Put **Level Complete** and **Level Fail** last. The remaining actions won't run once the level has ended.
+> Put **Level Complete** and **Level Fail** last. The remaining actions won’t run once the level has ended.
 
 ## Broadcast channels {#open-a-gate-with-a-broadcast}
 
@@ -74,11 +90,24 @@ A **Broadcast** action is a sender. A [Broadcast track](animation.md) is a recei
 
 *One message starts both halves of the pyramid moving. If you followed [The Ending Pyramid](Beginner/Pyramid.md#open-pyramid-with-a-trigger), your channel is called `open` with a lowercase o. Either spelling works if all three names match.*
 
-Sending the same message again restarts the receiving tracks from the most recent send. If you respawn, later sends are discarded and the tracks resume from the last send that still applies. Use Playtest to check the timing. Scrubbing the Timeline alone can't tell when a player will enter a Trigger.
+### Sending the same message again
+
+Every matching track starts over when it receives the message again. Suppose we have a ten-second animation and a Trigger sends its broadcast at 5 seconds and again at 12 seconds.
+
+- At 13 seconds, the animation is one second into its second run.
+- If you respawn at 8 seconds, the second broadcast is discarded. The animation is now three seconds into its first run.
+
+> Use Playtest to check the timing. Scrubbing the Timeline alone can't tell when the player will enter the Trigger.
 
 ## Broadcasts window {#trace-a-broadcast}
 
 Open **Window → Broadcasts** to see which Triggers and tracks use a channel.
+
+<!-- Screenshot
+ID: triggers-broadcasts-window
+Subject: The Broadcasts window
+Show: Select the open channel from The Ending Pyramid after a Playtest. Show the sender, both receiving tracks and the time of the send under Activity Last Run.
+-->
 
 | Control | What it shows |
 |---|---|

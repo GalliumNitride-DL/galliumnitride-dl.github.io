@@ -1,10 +1,12 @@
 # Level Statistics and Level Checks
 
-The last two sections of **Level Settings** describe the current level. Use **Level Statistics** to see what the level contains and **Level Checks** to locate problems in it.
+At the bottom of **Level Settings**, you'll find **Level Statistics** and **Level Checks**. The former tells you what's in your level. The latter helps you locate problems such as a missing asset or a broadcast message that nobody receives.
 
-## Read the statistics
+## Level Statistics {#read-the-statistics}
 
 The first few rows show **Objects**, **Animation tracks**, **Assets** and, if available, **Music duration**. Expand **More** for the breakdown.
+
+### Objects and animations
 
 | Statistic | What the editor counts |
 |---|---|
@@ -14,17 +16,29 @@ The first few rows show **Objects**, **Animation tracks**, **Assets** and, if av
 | Triggers / Trigger actions | The number of Trigger objects and the total number of actions in their lists. |
 | Waypoints | Waypoints on all Lines. |
 | Broadcast channels | Distinct nonempty message IDs used by Trigger actions and animation tracks. Sending the same message several times still uses one channel. |
+
+### Assets and files
+
+| Statistic | What the editor counts |
+|---|---|
 | Assets | Entries in the level's asset library, including the contents of imported models. |
 | Referenced assets | Distinct assets the checker finds references to. A material used by ten objects counts once. A texture can count because a material refers to it, even if you never placed that material on a Mesh. |
 | Unused assets | The difference between **Assets** and **Referenced assets**. Check [Find References](assets.md) before deleting anything. |
 | Known file size | Total size in bytes of the source files the editor could measure, including music. A file at the same path counts once. The size of the saved bundle can differ. |
 | Unknown files | Files whose size couldn't be determined. An unsaved level might have no folder to check yet. |
+| Music duration / Music format | The track's length in seconds and its file extension. The duration says nothing about where the level ends. |
+
+### Meshes
+
+Suppose we have a mesh with 100 triangles. If we use it on ten objects, how many triangles do we have? The editor gives you both numbers. This mesh contributes 100 to **Unique mesh triangles** and 1,000 to **Placed mesh triangles**.
+
+| Statistic | What the editor counts |
+|---|---|
 | Unique mesh triangles | Triangles in the mesh assets the editor could load. Each mesh counts once, including all its submeshes. |
 | Placed mesh triangles | Triangles counted once per Mesh object using the asset, including children. This includes objects outside the camera's view. |
 | Unknown meshes | Mesh assets the editor couldn't include in the triangle counts. |
-| Music duration / Music format | The track's length in seconds and its file extension. The duration says nothing about where the level ends. |
 
-The triangle counts are useful for comparing two versions of a level. They don't tell you how many triangles a particular camera draws in a frame.
+> Both counts cover the level as a whole. The number of triangles that a particular camera draws can change from frame to frame.
 
 ### Particle preview
 
@@ -37,9 +51,15 @@ When you preview a level with [particle systems](particles.md), **More** also sh
 | Child capacity | Space reserved for sub-emitters. Some of these slots can be empty. |
 | Child systems skipped | Sub-emitter links the preview couldn't allocate within the child system or particle limits. |
 
-## Resolve an issue
+## Level Checks {#resolve-an-issue}
 
-Choose **Check Level** to refresh the report. Expand an issue to see all the locations involved. Click a location to select the object or asset in its Inspector, or to open the corresponding track in Animation. In **Action 3**, for example, 3 means the third action on that Trigger.
+Choose **Check Level** to refresh the report. Expand an issue to see where it occurs. Clicking a location selects the object or asset in its Inspector, or opens the corresponding track in Animation. If the location reads **Action 3**, for example, check the third action on that Trigger.
+
+<!-- Screenshot
+ID: level-check-broadcast
+Subject: Level Checks with an expanded broadcast issue
+Show: A Trigger sending a message with no receiver. Include the message name, the clickable Trigger and the action number in the report.
+-->
 
 | Finding | What to check |
 |---|---|
@@ -53,4 +73,6 @@ Choose **Check Level** to refresh the report. Expand an issue to see all the loc
 | Shader graph or shader assignment | Open the graph and read its compilation error. Check that the assigned graph and its property values are valid for the [material](materials.md) or [screen filter](post-processing.md) using it. |
 | Script setup | Check the [attachment](../Scripting/Attachments.md), the script's target and any required property values. |
 
-Run **Check Level** again after making changes. **No issues found** means these checks passed. The editor can't tell whether the player can make a jump, survive a respawn or reach the finish. Test those in Playtest before [sharing the level](files.md#before-sending-a-level).
+Run **Check Level** again after making changes.
+
+> **No issues found** means the level passed the checks above. The editor can't tell whether the player can make a jump, survive a respawn or reach the finish. We recommend testing those yourself in Playtest before [sharing the level](files.md#before-sending-a-level).

@@ -2,7 +2,11 @@
 
 [Download Script Lab](/samples/Script%20Lab.dlfclevel) | [Scripting reference](README.md)
 
-Guide a signal across a suspended causeway. The golden Line takes four corners automatically. Each turquoise relay sends a pulse. The third pulse raises a bridge ahead of the Line. The complete trip takes about 14 seconds and uses no external media.
+In this level, the Line passes three turquoise relays. Each relay sends the same broadcast. The bridge ahead of the Line should rise only when the Line has passed all three.
+
+An ordinary Broadcast track would start playing at the first relay. Here we use a Scene Script to count how many signals we've received so far. On receiving the third signal it sends a different broadcast to raise the bridge.
+
+The complete trip takes about 14 seconds and uses no external media. The Line takes all four turns automatically.
 
 ![Three relay stations send pulses toward a bridge. The Crown comes after the second pulse and the third pulse raises the bridge.](/media/lua/relay.svg)
 
@@ -15,6 +19,8 @@ Guide a signal across a suspended causeway. The golden Line takes four corners a
 3. Click the play area or press **Space** once. Watch the turquoise bars and the two counters in the upper left. Native Trigger actions handle the turns. You can leave the controls alone.
 4. At **Level complete**, open **Collections**. Choose **Respawn** beside **Halfway Crown**. Check the readout before continuing, then click or press **Space** to cross the bridge again.
 
+When you respawn from **Halfway Crown**, the Line has already passed two relays. This gives us a convenient way to check whether the script handles respawn correctly.
+
 | Moment | Pulses | Turns | Diamonds | Bridge |
 |---|---:|---:|---:|---|
 | Start | 0 | 0 | 0 | Lowered |
@@ -23,7 +29,9 @@ Guide a signal across a suspended causeway. The golden Line takes four corners a
 | Waiting after respawn | 2 | 1 | 1 | Lowered |
 | Finish again | 3 | 4 | 3 | Raised |
 
-**Restart** resets both counters. If the bars stay empty, confirm you started an approved playtest. Timeline scrubbing never runs Lua. Check **Diagnostics** for a missing reference or a script error.
+**Restart** resets both counters. Respawning leaves two pulses in the counter, so the third relay can raise the bridge again.
+
+> If the bars stay empty, check whether you approved scripts in Playtest. Scrubbing the Timeline never runs Lua. **Diagnostics** can help you find a missing reference or a script error.
 
 ## Trace the signal
 
@@ -38,7 +46,7 @@ Guide a signal across a suspended causeway. The golden Line takes four corners a
 | [Beacon](/samples/ScriptLab/Beacon.lua) | **Station 1 → Pulse light 1** | A sine wave sets point light intensity from `ctx.time`. The same calculation runs on load, each advancing step and immediately after a jump. |
 | [Starburst](/samples/ScriptLab/Starburst.lua) | **03 Collections → Diamond 1** | The **Sparkles** override gives each Diamond its own emitter. The burst is queued on pickup. |
 
-The first broadcast reaches SignalBoard after the action queue has been flushed for that step. A broadcast it queues in response waits for the next advancing step. The bridge has plenty of time to rise before the Line arrives.
+When SignalBoard receives `Relay.Pulse`, the editor has already processed the actions for that step. The newly issued `Bridge.Open` broadcast therefore has to wait until the next step. The distance from the third relay to the bridge still gives it plenty of time to rise. See [Order of execution](Order.md).
 
 ## Experiment on a copy
 

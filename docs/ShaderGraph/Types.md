@@ -2,7 +2,9 @@
 
 [Shader Reference](README.md) | [Node Library](Nodes/README.md)
 
-When a wire fails, check the **destination**. A socket needs both a compatible value and data available at the stage where it runs. The node tables show the display name, stable key, type and fallback for each socket.
+Why can you connect a Float to **Base Color**, but not a Vector2? And why can't you connect **Screen Position** to **Vertex Offset**, even if you convert it to a Vector3?
+
+The first question has to do with the type of value the input accepts. The second has to do with when that value becomes available. Both matter when connecting nodes.
 
 ## Choose the right wire
 

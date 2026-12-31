@@ -2,24 +2,31 @@
 
 ## Arrange the workspace
 
-You can drag, drop, resize and float the windows to suit your workflow. Except for the Viewport, which stays docked all the time.
+You can drag, drop, resize and float the windows to suit your workflow. The Viewport is the one exception. It always stays docked.
 
 **Window → Pane Window** switches a panel between a floating window inside the editor and a docked tab. **Window → Reset Layout** restores the default arrangement.
 
 On a phone or tablet, see [Touch controls](touch.md) for the equivalent drawers and full-screen editors.
 
+<span id="toolbar-a"></span>
+
 ## Toolbar
 
-[Toolbar Screenshot with Move, Rotate, Scale marked A, Global/Local marked B, Center/Pivot marked C, Playtest marked D, Play/Pause marked E, Stop/Step marked F, Playback speed marked G, Time and progress marked H, Preview marked I, Fog marked J]
+<!-- Screenshot
+ID: desktop-toolbar
+Subject: Desktop toolbar
+Show: Show the entire toolbar with an object selected.
+Annotations: A — Move, Rotate, Scale, B — Global / Local, C — Center / Pivot, D — Playtest, E — Play / Pause, F — Stop and Step, G — Playback speed, H — Time and progress, I — Preview, J — Fog.
+-->
 
 | Control | Effect |
 |---|---|
-| **(A) Move, Rotate, Scale** | Changes the [handle](editor.md#transform-objects) on the selection in the viewport. Keyboard shortcuts are **W**, **E** and **R**. |
+| **(A) Move, Rotate, Scale** | Changes the [handle](editor.md#transform-gizmos) on the selection in the viewport. Keyboard shortcuts are **W**, **E** and **R**. |
 | **(B) Global / Local Switch** | Uses the axes in global coordinates or the active object’s local-space axes for movement and rotation. |
 | **(C) Center / Pivot Switch** | Places the handle at the selection’s bounds center or the active object’s origin (transform position). |
 | **(D) Playtest** | Enters or exits [Playtest](controls.md). |
 | **(E) Play / Pause** | Starts or pauses Timeline playback (Unavailable in Playtest). **Space** is the keyboard shortcut. |
-| **(F) Stop, Step** | Stop stops the current playback and rewinds to the beginning. Step advances the playback by 1/60 second. |
+| **(F) Stop, Step** | Stop returns the playhead to the beginning. Step advances it by 1/60 of a second. |
 | **(G) Playback speed** | Changes playback speed for preview and Playtest. |
 | **(H) Time and progress** | Shows the current time in seconds and progress relative to the music clip. |
 | **(I) Preview** | Toggles the preview mode. See [editor modes](controls.md). |
@@ -27,71 +34,63 @@ On a phone or tablet, see [Touch controls](touch.md) for the equivalent drawers 
 
 ## Windows
 
-<!--> Rearrange them in Alphabetical order </!-->
-
-We briefly introduce the windows here. See the linked pages for details.
-
-### Hierarchy
-
-The tree-view of objects in the level. Click a row to select that object. Double-click to frame it in the Viewport.
-
-You can use Ctrl+click or Shift+click to select multiple objects.
-
-### Viewport
-
-The 3D scene view where you select and manipulate objects. The Viewport shows the view from an invisible editor camera, which has nothing to do with the level cameras.
-
-You can navigate the Viewport with the related controls [link].
-
-### Inspector
-
-The Inspector shows the properties of the selected object(s) or asset. 
-
-Choose **Window** to bring a window to the front or reopen a closed tab. The checkmark means the window is open, even if another tab covers it.
-
-### Timeline
-
-The Timeline shows the current level simulation time, the music waveform and the Game Start tracks for the selected object (if any). You can scrub the playhead to evaluate the animation at a specific time.
-
-### Camera Preview
-
-Shows the combined image from enabled level cameras. Also serves as the view for controlling the Line during a Playtest.
-
-### Assets
-
-The Asset Browser shows the level’s assets, including built-in resources. See [link] for details.
+Choose a window from the **Window** menu to bring it to the front or reopen its tab. A checkmark means the window is open, even if another tab covers it.
 
 ### Animation
 
-The Animation window shows Animation tracks and nodes for the current object, material or scene. See [link] for details.
+The [Animation window](animation.md) shows the animation tracks and nodes of the selected object or material. Deselect everything to work on scene animations.
 
-### Keyframes
+### Assets
 
-Keyframe-based animation editor for properties and keys of the current Keyframe animation node. See [link].
-
-### Level Settings
-
-Contains the level’s music, environment, lighting, effects and level scripts. See [link].
-
-### History
-
-Maintains the undo-redo stack since the level was opened.
+The [Asset Browser](assets.md) lists the assets in your level, including built-in resources. You can also create and import assets here.
 
 ### Broadcasts
 
-Visualization of the level’s broadcast channels, their senders and receivers, and activity during the latest playtest. See [link].
+Look up a [broadcast channel](triggers.md#trace-a-broadcast) to see who sends and receives it. **Activity** shows what happened in the latest Playtest.
 
-### Shader Graph
+### Camera Preview
 
-Graph editor for custom shaders and screen filters. See [link].
+Shows the combined picture from enabled [level cameras](cameras.md). During a Playtest you can control the Line from this window.
+
+### Hierarchy
+
+The tree view of the objects in your level. Click a name to select the object. Double-click to frame it in the Viewport. **Ctrl+click** and **Shift+click** let you [select several objects](selection.md#select-and-arrange-objects).
+
+### History
+
+Shows the [undo and redo history](selection.md#undo) since you opened the level. You can select an earlier edit to go back to it.
+
+### Inspector
+
+Shows the properties of the [selected objects](objects.md) or [asset](assets.md). See [Selection and History](selection.md) for the controls shared by different Inspectors.
+
+### Keyframes
+
+The [Keyframes window](keyframes.md) lets you edit the properties and keys in one Keyframe node. Its clock measures time from the beginning of that node.
+
+### Level Settings
+
+[Level Settings](settings.md) contains the music, environment, lighting, effects and scripts for the whole level. It also shows the level statistics and checks.
 
 ### Script
 
-Simple script editor for Lua source, properties and output diagnostics of the selected script. See [link].
+The [Script window](../Scripting.md) contains the Lua source, properties and diagnostics of the selected script.
+
+### Shader Graph
+
+The [Shader Graph window](../ShaderGraph/Examples.md) lets you edit the nodes and connections of a custom shader or screen filter.
+
+### Timeline
+
+Shows the level time, the music waveform and the selected target’s Game Start tracks. You can [scrub the playhead](editor.md#preview-timing) to check an animation against the music.
+
+### Viewport
+
+The 3D view where you select and manipulate objects. The [Viewport camera](editor.md) is an invisible editor camera. Moving it has no effect on the cameras in your level.
 
 ## Preferences
 
-These are editor-wide settings that affect the interface.
+These settings apply to your editor. Someone opening your level will have their own preferences. **Reset to Defaults** resets the page you're on.
 
 ### General
 
@@ -112,7 +111,7 @@ The three snap settings are only available in the desktop interface.
 | Field | Effect |
 |---|---|
 | UI Scale | Scales the user interface. |
-| Workspace | Switch between Desktop and Touch layouts. Use at your own risk. |
+| Workspace | Switch between the Desktop and [Touch](touch.md) layouts. |
 | Color Theme | Changes the editor palette. |
 | Pane Opacity (%) | Background opacity of the panels. |
 
@@ -131,4 +130,4 @@ The three snap settings are only available in the desktop interface.
 | Start Server / Stop Server | Opens or closes the local connection. |
 | Copy Client Configuration | Copies the active server address in client configuration format. |
 
-See [link] for details on connecting your agent to DLFC Level Editor via the MCP protocol.
+See [Connecting an agent](../MCP/Connection.md) for the client settings and how to check the connection.

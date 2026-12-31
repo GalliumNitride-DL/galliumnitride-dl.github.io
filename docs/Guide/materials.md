@@ -1,34 +1,53 @@
 # Materials
 
-A material describes how a surface looks. The same material can be used by several objects, so changing its color on the **Assets** tab can change a whole section of your level at once.
+In [Adding More Objects](Beginner/Objects.md), we used a material to give the wall a color. We can also use a material to put an image on the wall, make its surface look metallic or make the wall transparent.
 
-Choose **Assets → + → Create → Material**, or select an existing material in Assets. If you only want to change one Mesh object's appearance, right-click its material field and choose **Make Unique** first.
+Choose **Assets → + → Create → Material** to create a new material. Select it in Assets to see its properties in the Inspector.
+
+> Several objects can share the same material. If you only want to change the appearance of one Mesh object, right-click its material field and choose **Make Unique** first.
 
 ## Shader
 
-**Name** identifies the material. **Shader** determines how its inputs are used to draw the surface. You can choose **Standard** or a **Lit** Shader Graph from this level. Screen Filters belong in [Post-processing](post-processing.md).
+**Name** is the name of the material you see in the editor. A **Shader** determines how the editor uses the material's properties to draw the surface.
+
+- **Standard** is the built-in shader. It already supports all the [surface inputs](#build-a-surface) below.
+- A **Lit** [Shader Graph](../ShaderGraph/Examples.md) lets you decide how to calculate any of these outputs yourself. To process the entire camera image, use a Screen Filter in [Post-processing](post-processing.md).
+
+<!-- Screenshot
+ID: material-lit-shader
+Subject: Material Inspector with a Lit graph
+Show: A Lit graph assigned in Shader, one exposed Float under Graph Properties, the Reset All Properties button and the Material Inputs heading.
+-->
 
 | Control | Function |
 |---|---|
 | New Graph | With Standard selected, creates a Lit graph, assigns it to this material and opens the graph editor. |
 | Edit Graph | Opens the assigned graph. Changes to the graph itself affect every material using it. |
-| Make Unique | Here, this duplicates the **graph** for the current material. It carries over the material's property values and remaps their animation tracks. Other objects that share this same material still share its new graph. |
+| Make Unique | Duplicates the graph for the current material. Carries over the material's property values and updates their animation tracks to use the copy. |
+
+> **Make Unique** on a Mesh object's Material field gives you a copy of the *material*. **Make Unique** beside the shader gives you a copy of the *graph*. If several walls use the same material, making its graph unique still changes the graph for all those walls.
 
 Changing **Shader** clears overrides for the previous graph. The editor asks for confirmation when there are overrides. If an animation still targets the old graph, remove or retarget it before switching. **Cutout** is only available with Standard. Choose a supported mode before assigning a Lit graph.
 
 ### Graph Properties
 
-The graph author chooses which properties to expose. A material uses each property's default until you supply a different value. Float properties with **Limit Range** use the bounds from the graph. Vector fields set the components together, color fields use the color picker and texture fields refer to textures in Assets.
+These fields come from the properties marked **Exposed** in the graph. Two materials using the same graph can have different values for these fields.
+
+A material uses each property's default until you change it. A Float with **Limit Range** uses the limits set in the graph. Vector fields set the components together, color fields use the color picker and texture fields refer to textures in Assets.
 
 **Reset All Properties** restores every exposed property on this material to its graph default in a single edit. It leaves the material inputs and animation tracks intact.
 
 ### Material Inputs
 
-**Graph drives** lists the outputs connected in the graph. If the graph supplies its own **Base Color**, for instance, editing **Albedo** may have no visible effect. It depends on whether the graph reads that input. An unconnected output uses the corresponding material input.
+**Graph drives** lists the outputs connected in the graph. The remaining outputs use the corresponding material inputs.
+
+For example, suppose you connected a **Color** node directly to **Base Color**. You can still edit the material's **Albedo**, but it will have no effect on Base Color. To use Albedo in this calculation, the graph has to read it from the material.
 
 ## Surface inputs {#build-a-surface}
 
-These controls are available on Standard materials and as inputs to Lit graphs. The numbers below describe the ordinary behavior of Standard.
+The fields below describe the behavior of **Standard**. A Lit graph can also use these values in its calculations.
+
+### Base color and texture
 
 | Field | Function |
 |---|---|
@@ -36,21 +55,33 @@ These controls are available on Standard materials and as inputs to Lit graphs. 
 | Texture | Image used for the base color and alpha. Leave it empty to use a solid color. |
 | Tiling X / Tiling Y | Scale the texture coordinates horizontally and vertically. A value of 1 uses the mesh's original mapping. A value of 2 covers twice the coordinate range. [Wrap](images.md#texture) determines what happens beyond the edges. |
 | Offset X / Offset Y | Shift the sampled coordinates along each axis. One unit is one full image width or height. |
-| Emission | HDR color added to the material's own surface, even in shadow. Black turns the contribution off. Use [Bloom](post-processing.md) for a halo around bright surfaces. Emission alone doesn't place a light in your scene. |
+
+### Emission and reflections
+
+| Field | Function |
+|---|---|
+| Emission | HDR color added to the surface, even in shadow. Black turns emission off. Use [Bloom](post-processing.md) for a halo around bright surfaces. Emission alone doesn't light the surrounding objects. |
 | Metallic | From 0 for a nonmetal such as painted wood to 1 for bare metal. Higher values give the reflected light more of the surface color. |
 | Smoothness | From 0 for broad, diffuse-looking reflections to 1 for sharp highlights. The result also depends on [environment reflections](lighting.md#fill-shadows). |
 | Emission Texture | Multiplies **Emission** by the image. Black pixels stay dark. A black Emission color leaves the whole surface dark even with a texture. |
-| Normal Map | RGB image that changes the direction used for lighting at each point on the surface. It can give a flat surface the appearance of grooves or bumps. |
-| Normal Strength | Scales the normal map's effect from 0 to 2. Zero removes the detail, 1 uses the original strength. |
-| Flip Green | Reverses the vertical component of the normal map. Try this if dents look raised. The source image stays unchanged. |
-| Mode | Determines how the surface uses alpha. See the modes below. |
-| Cutoff | Standard only. In **Cutout**, discards pixels whose alpha is below this threshold, from 0 to 1. The default is 0.5. The field has no effect in the other modes. |
 
 ![Color picker with numeric RGB channels, a hue strip and a hexadecimal value](/media/reference/ColorActions.png)
 
 *You can enter a HEX value or choose a color visually. HDR fields such as Emission also have an Exposure control.*
 
+### Normal map
+
+A normal map changes the direction used for lighting at each point on the surface. This can give a flat surface the appearance of grooves or bumps. The outline of the mesh stays the same.
+
+| Field | Function |
+|---|---|
+| Normal Map | RGB texture containing the surface directions. |
+| Normal Strength | Scales the normal map's effect from 0 to 2. Zero removes the detail, 1 uses the original strength. |
+| Flip Green | Reverses the vertical component of the normal map. Try this if dents look raised. The source image stays unchanged. |
+
 ## Rendering mode {#choose-the-rendering-mode}
+
+The fourth component of Albedo is **Alpha**. A value of 1 means fully opaque, and 0 means fully transparent. Whether changing it makes your wall transparent depends on **Mode**.
 
 | Mode | How it uses alpha |
 |---|---|
@@ -59,7 +90,11 @@ These controls are available on Standard materials and as inputs to Lit graphs. 
 | Fade | Decreasing alpha fades out the whole surface, including highlights. |
 | Transparent | Decreasing alpha lets you see through the surface while preserving highlights, as on glass. |
 
-Fade and Transparent skip depth writes and shadow casting. Transparent layers may overlap differently as the camera moves. A visually transparent wall can still stop the Line. The [Mesh object's Collision setting](mesh.md) controls that.
+In **Cutout** mode, **Cutoff** determines which pixels to discard. Pixels with an alpha below the cutoff are discarded. The range is 0 to 1 and the default is 0.5. Cutoff has no effect in the other modes.
+
+**Fade** and **Transparent** skip depth writes and shadow casting. Transparent surfaces can appear to overlap in a different order as the camera moves.
+
+> A completely transparent wall can still stop the Line. Check **Collision** on the [Mesh object](mesh.md).
 
 ## Normal and Alpha on a Lit graph {#try-a-normal-map-and-a-fade}
 

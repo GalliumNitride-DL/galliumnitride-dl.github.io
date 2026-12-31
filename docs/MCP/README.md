@@ -1,6 +1,8 @@
 # MCP
 
-An agent can look through your open level, explain a graph or help change a group of objects. **Model Context Protocol (MCP)** is the connection between the agent's app and DLFC. The editor runs the server. You decide which level to open, when to save and whether to approve scripts for Playtest.
+Remember the two halves of the [ending pyramid](../Guide/Beginner/Pyramid.md)? Suppose you've opened someone else's level and would like to know which Trigger makes their pyramid open. You can look it up in **Window → Broadcasts**, or you can ask an AI agent to look through the level for you.
+
+**Model Context Protocol (MCP)** lets the agent's app communicate with the running editor. The agent can inspect and edit the level you have open. You decide which level to open, when to save it and whether to approve scripts for Playtest.
 
 | Task | Page |
 |---|---|

@@ -1,19 +1,31 @@
 # Lighting and skyboxes
 
-A new level has a directional [Light](light.md) named **Sun** and a Skybox asset named **Sky**. Select Sun in the Hierarchy to change the angle of the sunlight. Select Sky in Assets to change the appearance of the sky. **Level Settings → Lighting** is where you choose which light and which skybox the level uses.
+When you create a level, you'll find a directional [Light](light.md) named **Sun** in the Hierarchy and a Skybox asset named **Sky** in Assets.
 
-## Choose the sun and sky
+Select **Sun** to change the direction of the sunlight. Select **Sky** to change the appearance of the sky. **Level Settings → Lighting** determines which Light and Skybox the level uses.
+
+## Sun Source and Skybox {#choose-the-sun-and-sky}
+
+The Sun and the Skybox are related. If you use a procedural sky, rotating the Sun also moves the sun disk across the sky.
 
 | Field | Function |
 |---|---|
 | Sun Source | A directional Light in the scene. Its rotation determines the position of the sun in a procedural sky. **Automatic** uses the brightest active directional light. If you want a particular light to remain the sun as other lights change intensity, assign it here. |
 | Skybox | The [Skybox asset](#skybox-inspector) used for the background, sky lighting and reflections. **None** clears the assignment. |
 
-If the sky looks right in the Viewport but you can't see it in **Camera Preview**, check the [camera](cameras.md). A camera set to clear to a solid color can hide the sky even though the level still uses the sky for lighting. Choose **Clear Mode → Skybox** to draw it.
+> If the sky looks right in the Viewport but you can't see it in **Camera Preview**, check **Clear Mode** on the [camera](cameras.md). A camera that clears to a solid color can hide the sky even though it's still lighting the level. Choose **Skybox** to draw it.
 
-## Fill shadows
+## Ambient Light {#fill-shadows}
 
-The parts of an object facing away from the sun can still receive light. **Ambient Light** determines where this light comes from.
+Why can you still see the side of a cube facing away from the sun, even in a level with only one Light?
+
+The scene also receives **Ambient Light**. You can use the sky to light the scene, or choose the colors yourself.
+
+<!-- Screenshot
+ID: lighting-ambient-gradient
+Subject: Ambient Light in Gradient mode
+Show: A white cube and sphere under distinct Sky, Equator and Ground colors. Include the corresponding fields in Level Settings.
+-->
 
 | Mode | Fields |
 |---|---|
@@ -25,17 +37,22 @@ These color fields support HDR. Use **Exposure** in the color picker for a color
 
 **Ambient Strength** multiplies the ambient light in any of the three modes. It ranges from 0 to 8. At 1 you get the original strength. At 0 you can still see direct light from the Sun and other lights.
 
+### Reflection Strength
+
 **Reflection Strength** controls how much of the environment appears in reflections, from 0 to 1. The difference is easiest to see on a smooth metallic [material](materials.md).
 
 ## Skybox Inspector
 
 Use **Assets → + → Create → Skybox** to create another sky. Creating it doesn't replace the level's current sky. Assign the new asset in **Level Settings → Lighting** when you want to use it.
 
-**Name** identifies the asset in the editor. **Type** determines which fields appear below it. All four types have **Exposure**, a brightness multiplier from 0 to 8. An exposure of 1 leaves the original brightness unchanged.
+**Name** identifies the asset in the editor. **Type** determines which fields appear below it.
+
+- All four types have **Exposure**, a brightness multiplier from 0 to 8. A value of 1 leaves the original brightness unchanged.
+- **Panoramic**, **Six-Sided** and **Cubemap** use images. **Tint** colors the images and **Rotation** turns the sky around the vertical axis, from −360° to 360°.
 
 ### Procedural
 
-A procedural sky needs no textures.
+A procedural sky generates its own sun, atmosphere and horizon. It needs no textures.
 
 | Field | Function |
 |---|---|
@@ -48,7 +65,7 @@ A procedural sky needs no textures.
 
 ### Panoramic
 
-All three image-based skyboxes have **Tint**, which colors the image, and **Rotation**, which turns the sky about the vertical axis from −360° to 360°.
+A panoramic skybox wraps one image around the scene.
 
 | Field | Function |
 |---|---|
@@ -58,7 +75,7 @@ All three image-based skyboxes have **Tint**, which colors the image, and **Rota
 
 ### Six-Sided and Cubemap
 
-Both types take six [textures](images.md#texture). The labels give the direction covered by each face. In particular, check the signs on the left and right faces when assigning images exported by another program.
+Imagine looking at the sky from inside a cube. These two types use one [texture](images.md#texture) for each face of the cube. Check the axis signs on the left and right faces when you assign images exported by another program.
 
 | Pair | Positive axis | Negative axis |
 |---|---|---|

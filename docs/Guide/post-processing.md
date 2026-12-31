@@ -1,12 +1,27 @@
 # Post-processing
 
-Post-processing changes the picture after the [cameras](cameras.md) have finished drawing the level. You can see the result in **Camera Preview** and Playtest. The editing Viewport and the editor interface keep their original appearance.
+After the [cameras](cameras.md) have drawn the level, we can make further changes to the resulting image. For example, we can make bright objects glow, change the color of the entire image, or fade the picture to black at the end of the level. This is called **post-processing**.
 
-## Grade the final picture
+> You can see the result in **Camera Preview**, including during Playtest. Post-processing leaves the Viewport and the editor interface unchanged.
+
+## Post-processing effects {#grade-the-final-picture}
 
 Open **Level Settings → Post-processing**. The list starts empty. Use **+ Add Effect** to append an effect. You can add the same effect several times.
 
-The editor applies the effects from top to bottom. Each effect receives the picture produced by the one above it. For instance, raising Exposure **before** Bloom can make more of the picture glow. Raising it **after** Bloom brightens the picture with the glow already in it.
+The order of the effects matters. The editor applies them from top to bottom. Each effect receives the picture produced by the one above it.
+
+For example, suppose you have a **Color Adjustments** effect with **Exposure** set to 1. If you put it before **Bloom**, more of the picture may be bright enough to glow. If you put it after Bloom, it brightens the picture with the glow already in it.
+
+<!-- Screenshot
+ID: post-processing-order
+Subject: Effect order in Level Settings
+Show: The same Camera Preview with Color Adjustments before Bloom and after Bloom. Keep the two effects and their order visible.
+Annotations: A — Color Adjustments first, B — Bloom first
+-->
+
+### Managing effects
+
+Right-click an effect's title to open its context menu.
 
 | Control | Function |
 |---|---|
@@ -16,6 +31,8 @@ The editor applies the effects from top to bottom. Each effect receives the pict
 | Insert Before / Insert After | Places a new effect next to this one. |
 | Copy Effect / Paste as New | Copies the settings into a separate entry. The copy has its own animation targets. |
 | Remove Effect | Deletes the entry. If animations refer to it, the editor asks before removing the associated bindings. The trash button does the same thing. |
+
+### Animating effects
 
 To animate an effect, choose **Edit → Deselect All** and open **Animation**. The scene's [animation properties](properties.md) include **Enabled** and individual effect values. If you have two instances of the same effect, check which entry you are animating.
 
@@ -30,9 +47,11 @@ Bloom spreads light from bright areas into their surroundings.
 | Scatter | 0 to 1 | How far the glow spreads around the bright areas. |
 | Tint | Color | Colors the glow. White preserves its original color. |
 
-Bloom and Tone Mapping require a high dynamic range (HDR) image. On devices where the required HDR format is unavailable, the editor skips these effects.
+> Bloom and Tone Mapping require a high dynamic range (HDR) image. On devices where the required HDR format is unavailable, the editor skips these effects.
 
 ## Color Adjustments
+
+These fields affect the colors of the whole image. With all four numbers set to 0 and a white Filter, they leave the picture unchanged.
 
 | Field | Range | Function |
 |---|---|---|
@@ -44,9 +63,19 @@ Bloom and Tone Mapping require a high dynamic range (HDR) image. On devices wher
 
 ## Tone Mapping
 
-**Mode** determines what happens to highlights that would otherwise be too bright to display. **None** passes the picture through. **Neutral** leaves darker values alone and gradually compresses highlights above middle gray. **Filmic** also changes the contrast of the darker areas. You can animate **Enabled**, but the mode itself is fixed.
+An HDR image can contain colors brighter than the screen can display. **Tone Mapping** determines how to fit these colors into the range of the screen.
+
+| Mode | Result |
+|---|---|
+| None | Passes the picture through. |
+| Neutral | Leaves darker values alone and gradually compresses highlights above middle gray. |
+| Filmic | Also changes the contrast of darker areas. |
+
+You can animate **Enabled** on this effect. **Mode** stays fixed.
 
 ## Vignette
+
+A vignette gradually tints the image toward its edges. You can use it to darken the corners and draw attention to a particular part of the picture.
 
 | Field | Range | Function |
 |---|---|---|
@@ -56,6 +85,8 @@ Bloom and Tone Mapping require a high dynamic range (HDR) image. On devices wher
 | Center X / Center Y | 0 to 1 each | Horizontal and vertical position of the unaffected center. The middle of the picture is `(0.5, 0.5)`. |
 
 ## Lens
+
+These controls distort the image around its center. The cameras themselves keep their original position and field of view.
 
 | Field | Range | Function |
 |---|---|---|
@@ -67,7 +98,7 @@ Bloom and Tone Mapping require a high dynamic range (HDR) image. On devices wher
 
 **Color** is the solid color to fade to. **Opacity** controls the blend, from 0 for the original picture to 1 for the solid color. If you want the final picture to be exactly this color, put Screen Fade last.
 
-## Make a screen filter
+## Screen Filter {#make-a-screen-filter}
 
 A **Screen Filter** is an effect you define in a [Shader Graph](../ShaderGraph/README.md). Choose **Assets → + → Create → Shader Graph → Screen Filter**. The graph type is fixed when you create it.
 
@@ -101,6 +132,10 @@ The color and the depth at the same point on the screen can come from different 
 
 Leave the UV input empty to sample the current pixel. Samples outside the picture use the edge values. **Scene Depth**, **Scene Normal** and **Scene Position** read opaque geometry before transparent objects and post-processing. An earlier Lens effect can distort the picture without moving the corresponding depth samples.
 
-The graph preview uses a sphere in front of a plane. Check your own level in **Camera Preview**. A filter that needs scene data works with a single camera or a final camera that clears the whole picture. If several cameras contribute to the picture or a required buffer is unavailable, the editor skips that filter and continues with the next effect.
+### Which camera supplies the depth?
+
+A filter that needs scene data works with one camera, or with a final camera that clears the whole picture. If several cameras contribute to the picture or a required buffer is unavailable, the editor skips that filter and continues with the next effect.
+
+> The graph preview uses a sphere in front of a plane. Check the result for your level in **Camera Preview**.
 
 See **Depth veil** and **Normal survey** in [Shader Lab](shader-lab.md).

@@ -1,8 +1,12 @@
 # Saving and sharing
 
-A **bundle** is a single `.dlfclevel` file containing the level and its registered media. You can open it, edit it and save it again. A **level folder** keeps the working files together in a directory. The File menu has separate open commands for the two formats.
+We recommend saving your level as a **bundle**. This way, you only need one file (with the `.dlfclevel` extension) to open the level on another device or send it to someone else. You can continue editing a bundle just like any other level.
+
+You can also save a level as a **folder**. In this case, keep the folder and its contents together. The editor has separate commands for opening a level folder and opening a bundle.
 
 ## File menu
+
+**Save Level** writes to the folder or bundle you are currently working on. If you want to keep the original, choose a different destination before saving your changes.
 
 | Command | What it opens or writes |
 |---|---|
@@ -18,6 +22,14 @@ A **bundle** is a single `.dlfclevel` file containing the level and its register
 
 ## File picker
 
+The contents of the file picker depend on the command you used to open it. If you're looking for a `.dlfclevel` file and all you can see are folders, check that you chose **Open Bundle**.
+
+<!-- Screenshot
+ID: file-picker-bundle
+Subject: Open Bundle
+Show: The current path, parent folder button and a selected .dlfclevel file. Use a sample level and a path with no personal information.
+-->
+
 | Control | Effect |
 |---|---|
 | Path | Shows the current folder. On desktop you can type a folder path to jump to it. |
@@ -28,13 +40,24 @@ A **bundle** is a single `.dlfclevel` file containing the level and its register
 | Confirmation button | Uses the selected file, folder or typed name for the operation shown in the title. |
 | Cancel | Closes the picker without completing the operation. |
 
-## Save and share a bundle
+## Unsaved changes
 
-If you’re working on the original and want to send someone a copy, use **Export Bundle**. If you want to continue editing a new copy, use **Save as Bundle**. Check the name and destination before replacing a file.
+An asterisk (*) next to the level name indicates that you have unsaved changes. If you try to close the level, the editor asks you what to do with them.
 
-Bundles contain the level data, script source, shader graphs, song and referenced asset files registered with the project. Loose files you happen to keep in a project directory stay behind. Keep your original artwork separately. Anyone with the bundle can inspect its contents.
+- **Save** saves your edits before continuing.
+- **Discard** continues without saving your edits.
+- **Cancel** leaves the current level open.
 
-An asterisk beside the level name means you have unsaved changes. In the save prompt, **Save** writes them before continuing, **Discard** continues without saving them, and **Cancel** leaves the current level open. Exporting a copy doesn’t clear that asterisk.
+## Save as Bundle and Export Bundle {#save-and-share-a-bundle}
+
+Both commands produce a `.dlfclevel` file. Which copy will you be editing afterwards?
+
+- **Save as Bundle** switches you to the new bundle. Pressing **Ctrl+S** from now on will save to this file.
+- **Export Bundle** gives you a copy to share. You continue working on the original, and any unsaved changes to it stay unsaved.
+
+> If you still see an asterisk after exporting your level, this is why.
+
+The bundle includes the level data, scripts, shader graphs, music and asset files registered with the level. Simply placing another file in the level folder won't include it in the bundle. Keep a separate copy of your original artwork. Anyone with the bundle can inspect its contents.
 
 ## Before sending a level
 

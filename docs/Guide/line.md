@@ -1,8 +1,13 @@
 # Line and Road Maker
 
-The **Line** is the cube you control in Dancing Line. A level can have more than one Line. The same click or tap turns every Line that can turn at that moment.
+The **Line** is the cube you control in Dancing Line. You can have several Lines in the same level. When you click or tap, every Line that can turn at that moment turns.
 
-**Waypoints** describe a route you can preview. You can record them in Playtest or enter them yourself. **Road Maker** builds a road along that route. Even with a complete set of waypoints, it's still up to the player to turn.
+There are two ways you’ll see the Line move in the editor.
+
+- In **Preview**, the Line follows a series of **waypoints**. You can record these in Playtest or enter them yourself.
+- In **Playtest**, the waypoints can determine where the Line starts. Once the run begins, it’s up to the player to turn.
+
+You can also use [Road Maker](#generate-a-road) to create a road along the recorded path.
 
 ## Line settings {#set-the-starting-pose}
 
@@ -17,11 +22,25 @@ With **Preview** off, the [Transform](transforms.md) shows the starting pose you
 | **Material** | Applies to both the head and the cubes it leaves behind. **None (white)** gives you a white Line. |
 | **Waypoints** | The recorded or hand-edited path, in world coordinates. The number in the header is the number of points. |
 
-What happens after the first turn? The previous rotation becomes **Next Way**. A Line at the root of the Hierarchy with zero rotation starts along +Z. With the default Next Way it turns toward +X, then back toward +Z, and so on.
+### Turning
 
-A Line can turn while it's alive, controllable and on the ground. A turn requested just before landing can take effect up to 0.08 seconds later. To give the player a new pair of directions, change speed or jump during the level, see [Trigger actions](triggers.md#action-reference).
+When the Line turns, its current Rotation and **Next Way** switch places.
+
+For example, a Line at the top level of the Hierarchy with a Rotation of `(0, 0, 0)` and a Next Way of `(0, 90, 0)` starts out moving along +Z. On your first turn it starts moving along +X. Its Next Way is now `(0, 0, 0)`. Turn again and the Line moves along +Z.
+
+<!-- Screenshot
+ID: line-heading-next-way
+Subject: The two directions of a Line
+Show: The same Line before and after turning at a right angle, viewed from above. Mark the current direction and the direction of its next turn on each view.
+-->
+
+A Line can turn while it’s alive, controllable and on the ground. If you tap just before landing, the Line remembers the request for up to 0.08 seconds.
+
+> To change the Line's direction, make it jump or change its speed during the run, see [Trigger actions](triggers.md#action-reference).
 
 ## Recording and previewing a path {#record-a-path}
+
+Each waypoint stores the position of the Line at a specific time in the level. You only need two points to describe an entire stretch of road if the Line moves along it in a straight line at a constant speed.
 
 Expand **Inspector → Waypoints** to see the recording controls.
 
@@ -32,21 +51,29 @@ Expand **Inspector → Waypoints** to see the recording controls.
 | **Road Maker** | Appears when you've selected one Line with at least two waypoints. [Generate a road](#generate-a-road) from all or part of the path. |
 | **+ Add Waypoint** | Starts an empty path at the Line's world position at time 0. From then on it extends the last heading by one second of travel, using the Line’s settings if the path has no heading or speed yet. |
 
-With **Preview** on, drag the Timeline playhead to follow the path. Between ordinary waypoints the Line travels in a straight line. Before the first point and after the last, it stays at the nearest endpoint. A [Follow Camera](cameras.md#follow-camera) lets you check the framing in **Camera Preview**.
+With **Preview** on, drag the [Timeline](editor.md) playhead to follow the path. Between ordinary waypoints the Line travels in a straight line. Before the first point and after the last, it stays at the nearest endpoint. A [Follow Camera](cameras.md#follow-camera) lets you check the framing in **Camera Preview**.
 
 ### Where does Playtest start?
 
-With Preview off, Playtest starts at time 0. With Preview on, it starts at the playhead, including the music and Game Start tracks. The editor doesn't simulate every Trigger the player might have crossed before that time.
+With Preview off, Playtest starts at time 0. With Preview on, it starts at the playhead. The music and Game Start tracks also start at this time. [Triggers](triggers.md) along the part of the road you skipped haven't fired.
 
 If the Line has waypoints, Playtest uses the path at the starting time, **even at time 0**. It takes the position, heading and horizontal speed from the path where possible and looks ahead for the next change in direction. Where the path doesn't supply these values, it uses the Line's own settings. With no waypoints, the starting pose comes from the Transform.
 
-This is why moving a Line in the Viewport may leave it starting in the same place in Playtest. Waypoints are in world coordinates. Moving the Line or its parent leaves the path where it was.
+> Moved the Line in the Viewport and found it right back where it was when you started the level? Check **Waypoints**. Their positions are in world space. Moving the Line or its parent leaves the path where it was.
+
+### Recording part of a path
 
 To record just the last stretch again, turn on Preview, move the playhead to the point you want to start from and enable **Record On Next Run**. The new recording keeps earlier waypoints and replaces the path from that moment on. You can start halfway along a segment.
 
 ## Editing waypoints {#edit-waypoints}
 
-Expand a waypoint in the Inspector or select a marker in the Viewport and drag its **Move** handle. **Esc** cancels a drag in progress. Press it after the drag to release the point.
+You can edit a waypoint directly in the Inspector or select its marker in the Viewport and drag the **Move** handle. **Esc** cancels a drag in progress. Press it after the drag to release the point.
+
+<!-- Screenshot
+ID: line-waypoint-teleport
+Subject: Two waypoints describing a teleport
+Show: The departure and arrival markers on the path, their matching times in the Inspector, and the Teleport option on the arrival point.
+-->
 
 | Field | What it does |
 |---|---|
@@ -54,7 +81,15 @@ Expand a waypoint in the Inspector or select a marker in the Viewport and drag i
 | **Time** | Level time in seconds. The first point can start at 0 or later. The editor keeps a gap of at least 0.001 seconds between ordinary points when you edit the time. |
 | **Teleport** | Makes this point the arrival of a teleport. The preceding point is the departure. Both have markers, and the arrival's **Time** is locked to the departure's. |
 
-When you move a point, the editor adjusts the duration of the incoming segment to keep its pace. Twice the distance takes twice the time. Later times shift together, so the later segments keep their durations. Moving the first point or a teleport arrival leaves the timing alone. If you want a particular position *and* time, edit **Position** first.
+### Moving a waypoint
+
+Suppose we have three waypoints, A, B and C. Moving B moves C by the same amount, so the section from B to C stays the same length. The editor adjusts the time at B to keep the speed from A to B the same. If you double the length of that section, it takes twice as long to travel. The time at C shifts along with B.
+
+Moving the first point or the arrival point of a teleport leaves the timing alone.
+
+> If you have a particular position *and* time in mind, edit **Position** first.
+
+### Teleports
 
 A teleport needs a departure. You can't turn on **Teleport** for the first point or for two consecutive points. This setting describes the jump in Preview. To teleport the player during the run, use a [Teleport action](triggers.md#action-reference).
 
@@ -66,7 +101,9 @@ Waypoints stay in time order. You can copy and paste the whole path from the **W
 
 ## Road Maker {#generate-a-road}
 
-Select one Line with at least two waypoints and expand **Waypoints → Road Maker**. **Generate Road** creates a group of ordinary [Ground meshes](mesh.md) named after the Line.
+Road Maker uses the positions of the waypoints to work out the length, slope and direction of each piece of road. Select one Line with at least two waypoints and expand **Waypoints → Road Maker** to see its settings.
+
+**Generate Road** creates a group named after the Line. Each piece of road is an ordinary [Mesh](mesh.md) with **Collision** set to **Ground**.
 
 ![Road Maker in the Line Inspector, set to generate a road from waypoint 0 through waypoint 2.](/media/first-light/road.png)
 
@@ -88,4 +125,4 @@ Select one Line with at least two waypoints and expand **Waypoints → Road Make
 
 Road Maker skips teleport gaps and segments with no horizontal travel. If you recorded a jump, the points describing it can produce ramps. Remove any pieces across a gap the player should jump over.
 
-The road is independent of the Line. You can change its individual pieces like any other Mesh. Editing the path won't update the road, and generating it again creates another group. Undo the first generation or remove the old group if you want to replace it.
+> The road is independent of the Line. You can change its individual pieces like any other Mesh. Editing the path won't update the road, and generating it again creates another group. Undo the first generation or remove the old group if you want to replace it.

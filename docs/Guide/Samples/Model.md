@@ -2,7 +2,7 @@
 
 [Download Model Lab](/samples/Model%20Lab.dlfclevel) or [get the original FBX file](/samples/HingedCase.fbx).
 
-One imported model appears in two poses. Both cases use the same meshes and materials. Each has its own objects in the Hierarchy.
+We imported a single FBX model and placed it twice in this scene. The two cases share the same meshes and materials. Why can we open one of them and leave the other one closed?
 
 ![Two placements of the same hinged case, one open and one closed.](/samples/Model%20Lab%20Scene.png)
 
@@ -10,15 +10,19 @@ One imported model appears in two poses. Both cases use the same meshes and mate
 
 ## Test the hinge
 
+Each time we place a model, the editor creates a separate group of objects in the Hierarchy. The lid on each case has its own Transform.
+
 1. Open the bundle. In **Hierarchy**, expand **Open Case → Body** and select **Lid**. Press **F** over the Viewport to bring it into view.
 2. In **Inspector → Transform**, change **Rotation X** from `21` to `0`. The cover closes. The second case stays put.
 3. Press **Ctrl+Z** to reopen the lid. Expand **Lid** to see which parts move with it.
 
 ## Compare a shared material
 
-Select **Body** under each case in turn. Compare their material slots. Follow a material reference to **Assets**, select the material and change its **Albedo**. Look at both cases. Undo the change.
+Select **Body** under each case in turn. Both have two material slots referring to the same two assets, **Lagoon** and **Rubber**.
 
-To give only one placement a new finish, choose **Make Unique** on its material slot before editing. The new material belongs to that slot.
+Follow the **Lagoon** reference to **Assets** and change the material's **Albedo**. You'll see the change on both cases. Press **Ctrl+Z** to restore the original color.
+
+> To give only one case a different color, right-click the material slot on that case and choose **Make Unique** first. You can now edit the new [material](../materials.md) independently.
 
 ## Try the import
 

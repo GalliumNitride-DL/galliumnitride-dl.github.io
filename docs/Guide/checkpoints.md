@@ -1,10 +1,18 @@
 # Crowns and Diamonds
 
-A **Crown** gives the player a place to resume the level. A **Diamond** counts toward the player's collection. Both have their own pickup volumes. You don't need to put a Trigger around either one.
+A **Crown** serves as a checkpoint. A **Diamond** counts toward the player's collection. If you followed [Adding More Objects](Beginner/Objects.md), you’ve already seen both of them in Playtest.
+
+You can adjust where the Line picks up a Crown or a Diamond independently of where you place its model.
 
 ## Pickup settings
 
-Select a Crown or Diamond to see its pickup volume in the Viewport. It's the volume that the [Line](line.md) has to touch. The model can be much smaller.
+Select a Crown or Diamond. The outline in the Viewport shows its **pickup volume**. The [Line](line.md) collects the object on touching this volume. You don’t need a separate Trigger.
+
+<!-- Screenshot
+ID: pickups-box-size
+Subject: A Crown’s pickup volume
+Show: A top view of a Crown on a road that doubles back on itself. Show the box crossing both stretches, then the same box resized to cover only the intended stretch.
+-->
 
 | Field | What it does |
 |---|---|
@@ -27,7 +35,12 @@ A new Crown's box is very wide along its local Z axis. If the road doubles back 
 
 ### Respawn
 
-There are two decisions to make here. At what time should the level resume? Where should each Line be at that time? You can set these independently.
+There are two decisions to make here.
+
+- **Time** determines where to resume the music and animations.
+- **Line Data** determines the state of each Line when the run resumes.
+
+You can set these independently. For instance, you can resume at the exact time the player collected the Crown but always put the Line in the middle of the road. Use **On Pickup** for Time and **Manual** for Line Data.
 
 | Field | What it does |
 |---|---|
@@ -36,11 +49,19 @@ There are two decisions to make here. At what time should the level resume? Wher
 | **Line Data** | **Automatic** restores each Line as it was at the resume time. **Manual** uses the values you enter below. Both affect every Line, even if just one can collect the Crown. |
 | **Record on Next Run** | Records the first pickup of this Crown in the next Playtest. When you leave Playtest, the editor fills in **Fixed** time and **Manual** data for all Lines. You can undo this edit. The switch clears after the test, even if you missed the Crown. |
 
+### Why does Collections show Pickup?
+
 If you start Playtest from Preview, the editor may never see the Line at the specified **Level Time**. In this case **Collections** shows **Pickup** and lets you resume at the actual pickup with the Line data recorded there. You'll also see this if you collect the Crown *before* its fixed time. Once you reach that time, the configured settings take over.
 
 ### Manual Line Data
 
 Expand a Line's name to see its settings. After adding or removing Lines, use **Update Line Data** to bring the list up to date. A manual checkpoint needs an entry for every Line.
+
+<!-- Screenshot
+ID: crown-manual-line-data
+Subject: The Crown Inspector
+Show: A Crown with Time set to Fixed and Line Data set to Manual. Show the Level Time marker on the Timeline and the expanded settings for one Line.
+-->
 
 | Field | Value on respawn |
 |---|---|
@@ -63,7 +84,9 @@ A Diamond uses just the [pickup settings](#pickup-settings). When the Line picks
 
 After a fatal collision, **Respawn** returns you to the active Crown. An explicit [Level Fail](triggers.md#action-reference) action removes this shortcut. During Playtest you can still open **Collections** and choose **Respawn** beside any available Crown. **Active** marks the current checkpoint. The time beside a Crown tells you where you'll resume.
 
-The level waits for a click, tap or **Space** before continuing. The first input resumes the run. It doesn't turn the Line.
+> After you respawn, the level waits for a click, a tap or **Space**. The first input continues the run. It won’t turn the Line.
+
+### What gets rewound?
 
 - The music and Game Start tracks return to the resume time. The Lines lose their tails and the cameras return to the restored scene.
 - [Broadcast tracks](triggers.md#open-a-gate-with-a-broadcast) resume from the most recent send that still applies. Later sends are discarded. A one-use Trigger becomes available again if you went back to before it fired.

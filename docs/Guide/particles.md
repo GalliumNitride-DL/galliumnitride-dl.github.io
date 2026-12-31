@@ -1,18 +1,35 @@
 # Particle Systems
 
-A Particle System creates a number of small images or meshes, called *particles*. The object that creates them is the *emitter*. You can move the emitter just like any other object. Whether the particles move with it depends on the **Space** you choose.
+Suppose we want to put a fountain next to the road. We can use a **Particle System** to create the droplets of water. Each droplet is a *particle*. The object that produces them is the *emitter*. We only need to place the emitter in the scene. The system takes care of creating the individual particles, moving them and removing them when their lifetimes are up.
 
-Choose **Create → Particle System**. To see the effect, turn on **Preview** and play the Timeline. If you want to look at an existing system, open [Particle Lab](Samples/Particle.md) and select one of the emitters in the Hierarchy.
+To see a Particle System in action, turn on **Preview** and play the Timeline. You can create one with **Create → Particle System**, or select one of the emitters in [Particle Lab](Samples/Particle.md).
 
 ![Particle Lab gallery](/samples/Particle%20Lab.png)
 
 *In Particle Lab, select Orbit / Donut to see two size curves, Cascade / Fountain to see particles bounce, or Vortex / Hemisphere to see a force field.*
 
-The Inspector divides the settings into *modules*. Click the arrow beside a module to show or hide its fields. Collapsing a module has no effect on the particles. To remove an optional module, click its trash can. **+ Add Module** opens the module if it's already there, or restores it with its previous settings if you removed it.
+## Particle System Inspector
+
+Each section of the Inspector controls one aspect of the effect. We call these sections **modules**. Here are a few that you’ll see frequently.
+
+| Module | What it determines |
+|---|---|
+| [Main](#main) | When the emitter starts, how long it runs and whether it repeats. |
+| [Start Properties](#start-properties) | The initial size, speed, rotation, color and lifetime of a particle. |
+| [Emission](#emission) | When to create particles and how many to create. |
+| [Shape](#shape) | Where they appear and which way they travel initially. |
+| [Motion](#motion) | How they move after emission. |
+| [Renderer](#renderer) | Whether each particle appears as an image or a mesh, and how the camera draws it. |
+
+Click the arrow beside a module to expand or collapse it. **+ Add Module** opens an existing module or adds a new one.
+
+> Collapsing a module only hides its fields. To stop using an optional module, click its trash can. If you add it again, you’ll get its previous settings back.
 
 ## Edit a distribution
 
-You don't have to give every particle the same speed, size or color. Click the arrow at the right of a field to choose how the Particle System determines its value.
+You don’t have to give every particle the same speed, size or color. You can let the system choose a value at random, or supply a curve or gradient to vary it over time. We call the way a field supplies its values a **distribution**.
+
+Click the arrow on the right of a field to choose its distribution. Numbers and colors have slightly different choices.
 
 | Number | Color | How the value is chosen |
 |---|---|---|
@@ -24,7 +41,12 @@ You don't have to give every particle the same speed, size or color. Click the a
 
 ### Curves
 
-Check the horizontal axis before editing a [curve](curves.md). A **Size** curve in **Start Properties** gives particles different initial sizes as the emitter runs. The same curve in **Size over Lifetime** changes the size of each particle as it ages.
+Before editing a [curve](curves.md), check what the horizontal axis represents. This depends on which module you are editing.
+
+- In **Start Properties**, a falling **Size** curve gives each successive particle a smaller initial size during the emitter’s cycle.
+- In **Size over Lifetime**, the same shape makes each individual particle shrink as it ages.
+
+This distinction also applies to gradients.
 
 | Horizontal axis | Left to right |
 |---|---|
@@ -37,7 +59,15 @@ Check the horizontal axis before editing a [curve](curves.md). A **Size** curve 
 
 For **Random Between Two Curves**, click **A** or **B** to edit the corresponding curve. Both use the same scale. The shaded area between the two curves shows the range of possible values.
 
+<!-- Screenshot
+ID: particles-paired-curves
+Subject: A particle field with two curves
+Show: A Size field set to Random Between Two Curves. Keep the field and the open editor in view with A selected, both curves visible and their range shaded.
+-->
+
 ### Gradients
+
+A gradient specifies how a color changes. Each point on either edge of the gradient is called a *stop*. The top row controls opacity and the bottom row controls color. You can adjust them independently.
 
 ![Gradient with opacity stops above and three color stops below](/media/advanced/gradient.svg)
 
@@ -53,7 +83,9 @@ Ctrl+Z and Ctrl+Y work in the open picker. If you open the color picker from a g
 
 ## Main
 
-**Duration** is how long the emitter runs through its schedule once. **Lifetime** is how long a particle stays around after it appears. The last particles can still be visible after the emitter stops.
+**Duration** is the length of one cycle of the emitter. **Lifetime**, under Start Properties, is how long an individual particle lives after it appears. The last particles can still be visible after the emitter stops.
+
+If you move the emitter, do the particles move with it? This depends on **Space**. For instance, if you move the fountain, you may want the droplets that are already in the air to continue falling where they are. In this case, choose **World**.
 
 | Field | Function |
 |---|---|
@@ -87,7 +119,9 @@ The system reads these fields when it creates a particle. Changing the initial s
 
 ## Emission
 
-You can emit particles over time, over distance, in bursts, or in all three ways at once.
+A Particle System can create particles at regular intervals, distribute them along the path it travels or create a group of particles all at once. You can use all three methods at the same time.
+
+For instance, suppose both multipliers are 1. A **Rate** of 10 gives you ten particles per second, even when the emitter is stationary. A **Rate over Distance** of 10 gives you ten particles per unit traveled. With both settings in effect, moving the emitter two units in one second gives you 30 particles.
 
 | Field | Function |
 |---|---|
@@ -98,6 +132,8 @@ You can emit particles over time, over distance, in bursts, or in all three ways
 | Bursts | Groups of particles emitted at specific times. Click **+ Add Burst** to add a group. |
 
 ### Bursts
+
+Each entry under **Bursts** describes one group of particles. **Cycles** repeats the burst within the emitter’s cycle. **Loop** in Main repeats the entire cycle, including all its bursts.
 
 | Field | Function |
 |---|---|
@@ -110,11 +146,19 @@ You can emit particles over time, over distance, in bursts, or in all three ways
 
 ### A single burst {#make-a-burst-of-sparks}
 
-For a single burst of 12 to 24 sparks, turn off **Loop**, set **Rate** and **Rate over Distance** to 0 and add a burst at time 0. Set **Count** to 24, **Min Count** to 12 and **Cycles** to 1.
+To emit a single burst of 12 to 24 sparks at the start, set **Time** to 0, **Count** to 24, **Min Count** to 12 and **Cycles** to 1. Set **Probability** to 1 to make sure it fires.
+
+> If you only want to see the burst, remember to turn off **Loop** and set both **Rate** and **Rate over Distance** to 0.
 
 ## Shape
 
-**Shape** determines where a particle appears and which way it travels initially. To change the appearance of the particle itself, see [Renderer](#renderer).
+**Shape** determines where a particle appears and which way it travels initially. For instance, **Donut** places the particles around a ring. To change the shape of the particles themselves, see [Renderer](#renderer).
+
+<!-- Screenshot
+ID: particles-donut-shape
+Subject: The Donut emitter in Particle Lab
+Show: Select the emitter and show its wireframe in the Viewport with Shape expanded. Mark the radius of the ring and the radius of the tube separately.
+-->
 
 | Shape | Emission region |
 |---|---|
@@ -154,7 +198,7 @@ The fields you see depend on the shape. For more on how the common shapes emit p
 
 ## Motion
 
-Velocity specifies how far a particle moves per second. Acceleration changes its velocity each second. If you give a particle an upward velocity and a downward acceleration, it rises, slows down and falls.
+**Velocity** specifies the speed and direction of a particle. **Gravity** changes that velocity each second. Going back to our fountain, with an upward initial velocity and downward gravity, each droplet rises, slows down and falls.
 
 | Field | Function |
 |---|---|
@@ -179,6 +223,8 @@ This module adds to the velocities in **Motion**. Its curves follow the age of e
 
 ### Limit Velocity over Lifetime
 
+**Speed Limit** determines how fast the particle is allowed to travel. **Dampen** determines how quickly it slows down if it exceeds that speed.
+
 | Field | Function |
 |---|---|
 | Separate Axes | Limits the three components of velocity independently. This also shows **Space**, with the same choices as in **Velocity over Lifetime**. |
@@ -201,6 +247,8 @@ Use this module with **Main → Space** set to **World**. A moving emitter can p
 **Speed Range** sets the lower and upper speeds of the emitter in units per second. **Lifetime** multiplies the particle's initial lifetime according to the emitter's speed when the particle appears. If the emitter stops moving later, the particle still has the lifetime it received at birth.
 
 ### Force over Lifetime
+
+This module adds an acceleration that can vary with the age of the particle. The particle’s velocity keeps changing as long as a force is applied.
 
 | Field | Function |
 |---|---|
@@ -242,6 +290,8 @@ Particles can react to other objects. A particle can bounce off the road or crea
 
 ### External Forces
 
+Creating a [Particle Force Field](#particle-force-field) in the scene is only half the work. Each Particle System you want it to affect must also have a reference to it here.
+
 | Field | Function |
 |---|---|
 | Influence | Multiplies the forces from the linked fields, from −10 to 10. 0 ignores the fields. |
@@ -249,7 +299,9 @@ Particles can react to other objects. A particle can bounce off the road or crea
 
 ### Collision
 
-Particles can collide with enabled 3D meshes. They pass through the Line and its tail, collectibles, Triggers and Water. A collision affects the particle alone.
+The **Collision** module uses the [Collision setting on a Mesh](mesh.md) to determine which surfaces the particles can hit. You can make a particle bounce off an Obstacle just as you would a piece of Ground.
+
+> Collisions affect the particle alone. Particles pass through the Line and its tail, collectibles, Triggers and Water.
 
 | Field | Function |
 |---|---|
@@ -265,6 +317,8 @@ Particles can collide with enabled 3D meshes. They pass through the Line and its
 
 ### Triggers
 
+The Particle System uses the volume of a [Trigger](triggers.md) to decide what to do with a particle. A particle entering that volume won’t execute the Trigger’s gameplay actions.
+
 **Volumes** takes up to eight Trigger objects. Click **+ Add Reference** and choose each **Reference**. **Radius Scale** adjusts the particle radius used for testing whether it touches a volume.
 
 | Field | When the system checks the reaction |
@@ -278,7 +332,11 @@ Particles can collide with enabled 3D meshes. They pass through the Line and its
 
 ### Sub Emitters
 
-Under **Emitters**, click **+ Add Reference**. Each entry uses another Particle System as a template for a burst. The template is still an object in the scene. Turn off its **Play on Start** if you only want to see its particles at the event.
+A particle can produce more particles. For instance, a droplet hitting the ground can create a little splash. Set **Event** to **Collision** and choose a second Particle System to define the splash.
+
+Under **Emitters**, click **+ Add Reference**. Each entry uses another Particle System as a template for a burst.
+
+> The second system is still an object in the scene. Turn off its **Play on Start** if you only want to see the splash when a droplet hits the ground.
 
 | Field | Function |
 |---|---|
@@ -307,7 +365,7 @@ A texture sheet contains several pictures arranged in a grid. Assign the texture
 
 ## Trails
 
-By default, each particle can leave a trail behind it as it moves. Turn on **Ribbon** to connect different particles in order of age instead. [Unity's Trails module](https://docs.unity3d.com/6000.0/Documentation/Manual/PartSysTrailsModule.html) describes both modes.
+The **Trails** module has two modes. With **Ribbon** off, each particle leaves a trail along the path it travels. With **Ribbon** on, the system connects different particles in order of age. [Unity's Trails module](https://docs.unity3d.com/6000.0/Documentation/Manual/PartSysTrailsModule.html) describes both modes.
 
 | Field | Function |
 |---|---|
@@ -335,12 +393,21 @@ By default, each particle can leave a trail behind it as it moves. Turn on **Rib
 
 A *billboard* is a flat image in the scene. How it faces the camera depends on **Render Mode** and **Alignment**. A mesh particle has a 3D shape of its own.
 
+### Shape and alignment
+
 | Field | Function |
 |---|---|
 | Render Mode | **Billboard** draws a flat image. **Stretched** elongates it in the direction of travel. **Horizontal** lies flat and **Vertical** stays upright. **Mesh** draws a 3D mesh for each particle. |
 | Mesh | In **Mesh** mode, the first mesh in the selection. An empty reference uses a cube. |
 | Additional Meshes, First Weight | Click **+ Add Reference** and choose a mesh in **Reference**. **Weight** determines how often it's picked relative to the others. **First Weight** applies to the first mesh. |
 | Alignment | **View** aligns to the camera plane. **Facing** points each particle toward the camera's position. **Local** and **World** use the emitter's axes and the world axes respectively. **Velocity** aligns particles with their motion. |
+
+### Sorting and appearance
+
+**Sort Mode** determines the order of particles within this system. **Sorting Fudge** and **Order in Layer** affect how the system is drawn with other objects.
+
+| Field | Function |
+|---|---|
 | Sort Mode | Draw order within the system. **None** skips sorting. **Distance** uses distance to the camera and **Depth** uses distance along its viewing direction. **Oldest In Front** and **Youngest In Front** use particle age. |
 | Sorting Fudge | Adjusts the whole system's draw order relative to other transparent objects. Lower values bring the system toward the front. |
 | Order in Layer | Sorting priority within the same layer. Higher values draw in front of lower ones. |
@@ -348,19 +415,37 @@ A *billboard* is a flat image in the scene. How it faces the camera depends on *
 | Allow Roll | Allows billboards to roll with the camera. Hidden in Mesh mode. |
 | Flip | Probability of flipping each particle along each axis, from 0 to 1. |
 | Pivot | Offset of the pivot relative to the particle's size. |
+
+### Stretched billboards
+
+Use **Stretched** to give a particle the appearance of a streak. The length of the streak can depend on both the speed of the particle and the movement of the camera.
+
+| Field | Function |
+|---|---|
 | Stretch | In **Stretched** mode, the length multiplier before accounting for motion. |
 | Velocity Scale, Camera Scale | In **Stretched** mode, how much the particle's speed and the camera's motion contribute to the stretch. |
 | Freeform | In **Stretched** mode, keeps the particle from narrowing as you look along its direction of travel. |
 | Rotate With Stretch | With **Freeform** on, lets you choose whether particles rotate to match the stretch direction. Otherwise they rotate automatically. |
+
+### Material and blending
+
+| Field | Function |
+|---|---|
 | Blend | **Alpha** uses opacity to mix the particle with what's behind it. **Additive** adds light, so overlapping particles look brighter. |
 | Material | Supplies the tint, texture, tiling, offset and emission color. If empty, the particle starts out white before you apply its colors. |
 | Depth Fade | Softens the edge where a particle intersects a surface in the camera's depth buffer. 0 turns fading off. |
 
-Particles use their own unlit shader. Assigning a material doesn't run its Shader Graph on each particle. Particles neither cast nor receive shadows. See [Unity's Renderer module](https://docs.unity3d.com/6000.0/Documentation/Manual/PartSysRendererModule.html) for more on the billboard modes.
+> Particles use their own unlit shader. Assigning a material doesn't run its Shader Graph on each particle. Particles neither cast nor receive shadows. See [Unity's Renderer module](https://docs.unity3d.com/6000.0/Documentation/Manual/PartSysRendererModule.html) for more on the billboard modes.
 
 ## Particle Force Field
 
-Choose **Create → Particle Force Field**. A force field is a separate object. You can link the same field to several systems and adjust **Influence** independently in each system's [External Forces](#external-forces) module.
+Choose **Create → Particle Force Field**. A force field is a separate object. It affects particles as they travel through a region of the level. You can link the same field to several systems and adjust **Influence** independently in each system's [External Forces](#external-forces) module.
+
+<!-- Screenshot
+ID: particles-force-field
+Subject: A Particle Force Field and its emitter
+Show: The Hemisphere field from Particle Lab selected in the Viewport, together with its Inspector. Show the same field assigned in External Forces on the Particle System.
+-->
 
 | Field | Function |
 |---|---|
@@ -390,9 +475,19 @@ In a [Trigger action](triggers.md#action-reference), choose the target **Particl
 
 ## Playback and limits
 
-Pausing or dragging the playhead freezes the particles on screen. **Stop** clears particles and trails. Starting Playtest partway through the level starts with a fresh set of particles. Respawning at a Crown restores the emitter settings and its position in the cycle, clears live effects and starts measuring distance again. Earlier bursts don't replay. A Line teleport also resets the distance measurement, so it doesn't leave particles all the way between the two points.
+Why do some of the particles look different when you go back to a particular time in the level? The emitter has a playback time of its own. The particles you see also depend on what has happened to them since they were created.
+
+| Operation | What happens |
+|---|---|
+| Pause or drag the playhead | The particles freeze on screen. |
+| Stop | The particles and their trails disappear. |
+| Start Playtest from Preview | The system starts with a fresh set of particles. |
+| Respawn at a Crown | The emitter settings and its position in the cycle are restored. The previous particles are cleared, earlier bursts don’t replay and the system starts measuring distance again. |
+| Teleport the Line | Distance measurement starts over. The jump doesn't leave particles all the way from the departure point to the arrival point. |
 
 Changing **Duration**, **Seed**, **Max Particles**, **Space**, **Scaling**, **Play on Start**, **Start Delay** or **Prewarm** restarts the emitter. Changing the sub-emitter links rebuilds the child effects. See [Particle System animation properties](properties.md#particle-systems) for the fields you can animate.
+
+### Simulation limits
 
 If some particles seem to be missing, check **Level Statistics → More** during Preview.
 

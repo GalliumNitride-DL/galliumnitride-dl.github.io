@@ -1,10 +1,12 @@
 # Sprites and text
 
-A **Sprite** displays an image and a **Text** object displays lettering. Both live in the 3D scene. Their apparent size depends on the camera, so use **Camera Preview** to check how they’ll look to the player.
+You can place an image or a piece of text in the level with **Create → Sprite** or **Create → Text**. Like a Mesh, the Sprite or Text object has a position in the scene. As the camera moves away from it, it appears smaller on the screen.
+
+Both objects have [Facing and Sorting Order](#facing-and-sorting) settings. These are particularly useful when you want a sign to face the player or a piece of text to appear in front of a picture.
 
 ## Sprite
 
-A Sprite object gets its image from a [Sprite asset](images.md#sprite). The asset determines which part of a texture to show, where its pivot is and how many pixels fit in one level unit.
+The **Sprite** field takes a [Sprite asset](images.md#sprite). If you’ve imported a Texture and can’t find it in this field, create a Sprite asset first. The asset determines which part of the texture to use, where its pivot is and how many pixels fit in one level unit.
 
 | Inspector field | What it controls |
 |---|---|
@@ -15,11 +17,19 @@ A Sprite object gets its image from a [Sprite asset](images.md#sprite). The asse
 | **Sorting Order** | Which overlapping images draw in front. See [Facing and sorting](#facing-and-sorting). |
 | **Facing** | Whether the image keeps its rotation or turns to face the camera. |
 
-For instance, a 200-pixel-wide sprite at **100 Pixels Per Unit** is two units wide. To enlarge just one copy, adjust its **Transform → Scale**. Changing Pixels Per Unit on the asset resizes every copy.
+> A 200-pixel-wide sprite at **100 Pixels Per Unit** is two units wide. To enlarge just one copy, adjust its **Transform → Scale**. Changing Pixels Per Unit on the asset resizes every copy.
 
 ## Text
 
-The text sits inside a rectangle. **Width** and **Height** change how much room the letters have. **Scale** resizes the rectangle and the letters together.
+The text sits inside a rectangle. **Width** and **Height** change how much room the letters have. The object’s **Scale** resizes the rectangle and the letters together.
+
+<!-- Screenshot
+ID: text-auto-size
+Subject: Fitting text inside its rectangle
+Show: The same two lines of text at a fixed Font Size and with Auto Size on. Show the rectangle in the Viewport and the size fields in the Inspector.
+-->
+
+### Text and font
 
 | Inspector field | What it controls |
 |---|---|
@@ -31,6 +41,13 @@ The text sits inside a rectangle. **Width** and **Height** change how much room 
 | **Max Size** | Largest allowed fitted size. Appears with Auto Size on. Defaults to 72. If the text still won’t fit at Min Size, check Wrapping and Overflow. |
 | **Style** | **Normal**, **Bold**, **Italic** or **Bold Italic**. Applies to the text as a whole. |
 | **Color** | Color and opacity of the lettering. |
+
+### Alignment and layout
+
+**Horizontal** sets the alignment of the lines inside the rectangle. **Vertical** positions the whole block of text.
+
+| Inspector field | What it controls |
+|---|---|
 | **Horizontal** | Aligns each line to the left, center or right. **Justified** spreads words to fill the width except at a paragraph’s end. **Flush** spreads the last line too. **Geometry** centers the visible shapes of the letters. |
 | **Vertical** | Positions the text at the top, middle or bottom. **Baseline** aligns by the line the letters sit on, **Capline** by the height of capital letters and **Geometry** by the visible letter shapes. |
 | **Wrapping** | Whether long lines break at the rectangle’s edge and whether extra spaces affect the layout. |
@@ -54,10 +71,16 @@ The text sits inside a rectangle. **Width** and **Height** change how much room 
 
 ## Facing and sorting
 
+**Facing** determines how the object is rotated when a camera draws it. Use **Camera Preview** to check the result as the camera moves around the object.
+
 | Facing | Result |
 |---|---|
 | **Fixed** | Keeps the object’s own rotation, as you’d usually want for a sign painted on a wall. |
 | **Billboard** | Turns to face the camera on all axes. |
 | **Yaw Billboard** | Turns around the vertical axis only. This keeps the image upright as the camera moves above or below it. |
 
-Switch back to Fixed to see the original Rotation again. **Sorting Order** defaults to 0. Higher values draw later within the same sorting layer. A large number won’t bring lettering through an opaque wall. If a sign flickers against a surface, move it slightly in front of the surface.
+Switch back to **Fixed** to see the original Rotation again.
+
+**Sorting Order** defaults to 0. Higher values draw later within the same sorting layer. For instance, if a Sprite and some Text overlap, giving the Text a higher Sorting Order lets you draw the lettering over the image.
+
+> An opaque wall can still hide both objects. If a sign flickers against the wall, move it slightly in front of the wall.

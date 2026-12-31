@@ -2,7 +2,15 @@
 
 [Shader Reference](README.md) | [Node Library](Nodes/README.md)
 
-Open **Instructions** with the intended preview material selected. Opaque skips work that only contributes to Alpha. Switch to Fade or Transparent before comparing the cost of a glass shader.
+How many instructions does a [Remap](Nodes/Range.md#remap) node take? That depends on what you connect to it and where you use the result.
+
+Open **Instructions** in the Shader Graph editor and check which material you're previewing. If its rendering mode is **Opaque**, the compiler skips calculations used only for Alpha. Choose **Fade** or **Transparent** if you're inspecting a glass material.
+
+<!-- Screenshot
+ID: graph-compiled-instructions
+Subject: Reading the compiled graph
+Show: Open Instructions for the Remap example below. Include the chosen preview material and the fragment instructions.
+-->
 
 ## One node, two ways to read it
 

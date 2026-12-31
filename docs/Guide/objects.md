@@ -1,14 +1,22 @@
 # Object Types
 
-Everything you place in a level appears in the **Hierarchy**. Choose an object from **Create** to add it, or select one you already have to see its properties in the **Inspector**.
+The floor, the wall and the Line we created in [Get Started](Beginner/README.md) are all **objects**. You can find them in the **Hierarchy**. Select one to see its properties in the **Inspector**.
+
+To add another object, use **Create** on the menu bar, or the **+** button in the [Touch workspace](touch.md).
 
 Each object has a [name, an Enabled switch and a Transform](transforms.md). The object's type determines which fields you see below the Transform. If you select several objects, the Inspector shows the settings they have in common.
 
-> What’s the difference between an object and an [asset](assets.md)? Suppose we have ten trees in a level. Each tree is an object with its own position and rotation. All ten can use the same mesh and material assets.
+<!-- Screenshot
+ID: objects-hierarchy-inspector
+Subject: The Hierarchy and Inspector
+Show: Two Mesh objects using the same material. Select one and keep its Transform, Mesh and Material fields in view.
+-->
+
+> Suppose we have ten trees in a level. Each tree is a separate object. They can all use the same mesh and material [assets](assets.md). Moving one tree leaves the other nine in place. Changing the material's color affects all ten.
 
 ## Empty
 
-An Empty has just the shared settings. It has a position and a pivot even though there's nothing to see in Playtest. Place other objects under it in the Hierarchy to [move or rotate them as a group](transforms.md#build-a-hinged-door).
+An Empty has just the shared settings. You won’t see the Empty itself in Playtest. Its [Transform](transforms.md#build-a-hinged-door) comes in handy when you want to move or rotate several objects as a group. You can make them all children of the Empty and animate the Empty alone.
 
 ## Mesh
 
@@ -36,11 +44,11 @@ A [Particle System](particles.md) emits small images or meshes. Its modules cont
 
 ## Particle Force Field
 
-A [Particle Force Field](particles.md#connect-the-scene) affects particles from the systems that reference it under **External Forces**. It has no effect on the Line.
+A [Particle Force Field](particles.md#particle-force-field) affects particles from the systems that reference it under **External Forces**. It has no effect on the Line.
 
 ## Line
 
-The [Line](line.md) is the player’s moving cube. Its Inspector controls speed, turns, appearance and what happens when it dies. You can also record its path and build a road from it.
+The [Line](line.md) is the cube you control during gameplay. Its Inspector determines the speed and direction of the Line, its appearance and what happens when it dies. You can also record its path and use **Road Maker** to build a road along it.
 
 ## Trigger
 

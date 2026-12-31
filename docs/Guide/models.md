@@ -1,12 +1,25 @@
 # FBX and OBJ models
 
-If you import a piano, you may want to open its lid or animate its keys separately. An **FBX Model** can keep these parts as individual objects with their own pivots. An **OBJ Mesh** stores one shape. You can still give different parts of that shape different materials.
+The DLFC Level Editor can import 3D models in two formats, **FBX** and **OBJ**.
+
+- An **FBX Model** can contain several meshes arranged in a hierarchy. If you import a piano, for example, you can keep the lid and the keys as separate objects and animate them individually.
+- An **OBJ Mesh** gives you a single mesh. You can still assign different materials to different parts of the mesh.
 
 Both imports are under **Assets → + → Import**. Save the level first. The bundle keeps its own copy of the imported geometry. You can share it without sending the source model along.
 
 ## Import an FBX model
 
-Choose **Model (FBX)** to open **Import Model**. On desktop the preview stays beside the settings. On a touchscreen, **Preview** has its own tab.
+Choose **Model (FBX)** and select a file. The **Import Model** window lets you check the model and adjust the settings before adding it to your level.
+
+### Preview and Parts
+
+Expand the model in **Parts** and select a row. The editor highlights the corresponding part of the model, which comes in handy if the author didn't give the parts particularly descriptive names. On a touchscreen, **Preview** has its own tab.
+
+<!-- Screenshot
+ID: fbx-import-parts
+Subject: Import Model, Parts
+Show: A model with several meshes. Expand one mesh and select one of its material slots so the corresponding faces are highlighted in Preview.
+-->
 
 | Control or readout | Function |
 |---|---|
@@ -19,6 +32,8 @@ Choose **Model (FBX)** to open **Import Model**. On desktop the preview stays be
 
 ### Settings
 
+**Layout** determines what happens when you place the imported model in the scene. If you want to open the lid of our piano, choose **Preserve Hierarchy**. If it's just part of the background, you can merge the parts into one mesh.
+
 | Field | Function |
 |---|---|
 | Layout → Preserve Hierarchy | Keeps the parts and groups you can move independently. Use this if the original pivots matter. |
@@ -28,7 +43,13 @@ Choose **Model (FBX)** to open **Import Model**. On desktop the preview stays be
 
 ### Settings → Materials
 
-The numbered dropdown selects one source material. **Affected parts** shows which parts share that assignment. The preview updates as you change the assignment.
+Choose a material from the numbered dropdown. **Affected parts** shows all the parts of this model that use the selected material. Your choice of **Assignment** applies to all of them. The preview updates as you change the assignment.
+
+<!-- Screenshot
+ID: fbx-import-material
+Subject: Import Model, Settings and Materials
+Show: An FBX with an external image missing. Show the selected source material, affected parts, Create assignment and Locate Image button.
+-->
 
 | Field | Function |
 |---|---|
@@ -43,7 +64,9 @@ The numbered dropdown selects one source material. **Affected parts** shows whic
 
 The report lists repairs, skipped parts and settings that need attention. The importer can generate missing normals and tangents, repair invalid UV coordinates and skip triangles with repeated points. A mesh with unusable UV0 coordinates may still display correctly with a solid color, but a normal map needs a valid UV layout.
 
-The editor imports static meshes. It skips skinned and morphed meshes, cameras, lights, animations and constraints. Export a static copy if you need the shape of a deformed model. Check layered textures, UV transforms and Phong gloss manually. Phong gloss alone gives the default smoothness.
+Check layered textures, UV transforms and Phong gloss manually. A Phong gloss value on its own gives the default smoothness.
+
+> The editor imports static meshes. It skips skinned and morphed meshes, cameras, lights, animations and constraints. If you want to keep a particular pose of an animated model, export a static copy in that pose.
 
 ### Finish the import
 
@@ -63,6 +86,8 @@ Each placement consists of ordinary objects. Select a part in the Hierarchy to c
 
 ## Mesh Inspector
 
+Select a mesh in Assets to see the settings below. For a mesh imported with an FBX, expand the model in Assets first. Selecting an object in the Hierarchy opens the [Mesh component](mesh.md) on that particular object instead.
+
 | Field | Function |
 |---|---|
 | Name | Display name of the mesh. Built-in primitives are read-only. |
@@ -74,9 +99,20 @@ Each placement consists of ordinary objects. Select a part in the Hierarchy to c
 
 ## Give a mesh several materials
 
-A **slot** is a group of faces that can share a material. For OBJ files, export the groups with `usemtl` names, then choose **Import → Mesh**. OBJ imports retain the slot names. Assign the materials in the editor. MTL libraries and scene hierarchies are omitted.
+A mesh can have several **material slots**. Each slot corresponds to a group of faces. You can assign a different material to each group, even when the entire mesh belongs to one object.
 
-A Mesh object can override the defaults on the mesh asset. For each slot the editor uses the first available entry in this order.
+For OBJ files, export the groups with `usemtl` names, then choose **Import → Mesh**. The editor keeps the slot names. You assign the materials yourself. OBJ import doesn't include MTL libraries or scene hierarchies.
+
+<!-- Screenshot
+ID: model-material-slots
+Subject: Mesh asset and Mesh object
+Show: The same two-slot mesh in Assets and on a placed object. Show a material override for just one of the slots.
+Annotations: A — Default Materials, B — Base Material, C — Slot override
+-->
+
+### Which material will I see?
+
+A Mesh object can override the defaults on the mesh asset. For each slot the editor uses the first available material in the following order.
 
 | Priority | Material |
 |---|---|
@@ -96,6 +132,8 @@ When you change the mesh, the old slot overrides no longer apply. If prompted, *
 - Assign [normal maps](materials.md) after import. If the report warns about UV0, unwrap the affected faces and export again.
 
 ## Import limits
+
+The limits apply to each import. For an FBX, check the counts in **Import Model** before you decide whether to merge the meshes.
 
 | Item | Limit |
 |---|---|

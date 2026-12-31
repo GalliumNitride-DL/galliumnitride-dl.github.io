@@ -1,12 +1,14 @@
 # Sample Levels
 
-Open a working project to see how its parts fit together. Choose **File → Open Bundle**, then **File → Save as Bundle** to make a copy before experimenting.
+You can open these levels in the editor and see how their effects work. The first three are scenes to inspect with **Preview** on. **Script Lab** is a short playable level.
 
-| Walkthrough | Try this first | Bundle |
+Choose **File → Open Bundle** to open a downloaded level. If you'd like to experiment with it, use **File → Save as Bundle** to save a copy first.
+
+| Sample | Description | Bundle |
 |---|---|---|
-| [Model Lab](Model.md) | Close one lid without changing the other case. | [Download](/samples/Model%20Lab.dlfclevel) |
-| [Particle Lab](Particle.md) | Compare three emitters and turn a force field off. | [Download](/samples/Particle%20Lab.dlfclevel) |
-| [Shader Lab](../shader-lab.md) | Flatten a copper relief and inspect a depth filter. | [Download](/samples/Shader%20Lab.dlfclevel) |
-| [Script Lab](../../Scripting/ScriptLab.md) | Trace a signal across a bridge, then rewind to a Crown. | [Download](/samples/Script%20Lab.dlfclevel) |
+| [Model Lab](Model.md) | Two cases made from one FBX model. Compare their Transforms and shared materials. | [Download](/samples/Model%20Lab.dlfclevel) |
+| [Particle Lab](Particle.md) | A ring, a fountain and a vortex. See how the emitters interact with the scene and with each other. | [Download](/samples/Particle%20Lab.dlfclevel) |
+| [Shader Lab](../shader-lab.md) | Normal maps, transparent materials, vertex animation and screen filters. | [Download](/samples/Shader%20Lab.dlfclevel) |
+| [Script Lab](../../Scripting/ScriptLab.md) | A bridge that rises after three signals. See what happens when the player respawns from a Crown. | [Download](/samples/Script%20Lab.dlfclevel) |
 
-For an introduction to building a whole level, follow [Get Started](../Beginner/README.md).
+For an introduction to making a level of your own, see [Get Started](../Beginner/README.md).

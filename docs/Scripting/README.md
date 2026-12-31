@@ -1,6 +1,10 @@
 # Scripting Reference
 
-Use Lua to react to events in a local playtest, change objects and draw on the camera image. For a first exercise, [move a cube when the Line turns](../Scripting.md). To inspect a working level, open [Script Lab](ScriptLab.md).
+Suppose you want an object to move every time the player turns. You could place a Trigger at each turn, but what if the player turns somewhere else?
+
+With a script, you can respond to the turn itself. [Scripting](../Scripting.md) in the Manual shows how to do just that. If you'd like to see several scripts working together, have a look at [Script Lab](ScriptLab.md).
+
+Scripts run during local Playtest with your approval.
 
 **Alpha 0.5 / Level schema 16 / MoonSharp 2.0**
 

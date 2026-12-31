@@ -1,10 +1,12 @@
 # Water
 
-A Water object draws a rectangular surface in its local XZ plane. Its pivot sits at the center of the flat surface. Each Water object has its own appearance settings, so you can change the color of one pool without affecting the others.
+**Create → Water** adds a rectangular water surface to the level. Each Water object has its own material. You can adjust it directly in the Inspector without creating an asset or affecting any other Water objects.
 
-The Line passes through water. If the player should be able to run across it, place a separate [Ground mesh](mesh.md) at the height of the road.
+> Water has no collision. If you want the Line to run across the water, you’ll need to put a [Mesh](mesh.md) there and set its **Collision** to **Ground**.
 
 ## Color and waves
+
+The surface lies in the object's local XZ plane, with the pivot at its center. **Wave Height** controls how far the surface moves up and down. **Steepness** also moves it sideways. This is why reducing Steepness to 0 can leave you with moving waves.
 
 | Field | Range | What it controls |
 |---|---|---|
@@ -18,6 +20,14 @@ The Line passes through water. If the player should be able to run across it, pl
 
 ## Reflection and refraction {#test-reflection-and-refraction}
 
+When you look into a pool, you may see both the reflection of a tree and the stones on the bottom. **Reflection** gives you the image of the tree. **Refraction** gives you the distorted view of the stones. The two switches are independent.
+
+<!-- Screenshot
+ID: water-reflection-refraction
+Subject: Reflection and Refraction
+Show: The same pool and camera with Reflection alone, Refraction alone and both enabled. Place an object above the water and a patterned floor below it.
+-->
+
 | Field | What it controls |
 |---|---|
 | **Reflection** | Renders a mirrored view of the scene above the surface. Off by default. |
@@ -25,9 +35,11 @@ The Line passes through water. If the player should be able to run across it, pl
 | **Refraction** | Renders a view through the surface so you can distort the objects beneath it. Off by default. |
 | **Distortion** | How much the wave slopes shift the reflected and refracted images. Ranges from 0 to 1 and defaults to 0.2. With both effects off there’s no image to distort. |
 
-Each effect requires an extra view of the scene for each visible water surface and viewing camera. Turn off the switch to avoid that cost. Setting Reflectivity or Distortion to zero leaves the corresponding effect enabled.
+> Each effect requires an extra view of the scene for each visible water surface and viewing camera. If you don’t need an effect, turn it off. Setting Reflectivity or Distortion to 0 leaves the effect enabled.
 
 ## Surface dimensions
+
+The surface is divided into a grid. A wave can only move the vertices of this grid. If you enlarge the surface without adding subdivisions, the vertices get farther apart and the smaller waves may disappear.
 
 | Field | Range | What it controls |
 |---|---|---|

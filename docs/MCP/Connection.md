@@ -12,6 +12,12 @@ Use the standalone DLFC editor and a client that supports **HTTP MCP** on the sa
 {"url":"http://127.0.0.1:47119/mcp"}
 ```
 
+<!-- Screenshot
+ID: mcp-server-preferences
+Subject: Connecting to the editor
+Show: Show Preferences with the MCP server running and the port and Copy Client Configuration controls visible.
+-->
+
 The listener accepts local clients without a token. Software on this computer can request level data, script sources, screenshots and edits while it runs. Start it only on a computer you trust. Your client may send results to its model provider. Check what you share before connecting.
 
 ## Verify the connection

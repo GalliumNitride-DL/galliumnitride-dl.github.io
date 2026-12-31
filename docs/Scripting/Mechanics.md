@@ -1,6 +1,8 @@
 # Scripting Mechanics
 
-A script is a Lua file stored in a level. DLFC runs a separate copy for each enabled attachment in an approved local playtest. Each copy can remember values between events.
+A Script is an asset in your level. You can attach the same Script to several objects. When you approve scripts for a local Playtest, the editor runs a separate copy for each enabled attachment.
+
+For example, if two Triggers use the same Script to count the number of times the Line has entered them, each Trigger keeps its own count.
 
 If you're new to the editor, [create and attach your first script](../Scripting.md) before trying these exercises.
 
