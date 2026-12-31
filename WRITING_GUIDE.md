@@ -26,7 +26,7 @@ Use [Get Started](docs/Guide/Beginner/README.md) to hear the guide's voice. Use 
 
 In [The Ending Pyramid](docs/Guide/Beginner/Pyramid.md), we already have a level, but there's no way to finish it. That's enough reason to introduce a Trigger. Keep the reader's own level in view and allow them to make their own choices. A sentence such as “Give it a name” is fine when the choice really is theirs. If a name needs to match a broadcast, say so.
 
-A reference page can have the same voice. [Selection and History](docs/Guide/selection.md) starts by asking what **Ctrl+C** copies when you've clicked a Mesh's Position. Give the answer right away. Readers looking up a control shouldn't have to perform an exercise to find out how it works.
+Preserve the author's own revisions, including headings, examples, asides, formatting and draft notes. Fill in missing links and repair broken destinations. Flag other suggested changes for review.
 
 ## Writing a field reference
 

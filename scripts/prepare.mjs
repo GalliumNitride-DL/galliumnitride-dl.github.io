@@ -54,6 +54,13 @@ const review = process.argv.includes('--review');
 const shots = new Map();
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 function prepareShots(markdown, file, lang, fallback) {
+  // Keep the author's original bracketed figure notes verbatim in the Markdown.
+  // Treat standalone notes like review comments, never like article or search text.
+  let n = 0;
+  markdown = markdown.replace(/^<!--> [^\n]* <\/!-->$/gm,'')
+    .replace(/^\[((?:Screenshot of |Images of |Figure indicating |Toolbar Screenshot |Collection Traker shot)[^\n\]]*)\]$/gm,
+      (_,note) => '<!-- Screenshot\nID: '+ids.get(file)+'-figure-'+(++n)+
+        '\nSubject: '+path.basename(file,'.md')+'\nShow: '+note+'\n-->');
   const content = markdown.replace(/^<!-- Screenshot\r?\n([\s\S]*?)^-->[ \t]*$/gm, (_, body) => {
     const fields = Object.fromEntries(body.trim().split('\n').map(line => {
       const match = /^(ID|Subject|Show|Annotations): (.+)$/.exec(line.trim());

@@ -4,27 +4,23 @@ For the touch workspace, see [Touch controls](touch.md).
 
 > If you are currently editing a field, your keyboard input may be intercepted by that field instead of the editor.
 
-<span id="navigate-and-edit-faster"></span>
-
 ## Navigate the Viewport Camera
 
 Internally, the Viewport camera focuses on a point called the **pivot**. The camera always looks at the pivot directly.
 
 | Input | Result |
 |---|---|
-| **F** or **Edit → Frame Selected** or double-click a name in the Hierarchy | Fits the selection in the Viewport and centers the pivot on it. |
+| **F** or **Edit → Frame Selected** or Double-click in Inspector | Fits the selection in the Viewport and centers the orbit pivot on it/them. |
 | **Shift+F** | Lock / unlock the selected object in view. If toggled, updates the pivot whenever the object moves or selection changes. |
 | **Alt + left-drag** | Orbits the view around the current pivot. |
-| Middle-click on a surface | Moves the pivot to the point under the pointer and centers the view on it. |
+| Middle-click on a surface | Move the pivot to the point under the pointer and centers the view on it. |
 | Middle-drag | Pans the camera and the pivot. |
 | Scroll wheel | Zooms toward the surface under the pointer. Over empty space the camera moves along the view direction. Pivot is updated accordingly. |
 | Hold the right mouse button and move the mouse | Looks around in flythrough mode. Pivot is updated accordingly. |
 
 ### Flythrough
 
-Holding the right mouse button enters flythrough mode. Use **W**, **A**, **S** and **D** to move around. **Q** moves down and **E** moves up. Hold **Shift** to fly faster. The wheel changes your flying speed. The editor remembers the speed the next time you hold the right mouse button in the same session.
-
-<span id="transform-objects"></span>
+Holding the right mouse button enters flythrough mode. Use **W**, **A**, **S** and **D** to move around. **Q** moves down and **E** moves up. Hold **Shift** to fly faster. The wheel changes the flying speed for the session (to be confirmed).
 
 ## Transform Gizmos
 
@@ -36,7 +32,7 @@ Red is X, green is Y and blue is Z. Drag a handle to change the corresponding Tr
 | Rotate | **E** | A ring for each of the axes. The center of rotation depends on the Center / Pivot setting. |
 | Scale | **R** | An axis changes one scale component. The center scales uniformly. Select a single object to scale it. |
 
-The position and orientation of the gizmo depend on the **Global / Local** setting and the **Center / Pivot** setting.
+The position and orientation of the gizmo depends on the **Global / Local** setting and the **Center / Pivot** setting.
 
 | Toolbar setting | Meaning |
 |---|---|
@@ -47,38 +43,15 @@ The position and orientation of the gizmo depend on the **Global / Local** setti
 
 The scale handles are always aligned with the local axes of the active object.
 
-Hold **Ctrl** during a drag to snap to the increment set in [Preferences → General](interface.md#general).
+Hold **Ctrl** during a drag to snap to the increment set in [Preferences](interface.md#general).
 
 ## Preview timing
 
-<!-- Screenshot
-ID: timeline-markings
-Subject: Timeline
-Show: Show the selected Line’s recorded path with Game Start tracks and the waveform.
-Annotations: A — Ruler, B — Playhead, C — Tracks, D — Waveform, E — Scrollbar.
--->
+[Screenshot of a Timeline with the ruler, waveform, playhead]
 
-The **Timeline** measures seconds from the start of the level. Click or drag on the ruler or waveform to move the playhead. To see a shorter interval in more detail, scroll over it. Dragging the bottom scrollbar changes the part you can see without changing the time.
+The **Timeline** measures seconds from the start of the level. You can scrub to seek to a specific time.
 
-The lanes over the waveform show the selected target’s **Game Start** tracks. If they don't all fit, hold **Shift** and scroll to see the others. Selecting a Line also shows its [waypoints and teleports](line.md). When you're editing a [Keyframe node](keyframes.md), the shaded interval marks the duration of the clip.
+The Timeline window also displays the selected target’s Game Start tracks and the Line’s recorded path in time.
 
-> To see the animated pose as you scrub, turn on **Preview**. To check what the level cameras see, open **Camera Preview**. See [Editor States](controls.md).
+Enable **Preview** to see the [animated pose](animation.md) at the timeline playhead. You can also use **Camera Preview** to check from the perspective of the level camera along with preview features.
 
-## See farther in the viewport
-
-If distant scenery disappears while editing, increase **Preferences → General → Editor Camera Far Clip**. If it disappears only in Camera Preview, check the [level camera’s clipping settings](cameras.md). Moving the editor’s far plane won’t change that camera.
-
-## Adjust a number
-
-| Input | Effect |
-|---|---|
-| Click the number | Enters a precise value. Press **Enter** to commit or **Tab** to advance to the next field. |
-| Drag a numeric label | Changes the value without opening the text input. Hold **Shift** for finer changes or **Alt** for larger ones. |
-| Drag a slider | Adjusts a value with a limited range. One drag takes one Undo. On a narrow panel the number can remain available when the slider is hidden. |
-| Right-click → Reset Property | Restores a field’s default where available. Use the vector label for all components or an axis label for one component. |
-
-## Compare and copy items
-
-You can expand several entries at once. Clicking a title selects that entry even when the same click closes its details. A container’s chevron controls its children separately. Use **Expand All** and **Collapse All** from a collection’s menu where available.
-
-A field highlight tells you what a copy command will act on. The objects selected in the Hierarchy stay selected. See [Selection and History](selection.md) for field types, reference assignment and Undo.

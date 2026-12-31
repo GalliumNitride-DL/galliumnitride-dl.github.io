@@ -56,13 +56,13 @@ The **Name** at the top of the Inspector is the name you see in the editor. **Re
 
 ### Assigning an asset
 
-Click the circle at the right of a reference field in the Inspector to choose a compatible asset. On desktop, you can also drag an asset from the Assets window onto that field. See [Assign or locate a reference](selection.md#assign-or-locate-a-reference).
+Click the circle at the right of a reference field in the Inspector to choose a compatible asset. On desktop, you can also drag an asset from the Assets window onto that field.
 
 > Clicking the name of the assigned asset helps you locate it. To change the assignment, click the circle.
 
 ### Which objects use this asset?
 
-On desktop, right-click the asset and choose **Find References**. The window lists the objects and assets that *directly* reference this asset.
+On desktop, right-click the asset and choose [**Find References**](selection.md#find-references). The window lists the objects and assets that *directly* reference this asset.
 
 In the figure above, looking up the texture would give us the material and the Sprite asset. To find the two walls, we'd have to look up the material in turn.
 
